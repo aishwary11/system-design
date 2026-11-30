@@ -341,7 +341,7 @@ The list below merges the topic indexes of the [System Design Primer](https://gi
 | Commerce, booking, inventory | [E-commerce](system-design-ecommerce.md) · [Ticketing](system-design-ticketing-system.md) · [IRCTC](system-design-irctc.md) · [Airbnb](system-design-airbnb.md) |
 | Transport and geospatial | [Uber](system-design-uber.md) · [Food delivery](system-design-food-delivery.md) · [Google Maps](system-design-google-maps.md) · [Proximity service](system-design-proximity-service.md) · [Route reconstruction](system-design-route-reconstruction.md) |
 | Trust and safety | [Fraud detection](system-design-fraud-detection.md) · [Content moderation](system-design-content-moderation.md) |
-| AI infrastructure | [LLM inference](system-design-llm-inference.md) · [AI gateway](system-design-ai-gateway.md) · [GPU scheduler](system-design-gpu-scheduler.md) · [Distributed training](system-design-distributed-training.md) · [Agentic AI](agentic-ai-features.md) |
+| AI infrastructure | [LLM inference](system-design-llm-inference.md) · [AI gateway](system-design-ai-gateway.md) · [GPU scheduler](system-design-gpu-scheduler.md) · [Distributed training](system-design-distributed-training.md) · [Agentic AI](agentic-ai-features.md) · [Agent frameworks](ai-agent-frameworks.md) |
 | Productivity and collaboration | [Google Docs](system-design-google-docs.md) · [Google Calendar](system-design-google-calendar.md) |
 | Classic object-oriented LLD | [Classic LLD Problems](lld-problems.md) — parking, elevator, vending, library, ATM, plus the rest of the classic set |
 | Tool selection | [Tools & Technology Selection](tools.md) — databases, queues, CDN, Gateway API/IDP, observability (profiles/eBPF), SBOM/SLSA, CI/CD, AI serving |

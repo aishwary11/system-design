@@ -172,6 +172,63 @@ CREATE TABLE orders_1 (LIKE orders INCLUDING ALL);
 - **Joins & transactions across shards are painful** — shard by the entity that must stay together (a user and all their data).
 - Re-sharding (adding shards) with `% N` moves ~all keys — that's exactly why **consistent hashing** (§2) exists.
 
+### Virtual shards — decouple logical partitions from physical nodes
+
+**Problem:** `hash(key) % N` bakes the node count into every client; growing from 8 to 9 nodes rewrites ~89% of the keyspace, usually while serving traffic.
+
+**Idea:** insert one stable layer. A fixed number of **logical shards** (slots, buckets, partitions) is created up front; a small control plane maps `slot → node`. Keys hash to a slot, never to a node. Scaling means **moving whole slots**, and no key is ever re-hashed.
+
+```text
+key ──hash──▶ slot (0..16383) ──directory──▶ physical node
+                    │                            │
+             stable forever            changes on scale-out
+```
+
+| System | Logical unit | Movement mechanism |
+| :--- | :--- | :--- |
+| **Redis Cluster** | 16,384 hash slots (`CRC16(key) mod 16384`) | slots reassigned one by one, keys migrate |
+| **Kafka** | partitions per topic, fixed at creation | the *assignment* moves between consumers; partition data stays |
+| **Citus** | 32 shards per distributed table by default | shard mover copies a shard to a new worker |
+| **Vitess / TiDB** | keyspace shards, split further | split-and-copy with a binlog/CDC catch-up tail |
+| **Tarantool vshard** | thousands of buckets per replica set | rebalancer moves buckets until balance |
+| **DynamoDB** | internal partitions | splits a hot partition and moves one half |
+
+```javascript
+// Slot routing: the map is control-plane state, not arithmetic on the node count
+const SLOT_COUNT = 16;                                  // production: 1024-16384, 10-100x node count
+const slotOf = key => {
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h % SLOT_COUNT;
+};
+const slotToNode = new Map();                           // versioned; clients cache with a TTL
+const nodes = ["n1", "n2", "n3", "n4"];
+for (let s = 0; s < SLOT_COUNT; s++) slotToNode.set(s, nodes[s % nodes.length]);
+
+const nodeFor = key => slotToNode.get(slotOf(key));
+console.log(nodeFor("user:42"), nodeFor("user:43"));    // stable while the map is unchanged
+
+// Scale out: assign whole slots to the new node - no key re-hashed
+for (const s of [0, 4, 8, 12]) slotToNode.set(s, "n5");  // 4 of 16 slots (25% of data) move
+console.log(nodeFor("user:42"), nodeFor("user:43"));    // only keys in moved slots change owner
+```
+
+**Why it wins:** the shard count is chosen once, generously; adding a machine is an assignment change, not a rehash; slot size is a knob (small slots = smooth balancing, more metadata and migration tasks); recovery after a node loss redistributes many small units instead of one huge range.
+
+**Rules of thumb:**
+
+- **Over-provision slots** — 10-100× the initial node count, so you can grow without re-hashing. Too few slots and you are back to `% N` with extra steps; too many and routing metadata and migrations dominate.
+- **Keep the map small and versioned.** Clients cache `slot → node` with a version/TTL; on a `MOVED`-style redirect, refresh the map and retry once rather than looping.
+- **One assignment authority.** The map is written by a single coordinator with an epoch/fencing token (§34), never by nodes deciding among themselves.
+- **Migrate with a tail.** Copy the slot, dual-read/dual-write or tail the replication log, verify, flip the map, then delete the source. A blind copy under write traffic loses updates.
+- **Beware the hot slot.** If one tenant's key maps to a slot, slots cannot split it — shard *within* the slot (sub-sharding) or pick a finer key.
+
+**Failure modes:** stale client map after failover (retry with refresh, bounded); a slot pinned to a dead node (needs the epoch check, or the move stalls); rebalance storms when many slots move at once (throttle concurrent migrations); slot-count too small to grow (the original sin, unfixable without a full rewrite).
+
+**Related — shuffle sharding:** give each tenant a pseudorandom *subset* of `k` workers out of `n` instead of all of them. Two tenants then rarely share more than one worker, so a poisoned request or a worker failure hits a small slice of customers rather than everyone. It is isolation engineering, not capacity engineering — used for queue and shard assignment at scale.
+
+> **Interview soundbite:** *"Shard the keyspace into fixed logical slots and keep a versioned slot-to-node directory; scaling moves slots, not keys — that is how Redis Cluster, Citus and Vitess grow without a rehash."*
+
 ---
 
 ## 2. Consistent Hashing

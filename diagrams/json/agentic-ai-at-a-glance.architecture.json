@@ -29,7 +29,7 @@
       "id": "svc0",
       "type": "backend",
       "label": "Agent Runtime",
-      "sublabel": "ReAct loop + budgets",
+      "sublabel": "ReAct · tool calls · budgets",
       "pos": [
         86,
         322
@@ -57,7 +57,7 @@
       "id": "svc2",
       "type": "backend",
       "label": "MCP Host",
-      "sublabel": "tool discovery",
+      "sublabel": "tools/list · auth · gateway",
       "pos": [
         684,
         322
@@ -166,6 +166,20 @@
         178,
         62
       ]
+    },
+    {
+      "id": "fw",
+      "type": "cloud",
+      "label": "Agent Frameworks",
+      "sublabel": "LangGraph · ADK · chains",
+      "pos": [
+        86,
+        70
+      ],
+      "size": [
+        190,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -182,7 +196,8 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "fw"
       ]
     }
   ],
@@ -270,6 +285,22 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e13",
+      "from": "clients",
+      "to": "fw",
+      "fromSide": "left",
+      "toSide": "right",
+      "variant": "dashed"
+    },
+    {
+      "id": "e14",
+      "from": "fw",
+      "to": "svc0",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "dashed"
     }
   ]
 }

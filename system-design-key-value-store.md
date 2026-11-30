@@ -25,13 +25,13 @@
 
 **Watch out for.** Quorum overlap does not prove linearizability or read-your-writes. `R+W>N` makes the sets intersect under a fixed membership, but the read/version protocol and concurrent-write policy determine what value is returned.
 
-**Before this doc.** [Quorum reads & writes](system-design-concepts.md#28-quorum-reads--writes) · [Consistent hashing](system-design-concepts.md#2-consistent-hashing)
+**Before this doc.** [Quorum reads & writes](system-design-concepts.md#28-quorum-reads--writes) · [Consistent hashing](system-design-concepts.md#2-consistent-hashing) · [Virtual shards](system-design-concepts.md#1-sharding-data-partitioning)
 
 **Read it in.** 5 min: [Overview](#overview) + [Architecture](#high-level-architecture) · 20 min: add [Design decisions](#key-design-decisions) + [Failure modes](#failure-modes--recovery) · full: all 16 sections.
 
 **Read next.** [Distributed cache](system-design-distributed-cache.md) · [Distributed lock manager](system-design-distributed-lock-manager.md)
 
-**Terms.** [consistent hashing](GLOSSARY.md#consistent-hashing) · [quorum](GLOSSARY.md#quorum) · [vector clock](GLOSSARY.md#vector-clock) · [read repair](GLOSSARY.md#read-repair) · [hinted handoff](GLOSSARY.md#hinted-handoff)
+**Terms.** [consistent hashing](GLOSSARY.md#consistent-hashing) · [virtual shard](GLOSSARY.md#virtual-shard) · [quorum](GLOSSARY.md#quorum) · [vector clock](GLOSSARY.md#vector-clock) · [read repair](GLOSSARY.md#read-repair) · [hinted handoff](GLOSSARY.md#hinted-handoff)
 
 
 ---

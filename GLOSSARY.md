@@ -6,7 +6,7 @@
 
 # Glossary — System Design Terms in Plain English
 
-<sub>104 TERMS · 9 GROUPS · 14 MIN READ</sub>
+<sub>158 TERMS · 9 GROUPS · 14 MIN READ</sub>
 
 </div>
 
@@ -172,6 +172,18 @@ When a replica is down, another node stores a hint and replays the write when th
 A background process that compares replicas and repairs differences, often using Merkle trees.
 **Failure it prevents:** slow drift between replicas that no read ever touches.
 **Go deeper:** [Merkle trees](system-design-concepts.md#22-merkle-trees-anti-entropy).
+
+<a id="virtual-shard"></a>
+### Virtual shard (slot)
+A fixed logical partition that maps to a physical node through a versioned directory, so keys hash to a slot and never to a node count.
+**Failure it prevents:** `hash(key) % N` rehashing almost the whole keyspace every time you add a machine.
+**Go deeper:** [Sharding & virtual shards](system-design-concepts.md#1-sharding-data-partitioning) · [Redis guide](redis-features.md).
+
+<a id="shuffle-sharding"></a>
+### Shuffle sharding
+Giving each tenant a random subset of workers so two tenants rarely share more than one, containing the blast radius of a bad request or a dead worker.
+**Failure it prevents:** one poisoned message or one failed node degrading every customer at once.
+**Go deeper:** [Sharding & virtual shards](system-design-concepts.md#1-sharding-data-partitioning).
 
 ---
 
@@ -966,6 +978,54 @@ Storing model weights in lower precision (FP8, INT8, INT4) to cut memory and inc
 Reusing the computed KV state for a shared prefix (system prompt, tools, retrieved context) across requests.
 **Failure it prevents:** paying full prefill cost for the same long prefix on every call.
 **Go deeper:** [LLM inference](system-design-llm-inference.md) · [AI gateway](system-design-ai-gateway.md).
+
+<a id="mcp"></a>
+### Model Context Protocol (MCP)
+An open JSON-RPC standard that lets an AI host discover and call tools, resources and prompts exposed by separate servers over stdio or Streamable HTTP.
+**Failure it prevents:** a bespoke integration per tool per agent, each with its own credentials and prompt glue.
+**Go deeper:** [Agentic AI §3](agentic-ai-features.md#3-tool-integration--mcp-model-context-protocol) · [Agent frameworks](ai-agent-frameworks.md).
+
+<a id="tool-calling"></a>
+### Tool calling (function calling)
+The model emitting a structured request — tool name plus JSON arguments — that the runtime validates against a schema and executes.
+**Failure it prevents:** parsing free-text instructions and hoping the model formatted an action correctly.
+**Go deeper:** [Tool calling](agentic-ai-features.md#13-tool-calling--schemas-parallel-calls-errors).
+
+<a id="guardrail"></a>
+### Guardrail
+A deterministic or classifier-based check at a boundary (input, retrieved context, tool call, output) that can block, rewrite or escalate a request.
+**Failure it prevents:** a prompt injection or a hallucinated action reaching a side effect because policy lived only in the system prompt.
+**Go deeper:** [Guardrails](agentic-ai-features.md#9-guardrails--security) · [Agent frameworks §11](ai-agent-frameworks.md#11-guardrails-framework-by-framework).
+
+<a id="adk"></a>
+### Agent Development Kit (ADK)
+Google's open-source agent framework: `LlmAgent` leaves reasoned by a model, composed by deterministic sequence/parallel/loop workflow agents, run with a session service.
+**Failure it prevents:** asking one model to self-manage ordering and fan-out that code could guarantee.
+**Go deeper:** [Agent frameworks §5](ai-agent-frameworks.md#5-google-adk--agents-as-a-workflow-tree).
+
+<a id="langgraph"></a>
+### LangGraph
+A graph-shaped agent orchestrator where nodes mutate typed state and a checkpointer persists every step, enabling resume, interrupts and replay.
+**Failure it prevents:** a long agent run losing all progress when the process restarts.
+**Go deeper:** [Agent frameworks §4](ai-agent-frameworks.md#4-langgraph--explicit-state-graphs).
+
+<a id="langfuse"></a>
+### Langfuse
+An open-source LLM observability platform: traces model and tool calls, stores prompt versions, and runs evaluation scores — self-hostable or managed.
+**Failure it prevents:** debugging an agent from application logs that record only the final answer, with no tool arguments or token counts.
+**Go deeper:** [AI tooling map](ai-agent-frameworks.md#15-ai-tooling--deployment-map).
+
+<a id="llm-observability"></a>
+### LLM observability
+Per-span telemetry for model and tool calls — prompt, completion, token counts, latency, cost, tool arguments and errors — usually exported with OpenTelemetry GenAI attributes.
+**Failure it prevents:** a prompt or model change silently degrading quality or doubling spend with no measurement to prove it.
+**Go deeper:** [Tracing & evaluation](ai-agent-frameworks.md#13-tracing-and-evaluation).
+
+<a id="prompt-registry"></a>
+### Prompt registry
+A versioned store for prompt templates, separate from application code, so a prompt change can be reviewed, rolled back and evaluated like a release.
+**Failure it prevents:** a prompt edited in production with no diff, no owner and no way to restore the previous behaviour.
+**Go deeper:** [AI tooling map](ai-agent-frameworks.md#15-ai-tooling--deployment-map).
 
 ---
 

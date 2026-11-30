@@ -6,7 +6,7 @@
 
 # System Design & Technology Guides
 
-<sub>58 SYSTEM DESIGNS · 18 GUIDES · 94 DIAGRAMS (89 INTERACTIVE) · 60 ALGORITHMS · 30-DAY ROADMAP</sub>
+<sub>58 SYSTEM DESIGNS · 19 GUIDES · 94 DIAGRAMS (89 INTERACTIVE) · 60 ALGORITHMS · 30-DAY ROADMAP</sub>
 
 </div>
 
@@ -15,7 +15,7 @@
 
 [![Last commit](https://img.shields.io/github/last-commit/aishwary11/system-design?style=flat-square&color=6366f1&labelColor=0a0a0a)](https://github.com/aishwary11/system-design/commits)
 [![Stars](https://img.shields.io/github/stars/aishwary11/system-design?style=flat-square&color=6366f1&labelColor=0a0a0a)](https://github.com/aishwary11/system-design/stargazers)
-[![Docs](https://img.shields.io/badge/docs-80-6366f1?style=flat-square&labelColor=0a0a0a)](README.md)
+[![Docs](https://img.shields.io/badge/docs-81-6366f1?style=flat-square&labelColor=0a0a0a)](README.md)
 
 High-Level Architecture → Low-Level Design → database design → scaling tiers → interview prep,
 each with a **diagram image** plus a **self-contained interactive HTML** (pan/zoom, search, dark/light, export).
@@ -56,11 +56,11 @@ The industry concept map — the named technique behind each design (Uber's H3, 
 | Surface | What you get | Start |
 | :--- | :--- | :--- |
 | **58 system designs** | Streaming, social, commerce, transport, infrastructure, trust & safety, AI infrastructure and more | [Browse by topic](#system-designs) |
-| **18 guides** | PostgreSQL, Redis, Kafka, MongoDB, Elasticsearch, RabbitMQ, cloud, agentic AI, concepts, LLD, classic LLD problems, tools, networking, operating systems and more | [Jump to guides](#feature-guides) |
+| **19 guides** | PostgreSQL, Redis, Kafka, MongoDB, Elasticsearch, RabbitMQ, cloud, agentic AI, agent frameworks, concepts, LLD, classic LLD problems, tools, networking, operating systems and more | [Jump to guides](#feature-guides) |
 | **Plain-English on-ramp** | Every design opens with a Start-here card; the glossary defines every term | [Learning paths](LEARNING-PATHS.md) |
 | **94 diagrams** | One architecture map per design, plus sequence, lifecycle and anatomy figures where prose alone was doing the work | [Diagram style](#diagrams-archify) |
 | **60 algorithms** | Executable JavaScript — LRU/LFU, consistent hashing, Dijkstra, cuckoo filter, BM25, PageRank, Aho-Corasick and more | [Algorithm library](#algorithms-library) |
-| **37 patterns** | Consistent hashing, CQRS, saga, outbox, circuit breaker, passkeys, cell-based isolation and more | [Techniques](#techniques--patterns) |
+| **41 patterns** | Consistent hashing, virtual shards, CQRS, saga, outbox, circuit breaker, MCP, guardrails, passkeys, cell-based isolation and more | [Techniques](#techniques--patterns) |
 
 ---
 
@@ -288,6 +288,7 @@ The guides cover the technology stack behind the design documents, each with run
 | 16 | <a id="lld-guide"></a> **Low-Level Design** | Thread-safe LRU, hash map without STL, bounded blocking queue, thread pool, priority scheduler, malloc/free allocator, fixed-size object pool, reader–writer lock, ring buffer, async logger, timing wheel, connection pool — each with the invariant, the production reference (CacheLib, Folly, oneTBB, TCMalloc, glibc, Netty, HikariCP) and the failure modes interviewers probe, plus a 25-question coverage map | [View](low-level-design.md) |
 | 17 | <a id="lld-problems-guide"></a> **Classic LLD Problems** | Parking lot, elevator, vending machine, library and ATM — scope, entities, runnable class models, invariants, extension points and failure modes; plus a coverage map for Splitwise, chess, call center, deck, movie booking, ride matching and more | [View](lld-problems.md) |
 | 18 | <a id="tools-guide"></a> **Tools & Technology Selection** | Edge (DNS/CDN/LB/Nginx/HAProxy/Envoy/API gateway/WAF), compute/Kubernetes/serverless, data stores (Postgres/MySQL/Mongo/Cassandra/Dynamo/Redis/ClickHouse/Snowflake/BigQuery/Elastic/Neo4j/vector/S3), caching, Kafka/Rabbit/SQS/SNS/Pulsar/NATS/Temporal, Spark/Flink/Airflow/dbt/Debezium, Prometheus/Grafana/Loki/Jaeger/Tempo/OTel plus profiles/eBPF, Gateway API/IDP, SBOM/SLSA, CI/CD/IaC, AI serving, and a which-tool-when decision table | [View](tools.md) |
+| 19 | <a id="agent-frameworks-guide"></a> **AI Agent Frameworks** | LangChain (runnables & the widest integration catalog), LangGraph (state graphs, checkpointers, interrupts, time travel), Google ADK (sequence/parallel/loop workflow agents, sessions, callbacks, `adk eval`, deploy to Agent Engine), OpenAI Agents SDK (handoffs, input/output guardrails, tracing), CrewAI/AutoGen, LlamaIndex Workflows, Semantic Kernel, MCP adapters per framework, guardrail hooks, durable execution, and the AI tooling map — Langfuse/LangSmith/Phoenix tracing, eval gates (promptfoo, Ragas, DeepEval), gateways (LiteLLM, Portkey), serving (vLLM, SGLang, TGI, Ray Serve/KServe), vector stores, workflow engines, and a canary/auto-rollback deployment pipeline | [View](ai-agent-frameworks.md) |
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
@@ -505,7 +506,7 @@ Executable implementations of the algorithms used across the designs:
 ## Techniques & Patterns
 
 <details>
-<summary><b>37 patterns</b> — click to expand the full table</summary>
+<summary><b>41 patterns</b> — click to expand the full table</summary>
 
 | Technique | Description | Used In |
 | :--- | :--- | :--- |
@@ -546,6 +547,10 @@ Executable implementations of the algorithms used across the designs:
 | Cell-Based Architecture | Independent workload slices and a cell router to contain blast radius | concepts §46, multi-tenant platforms |
 | SBOM + SLSA Provenance | Inventory what shipped and verify where/how it was built | devops §9, code-deployment |
 | Continuous Profiling / eBPF | Code-level CPU visibility and kernel-level flows without app changes | observability-pipeline |
+| Virtual Shards & Slot Routing | Fixed logical partitions behind a versioned slot→node map, so scaling moves slots instead of rehashing keys | concepts §1, redis-features, kafka-features |
+| Tool Calling Contracts | JSON-schema-validated tool arguments, parallel calls, and schema errors returned to the model as observations | agentic-ai-features §13 |
+| MCP Tool Protocol | JSON-RPC tool servers with per-server scopes, cacheable catalogs and a gateway for policy and audit | agentic-ai-features §3, ai-agent-frameworks |
+| Agent Guardrails | Boundary checks at input, context, tool call and output — fail closed on actions, fail open on prose | agentic-ai-features §9, ai-agent-frameworks §11 |
 
 </details>
 
