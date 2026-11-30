@@ -174,7 +174,7 @@
       "sublabel": "LangGraph · ADK · chains",
       "pos": [
         86,
-        70
+        190
       ],
       "size": [
         190,
@@ -285,14 +285,6 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
-    },
-    {
-      "id": "e13",
-      "from": "clients",
-      "to": "fw",
-      "fromSide": "left",
-      "toSide": "right",
-      "variant": "dashed"
     },
     {
       "id": "e14",
