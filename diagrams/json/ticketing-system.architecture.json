@@ -113,7 +113,7 @@
       "id": "st2",
       "type": "database",
       "label": "PostgreSQL",
-      "sublabel": "holds · bookings",
+      "sublabel": "bookings + outbox",
       "pos": [
         520,
         660
@@ -235,13 +235,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
-      "from": "s2",
-      "to": "q",
-      "fromSide": "right",
-      "toSide": "right"
-    },
-    {
       "id": "e-q-c0",
       "from": "q",
       "to": "c0",
@@ -252,6 +245,13 @@
       "id": "e-q-c1",
       "from": "q",
       "to": "c1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st2-q",
+      "from": "st2",
+      "to": "q",
       "fromSide": "bottom",
       "toSide": "top"
     }

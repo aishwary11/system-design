@@ -233,9 +233,9 @@
         <path data-edge-from="s0" data-edge-to="st0" data-edge-key="4" data-edge-id="e-st0" data-composition-points="140,532;140,660" d="M 140 532 L 140 660" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="s1" data-edge-to="st1" data-edge-key="5" data-edge-id="e-st1" data-composition-points="380,532;380,660" d="M 380 532 L 380 660" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="s2" data-edge-to="st2" data-edge-key="6" data-edge-id="e-st2" data-composition-points="620,532;620,660" d="M 620 532 L 620 660" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="s2" data-edge-to="q" data-edge-key="7" data-edge-id="e-s-q" data-composition-points="720,501;744,501;744,891;580,891" d="M 720 501 L 736 501 Q 744 501 744 509 L 744 883 Q 744 891 736 891 L 580 891" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="q" data-edge-to="c0" data-edge-key="8" data-edge-id="e-q-c0" data-composition-points="470,922;470,991;380,991;380,1060" d="M 470 922 L 470 983 Q 470 991 462 991 L 388 991 Q 380 991 380 999 L 380 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="q" data-edge-to="c1" data-edge-key="9" data-edge-id="e-q-c1" data-composition-points="490,922;490,991;620,991;620,1060" d="M 490 922 L 490 983 Q 490 991 498 991 L 612 991 Q 620 991 620 999 L 620 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="q" data-edge-to="c0" data-edge-key="7" data-edge-id="e-q-c0" data-composition-points="470,922;470,991;380,991;380,1060" d="M 470 922 L 470 983 Q 470 991 462 991 L 388 991 Q 380 991 380 999 L 380 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="q" data-edge-to="c1" data-edge-key="8" data-edge-id="e-q-c1" data-composition-points="490,922;490,991;620,991;620,1060" d="M 490 922 L 490 983 Q 490 991 498 991 L 612 991 Q 620 991 620 999 L 620 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="st2" data-edge-to="q" data-edge-key="9" data-edge-id="e-st2-q" data-composition-points="620,722;620,791;480,791;480,860" d="M 620 722 L 620 783 Q 620 791 612 791 L 488 791 Q 480 791 480 799 L 480 860" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
         <g id="node-a0" data-node-id="a0" data-node-label="Web / Kiosk" tabindex="0" role="button" aria-label="Focus Web / Kiosk, clients, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="clients" data-node-context="Architecture component">
@@ -318,8 +318,8 @@
         <text data-detail="context" x="380" y="705" class="t-muted" font-size="9" text-anchor="middle">idempotency</text>
         </g>
 
-        <g id="node-st2" data-node-id="st2" data-node-label="PostgreSQL" tabindex="0" role="button" aria-label="Focus PostgreSQL, holds · bookings, Ticketing System" aria-pressed="false" data-node-kind="database" data-node-sublabel="holds · bookings" data-node-context="Ticketing System">
-          <title>PostgreSQL · holds · bookings · Ticketing System</title>
+        <g id="node-st2" data-node-id="st2" data-node-label="PostgreSQL" tabindex="0" role="button" aria-label="Focus PostgreSQL, bookings + outbox, Ticketing System" aria-pressed="false" data-node-kind="database" data-node-sublabel="bookings + outbox" data-node-context="Ticketing System">
+          <title>PostgreSQL · bookings + outbox · Ticketing System</title>
           <rect x="520" y="660" width="200" height="62" rx="6" class="c-mask"/>
           <rect x="520" y="660" width="200" height="62" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(526 666) scale(0.6875)">
@@ -327,7 +327,7 @@
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="620" y="689" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">PostgreSQL</text>
-        <text data-detail="context" x="620" y="705" class="t-muted" font-size="9" text-anchor="middle">holds · bookings</text>
+        <text data-detail="context" x="620" y="705" class="t-muted" font-size="9" text-anchor="middle">bookings + outbox</text>
         </g>
 
         <g id="node-q" data-node-id="q" data-node-label="Kafka" tabindex="0" role="button" aria-label="Focus Kafka, outbox events, Ticketing System" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="outbox events" data-node-context="Ticketing System">
