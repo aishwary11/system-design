@@ -38,8 +38,8 @@
     {
       "id": "redis",
       "type": "cloud",
-      "label": "Redis 8",
-      "sublabel": "Real-Time Context Layer",
+      "label": "Redis Iris",
+      "sublabel": "context engine · Redis 8",
       "pos": [
         680,
         70
@@ -196,6 +196,14 @@
       "fromSide": "left",
       "toSide": "right",
       "route": "straight"
+    },
+    {
+      "id": "e9-llm-agent",
+      "from": "llm",
+      "to": "agent",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "label": "answer"
     }
   ]
 }

@@ -308,7 +308,7 @@ Every design doc teaches the *mechanism*. This guide records the **named concept
 | **Single-writer matching engine** | One thread per symbol book removes locks and gives deterministic ordering | LMAX, exchanges | [LMAX architecture](https://martinfowler.com/articles/lmax.html) |
 | **Disruptor ring buffer** | Lock-free, cache-friendly hand-off between stages with mechanical-sympathy batching | LMAX | [LMAX](https://martinfowler.com/articles/lmax.html) |
 | **FIX protocol** | The standard order-entry and market-data session protocol between brokers and venues | Exchanges, brokers | [FIX Trading Community](https://www.fixtrading.org/standards/) |
-| **Price bands / circuit breakers** | Per-instrument limits and index-level halts convert a crash into an auction instead of a cascade | Exchanges worldwide | [SEC circuit breakers](https://www.sec.gov/about/circuit-breakers) |
+| **Price bands / circuit breakers** | Per-instrument limits and index-level halts convert a crash into an auction instead of a cascade | Exchanges worldwide | [SEC circuit breakers](https://www.sec.gov/introduction-investing/investing-basics/glossary/market-volatility-procedures-and-circuit-breakers) |
 | **Event-sourced order book** | The log is the truth; the book is a deterministic fold, so recovery and audit are replays | Exchanges | [Event sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) |
 
 ### Algorithmic trading
