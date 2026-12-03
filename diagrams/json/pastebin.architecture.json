@@ -56,7 +56,7 @@
     {
       "id": "s1",
       "type": "backend",
-      "label": "Redirect Service",
+      "label": "URL Service",
       "sublabel": "301/302",
       "pos": [
         280,

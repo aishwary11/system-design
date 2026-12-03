@@ -56,8 +56,8 @@
     {
       "id": "s1",
       "type": "backend",
-      "label": "Payment Svc",
-      "sublabel": "idempotency",
+      "label": "Inventory Service",
+      "sublabel": "atomic hold",
       "pos": [
         280,
         470
@@ -71,9 +71,23 @@
       "id": "s2",
       "type": "backend",
       "label": "Booking Service",
-      "sublabel": "confirm",
+      "sublabel": "confirm · outbox",
       "pos": [
         520,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "backend",
+      "label": "Payment Service",
+      "sublabel": "idempotency",
+      "pos": [
+        760,
         470
       ],
       "size": [
@@ -85,7 +99,7 @@
       "id": "st0",
       "type": "database",
       "label": "Redis",
-      "sublabel": "seat locks",
+      "sublabel": "advisory locks",
       "pos": [
         40,
         660
@@ -98,10 +112,10 @@
     {
       "id": "st1",
       "type": "database",
-      "label": "Stripe",
-      "sublabel": "idempotency",
+      "label": "PostgreSQL",
+      "sublabel": "holds · bookings + outbox",
       "pos": [
-        280,
+        520,
         660
       ],
       "size": [
@@ -112,10 +126,10 @@
     {
       "id": "st2",
       "type": "database",
-      "label": "PostgreSQL",
-      "sublabel": "bookings + outbox",
+      "label": "Stripe",
+      "sublabel": "idempotency",
       "pos": [
-        520,
+        760,
         660
       ],
       "size": [
@@ -175,6 +189,7 @@
         "s0",
         "s1",
         "s2",
+        "s3",
         "st0",
         "st1",
         "st2",
@@ -214,6 +229,13 @@
       "toSide": "top"
     },
     {
+      "id": "e-gw-s3",
+      "from": "gw",
+      "to": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
       "id": "e-st0",
       "from": "s0",
       "to": "st0",
@@ -221,16 +243,30 @@
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-st1a",
       "from": "s1",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st2",
+      "id": "e-st1b",
       "from": "s2",
+      "to": "st1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st2",
+      "from": "s3",
       "to": "st2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st1-q",
+      "from": "st1",
+      "to": "q",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -245,13 +281,6 @@
       "id": "e-q-c1",
       "from": "q",
       "to": "c1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st2-q",
-      "from": "st2",
-      "to": "q",
       "fromSide": "bottom",
       "toSide": "top"
     }

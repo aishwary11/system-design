@@ -24,7 +24,7 @@
 <rect x="380" y="303" width="200" height="60" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="380" y="300" width="200" height="60" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
 <rect x="383" y="303" width="194" height="54" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="480" y="336" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#7c2d12">Event Bus</text>
+<text x="480" y="336" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#7c2d12">Kafka</text>
 <rect x="380" y="423" width="200" height="60" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="380" y="420" width="200" height="60" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
 <rect x="383" y="423" width="194" height="54" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>

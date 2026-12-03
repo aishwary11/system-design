@@ -42,8 +42,8 @@
     {
       "id": "s0",
       "type": "backend",
-      "label": "Fraud Service",
-      "sublabel": "score < 100ms",
+      "label": "Fraud Detection Service",
+      "sublabel": "< 100ms",
       "pos": [
         40,
         470
@@ -98,8 +98,8 @@
     {
       "id": "st0",
       "type": "database",
-      "label": "Settlement Feed",
-      "sublabel": "gateway settlements",
+      "label": "Gateway Settlements",
+      "sublabel": "payout files",
       "pos": [
         280,
         660
@@ -164,20 +164,6 @@
         200,
         62
       ]
-    },
-    {
-      "id": "c1",
-      "type": "backend",
-      "label": "Analytics",
-      "sublabel": "KPIs",
-      "pos": [
-        540,
-        1060
-      ],
-      "size": [
-        200,
-        62
-      ]
     }
   ],
   "boundaries": [
@@ -194,8 +180,7 @@
         "st1",
         "st2",
         "q",
-        "c0",
-        "c1"
+        "c0"
       ]
     }
   ],
@@ -267,13 +252,6 @@
       "id": "e-q-c0",
       "from": "q",
       "to": "c0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-q-c1",
-      "from": "q",
-      "to": "c1",
       "fromSide": "bottom",
       "toSide": "top"
     }

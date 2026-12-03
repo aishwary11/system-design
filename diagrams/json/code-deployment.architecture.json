@@ -26,6 +26,20 @@
       ]
     },
     {
+      "id": "gw",
+      "type": "backend",
+      "label": "Frontend",
+      "sublabel": "status · approvals",
+      "pos": [
+        390,
+        270
+      ],
+      "size": [
+        220,
+        62
+      ]
+    },
+    {
       "id": "s0",
       "type": "backend",
       "label": "CI Orchestrator",
@@ -42,8 +56,8 @@
     {
       "id": "s1",
       "type": "backend",
-      "label": "Deploy Controller",
-      "sublabel": "strategy · batches",
+      "label": "Rollout Workers",
+      "sublabel": "drain · update · resume",
       "pos": [
         280,
         470
@@ -56,10 +70,24 @@
     {
       "id": "s2",
       "type": "backend",
+      "label": "Deploy Controller",
+      "sublabel": "strategy · batches",
+      "pos": [
+        520,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "backend",
       "label": "Health Evaluator",
       "sublabel": "metrics · rollback",
       "pos": [
-        520,
+        760,
         470
       ],
       "size": [
@@ -87,7 +115,7 @@
       "label": "Git Manifests",
       "sublabel": "GitOps",
       "pos": [
-        280,
+        520,
         660
       ],
       "size": [
@@ -101,9 +129,11 @@
       "kind": "region",
       "label": "Code Deployment",
       "wraps": [
+        "gw",
         "s0",
         "s1",
         "s2",
+        "s3",
         "st0",
         "st1"
       ]
@@ -111,9 +141,37 @@
   ],
   "connections": [
     {
-      "id": "e-a0-s0",
+      "id": "e-a0-gw",
       "from": "a0",
+      "to": "gw",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s0",
+      "from": "gw",
       "to": "s0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s3",
+      "from": "gw",
+      "to": "s3",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -126,7 +184,7 @@
     },
     {
       "id": "e-st1",
-      "from": "s1",
+      "from": "s2",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"

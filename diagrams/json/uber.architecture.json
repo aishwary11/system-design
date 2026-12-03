@@ -6,7 +6,7 @@
     "output": "uber.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      1060,
+      1064,
       1170
     ]
   },
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth",
       "pos": [
-        390,
+        422,
         270
       ],
       "size": [
@@ -49,7 +49,7 @@
         470
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
@@ -59,25 +59,25 @@
       "label": "Matching Service",
       "sublabel": "Redis GEORADIUS",
       "pos": [
-        280,
+        244,
         470
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
     {
       "id": "s2",
       "type": "backend",
-      "label": "Location Service",
-      "sublabel": "GPS · 4s",
+      "label": "Fare Service",
+      "sublabel": "ETA + surge",
       "pos": [
-        520,
+        448,
         470
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
@@ -87,11 +87,25 @@
       "label": "Payment Service",
       "sublabel": "charge · payout",
       "pos": [
-        760,
+        652,
         470
       ],
       "size": [
-        200,
+        168,
+        62
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "backend",
+      "label": "Location Service",
+      "sublabel": "GPS · 4s",
+      "pos": [
+        856,
+        470
+      ],
+      "size": [
+        168,
         62
       ]
     },
@@ -105,7 +119,7 @@
         660
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
@@ -115,11 +129,11 @@
       "label": "Redis GEO",
       "sublabel": "locations",
       "pos": [
-        520,
+        244,
         660
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
@@ -133,7 +147,7 @@
         860
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
@@ -147,7 +161,7 @@
         1060
       ],
       "size": [
-        200,
+        168,
         62
       ]
     },
@@ -161,7 +175,7 @@
         1060
       ],
       "size": [
-        200,
+        168,
         62
       ]
     }
@@ -176,6 +190,7 @@
         "s1",
         "s2",
         "s3",
+        "s4",
         "st0",
         "st1",
         "q",
@@ -221,6 +236,13 @@
       "toSide": "top"
     },
     {
+      "id": "e-gw-s4",
+      "from": "gw",
+      "to": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
       "id": "e-st0",
       "from": "s0",
       "to": "st0",
@@ -229,17 +251,17 @@
     },
     {
       "id": "e-st1",
-      "from": "s2",
+      "from": "s1",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
-      "from": "s3",
+      "id": "e-s4-q",
+      "from": "s4",
       "to": "q",
-      "fromSide": "right",
-      "toSide": "right"
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "e-q-c0",

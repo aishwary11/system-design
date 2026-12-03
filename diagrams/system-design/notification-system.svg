@@ -25,11 +25,11 @@
 <rect x="40" y="473" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="40" y="470" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="43" y="473" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="140" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Template Svc</text>
+<text x="140" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Template Service</text>
 <rect x="280" y="473" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="280" y="470" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="283" y="473" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="380" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Preference Svc</text>
+<text x="380" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Preference Service</text>
 <rect x="520" y="473" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="520" y="470" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="523" y="473" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>

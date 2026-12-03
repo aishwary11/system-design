@@ -30,7 +30,7 @@
 <rect x="380" y="423" width="200" height="60" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="380" y="420" width="200" height="60" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="383" y="423" width="194" height="54" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="480" y="456" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Classifier Cascade</text>
+<text x="480" y="456" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Classifier Service</text>
 <rect x="380" y="543" width="200" height="60" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="380" y="540" width="200" height="60" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="383" y="543" width="194" height="54" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
@@ -66,6 +66,6 @@
 <rect x="760" y="903" width="160" height="60" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="760" y="900" width="160" height="60" rx="12" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="1.4"/>
 <rect x="763" y="903" width="154" height="54" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="840" y="936" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#0c4a6e">Model Registry</text>
+<text x="840" y="936" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#0c4a6e">Training Pipeline</text>
 <defs><marker id="arr-content-moderation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker><marker id="arrEm-content-moderation" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#10b981"/></marker></defs>
 </svg>

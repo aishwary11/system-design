@@ -28,7 +28,7 @@
     {
       "id": "gw",
       "type": "backend",
-      "label": "WS Gateway",
+      "label": "WebSocket Gateway",
       "sublabel": "persistent conns",
       "pos": [
         420,
