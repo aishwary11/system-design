@@ -13,6 +13,7 @@ import {
   readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, cpSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { buildSearchIndex } from './build-search-index.mjs';
 
 const ROOT = process.cwd();
 const SITE = join(ROOT, 'site');
@@ -160,7 +161,7 @@ const html = `<!doctype html>
 <body>
 <header>
   <h1>📚 System Design — Interactive Diagrams</h1>
-  <p class="meta"><span><b>${total}</b> interactive architecture diagrams</span><a href="simulator/">capacity &amp; cost simulator ↗</a><a href="https://github.com/aishwary11/system-design">source on GitHub ↗</a></p>
+  <p class="meta"><span><b>${total}</b> interactive architecture diagrams</span><a href="search/">search every design, guide &amp; diagram ↗</a><a href="simulator/">capacity &amp; cost simulator ↗</a><a href="https://github.com/aishwary11/system-design">source on GitHub ↗</a></p>
 </header>
 <main>
 ${planningTools}
@@ -172,7 +173,9 @@ ${sections}
 `;
 
 writeFileSync(join(SITE, 'index.html'), html);
+const search = buildSearchIndex(ROOT, SITE);
 console.log(`site: ${total} diagrams (${specs.length} specs, ${unmapped} unmapped) -> ${SITE}`);
+console.log(`search: ${search.entries} entries (${search.designs} designs, ${search.guides} guides, ${search.diagrams} diagrams) -> ${join(SITE, 'search')}`);
 for (const c of CATEGORIES) console.log(`  ${c.dir}: ${groups.get(c.dir).length}`);
 console.log(`  topics: ${topicBlocks.length} from README, ${placed.size} designs mapped, ${orphans.length} unplaced`);
 if (missingDiagrams.length) console.warn(`  warn: README topics without a diagram: ${missingDiagrams.join(', ')}`);
