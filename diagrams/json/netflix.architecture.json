@@ -6,7 +6,7 @@
     "output": "netflix.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -189,6 +189,34 @@
         148,
         62
       ]
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "Open Connect CDN",
+      "sublabel": "ISP appliances",
+      "pos": [
+        810,
+        960
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "shield",
+      "type": "database",
+      "label": "Shield Cache",
+      "sublabel": "origin miss collapse",
+      "pos": [
+        810,
+        1078
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -207,7 +235,9 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "cdn",
+        "shield"
       ]
     }
   ],
@@ -307,6 +337,21 @@
       "id": "e14-stream-worker2",
       "from": "stream",
       "to": "worker2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e16-svc2-cdn",
+      "from": "svc2",
+      "to": "cdn",
+      "fromSide": "right",
+      "toSide": "top",
+      "label": "segments"
+    },
+    {
+      "id": "e17-cdn-shield",
+      "from": "cdn",
+      "to": "shield",
       "fromSide": "bottom",
       "toSide": "top"
     }

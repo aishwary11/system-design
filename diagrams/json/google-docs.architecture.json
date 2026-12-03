@@ -6,7 +6,7 @@
     "output": "google-docs.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -188,6 +188,20 @@
         148,
         62
       ]
+    },
+    {
+      "id": "wsgw",
+      "type": "backend",
+      "label": "WebSocket Gateway",
+      "sublabel": "OT over WS",
+      "pos": [
+        660,
+        322
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -206,7 +220,8 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "wsgw"
       ]
     }
   ],
@@ -308,6 +323,21 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e16-clients-wsgw",
+      "from": "clients",
+      "to": "wsgw",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "e17-wsgw-lb",
+      "from": "wsgw",
+      "to": "lb",
+      "fromSide": "bottom",
+      "toSide": "right",
+      "label": "OT ops"
     }
   ]
 }

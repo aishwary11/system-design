@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "viewBox": [
       960,
-      1762
+      1840
     ]
   },
   "components": [
@@ -188,6 +188,48 @@
         148,
         62
       ]
+    },
+    {
+      "id": "pushp",
+      "type": "external",
+      "label": "FCM / APNs",
+      "sublabel": "iOS · Android",
+      "pos": [
+        70,
+        1720
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "emailp",
+      "type": "external",
+      "label": "SendGrid / SES",
+      "sublabel": "transactional email",
+      "pos": [
+        338,
+        1720
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "smsp",
+      "type": "external",
+      "label": "Twilio / Nexmo",
+      "sublabel": "global SMS",
+      "pos": [
+        606,
+        1720
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -306,6 +348,27 @@
       "id": "e14-stream-worker2",
       "from": "stream",
       "to": "worker2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e16-worker0-pushp",
+      "from": "worker0",
+      "to": "pushp",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e17-worker1-emailp",
+      "from": "worker1",
+      "to": "emailp",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e18-worker2-smsp",
+      "from": "worker2",
+      "to": "smsp",
       "fromSide": "bottom",
       "toSide": "top"
     }

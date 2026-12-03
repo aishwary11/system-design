@@ -6,7 +6,7 @@
     "output": "url-shortener.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -188,6 +188,20 @@
         148,
         62
       ]
+    },
+    {
+      "id": "idgen",
+      "type": "backend",
+      "label": "ID Generator",
+      "sublabel": "pre-generated keys",
+      "pos": [
+        77,
+        960
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -206,7 +220,8 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "idgen"
       ]
     }
   ],
@@ -250,8 +265,8 @@
       "id": "e6-svc0-store0",
       "from": "svc0",
       "to": "store0",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "left",
+      "toSide": "left"
     },
     {
       "id": "e7-svc1-store1",
@@ -306,6 +321,13 @@
       "id": "e14-stream-worker2",
       "from": "stream",
       "to": "worker2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e16-svc0-idgen",
+      "from": "svc0",
+      "to": "idgen",
       "fromSide": "bottom",
       "toSide": "top"
     }

@@ -6,7 +6,7 @@
     "output": "ecommerce.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -188,6 +188,62 @@
         148,
         62
       ]
+    },
+    {
+      "id": "pay",
+      "type": "backend",
+      "label": "Payment Svc",
+      "sublabel": "Stripe · Razorpay",
+      "pos": [
+        810,
+        960
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "inv",
+      "type": "backend",
+      "label": "Inventory Svc",
+      "sublabel": "holds · stock",
+      "pos": [
+        810,
+        1078
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "wh",
+      "type": "backend",
+      "label": "Warehouse Svc",
+      "sublabel": "pick · pack",
+      "pos": [
+        810,
+        1330
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "ship",
+      "type": "backend",
+      "label": "Shipping Svc",
+      "sublabel": "carrier handoff",
+      "pos": [
+        810,
+        1450
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -206,7 +262,11 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "pay",
+        "inv",
+        "wh",
+        "ship"
       ]
     }
   ],
@@ -308,6 +368,36 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e16-svc2-pay",
+      "from": "svc2",
+      "to": "pay",
+      "fromSide": "right",
+      "toSide": "top",
+      "label": "authorize"
+    },
+    {
+      "id": "e17-svc2-inv",
+      "from": "svc2",
+      "to": "inv",
+      "fromSide": "right",
+      "toSide": "right",
+      "label": "reserve"
+    },
+    {
+      "id": "e18-stream-wh",
+      "from": "stream",
+      "to": "wh",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e19-stream-ship",
+      "from": "stream",
+      "to": "ship",
+      "fromSide": "bottom",
+      "toSide": "left"
     }
   ]
 }

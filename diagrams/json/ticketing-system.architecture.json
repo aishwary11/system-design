@@ -6,7 +6,7 @@
     "output": "ticketing-system.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -188,6 +188,20 @@
         148,
         62
       ]
+    },
+    {
+      "id": "inv",
+      "type": "backend",
+      "label": "Inventory Svc",
+      "sublabel": "holds · stock",
+      "pos": [
+        810,
+        960
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -206,7 +220,8 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "inv"
       ]
     }
   ],
@@ -308,6 +323,14 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e16-lb-inv",
+      "from": "lb",
+      "to": "inv",
+      "fromSide": "right",
+      "toSide": "top",
+      "label": "hold"
     }
   ]
 }

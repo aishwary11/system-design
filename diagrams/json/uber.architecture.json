@@ -6,7 +6,7 @@
     "output": "uber.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -189,6 +189,34 @@
         148,
         62
       ]
+    },
+    {
+      "id": "pay",
+      "type": "backend",
+      "label": "Payment Svc",
+      "sublabel": "charge · payout",
+      "pos": [
+        810,
+        960
+      ],
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "loc",
+      "type": "backend",
+      "label": "Location Svc",
+      "sublabel": "GPS · 4s pings",
+      "pos": [
+        810,
+        574
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -207,7 +235,9 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "pay",
+        "loc"
       ]
     }
   ],
@@ -309,6 +339,28 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e16-svc2-pay",
+      "from": "svc2",
+      "to": "pay",
+      "fromSide": "right",
+      "toSide": "top",
+      "label": "charge"
+    },
+    {
+      "id": "e17-lb-loc",
+      "from": "lb",
+      "to": "loc",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e18-loc-stream",
+      "from": "loc",
+      "to": "stream",
+      "fromSide": "right",
+      "toSide": "right"
     }
   ]
 }

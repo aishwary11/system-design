@@ -6,7 +6,7 @@
     "output": "parking-system.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
+      1040,
       1762
     ]
   },
@@ -189,6 +189,20 @@
         148,
         62
       ]
+    },
+    {
+      "id": "prox",
+      "type": "backend",
+      "label": "Proximity Svc",
+      "sublabel": "geo search · slots",
+      "pos": [
+        660,
+        322
+      ],
+      "size": [
+        148,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -207,7 +221,8 @@
         "store0",
         "store1",
         "store2",
-        "stream"
+        "stream",
+        "prox"
       ]
     }
   ],
@@ -309,6 +324,21 @@
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e16-clients-prox",
+      "from": "clients",
+      "to": "prox",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "e17-prox-lb",
+      "from": "prox",
+      "to": "lb",
+      "fromSide": "bottom",
+      "toSide": "right",
+      "label": "nearby slots"
     }
   ]
 }
