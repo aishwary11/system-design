@@ -6,242 +6,204 @@
     "output": "ecommerce.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      1040,
-      1762
+      1104,
+      1170
     ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
       "label": "Web / Mobile",
-      "sublabel": "Admin Panel",
+      "sublabel": "shoppers",
       "pos": [
-        338,
+        400,
         70
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "edge",
+      "id": "gw",
       "type": "backend",
-      "label": "WAF / API Gateway",
-      "sublabel": "TLS / Auth / Rate Limit",
+      "label": "API Gateway",
+      "sublabel": "TLS · auth",
       "pos": [
-        332,
-        322
+        422,
+        270
       ],
       "size": [
-        161,
+        220,
         62
       ]
     },
     {
-      "id": "lb",
-      "type": "backend",
-      "label": "Load Balancer (ALB)",
-      "pos": [
-        330,
-        574
-      ],
-      "size": [
-        165,
-        62
-      ]
-    },
-    {
-      "id": "svc0",
+      "id": "s0",
       "type": "backend",
       "label": "Product Svc",
-      "tag": "→ Service Mesh · → Metrics",
+      "sublabel": "browse · Redis cache",
       "pos": [
-        80,
-        826
+        40,
+        470
       ],
       "size": [
-        148,
+        168,
         62
       ]
     },
     {
-      "id": "svc1",
+      "id": "s1",
       "type": "backend",
       "label": "Cart Service",
-      "tag": "→ Service Mesh · → Metrics",
+      "sublabel": "Redis TTL 7d",
       "pos": [
-        338,
-        826
+        244,
+        470
       ],
       "size": [
-        148,
+        168,
         62
       ]
     },
     {
-      "id": "svc2",
-      "type": "backend",
-      "label": "Order Service",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        596,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker0",
-      "type": "backend",
-      "label": "Order Workers",
-      "pos": [
-        80,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker1",
-      "type": "backend",
-      "label": "Analytics",
-      "pos": [
-        338,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker2",
-      "type": "backend",
-      "label": "Notifications",
-      "pos": [
-        596,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store0",
-      "type": "database",
-      "label": "PostgreSQL + Redis",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        70,
-        1078
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "store1",
-      "type": "database",
-      "label": "Redis + DynamoDB",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        338,
-        1078
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store2",
-      "type": "database",
-      "label": "PostgreSQL + Kafka",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        596,
-        1078
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "stream",
-      "type": "messagebus",
-      "label": "Kafka",
-      "tag": "→ DLQ",
-      "pos": [
-        338,
-        1330
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "pay",
+      "id": "s2",
       "type": "backend",
       "label": "Payment Svc",
       "sublabel": "Stripe · Razorpay",
       "pos": [
-        810,
-        960
+        448,
+        470
       ],
       "size": [
-        148,
+        168,
         62
       ]
     },
     {
-      "id": "inv",
+      "id": "s3",
       "type": "backend",
       "label": "Inventory Svc",
-      "sublabel": "holds · stock",
+      "sublabel": "optimistic lock",
       "pos": [
-        810,
-        1078
+        652,
+        470
       ],
       "size": [
-        148,
+        168,
         62
       ]
     },
     {
-      "id": "wh",
+      "id": "s4",
       "type": "backend",
-      "label": "Warehouse Svc",
+      "label": "Order Service",
+      "sublabel": "ACID + outbox",
+      "pos": [
+        856,
+        470
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "st0",
+      "type": "database",
+      "label": "DynamoDB",
+      "sublabel": "product catalog",
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "st1",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "cart · cache",
+      "pos": [
+        244,
+        660
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "st2",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "orders · outbox",
+      "pos": [
+        856,
+        660
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "q",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "order_placed",
+      "pos": [
+        432,
+        860
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "backend",
+      "label": "Warehouse",
       "sublabel": "pick · pack",
       "pos": [
-        810,
-        1330
+        192,
+        1060
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "ship",
+      "id": "c1",
       "type": "backend",
-      "label": "Shipping Svc",
+      "label": "Shipping",
       "sublabel": "carrier handoff",
       "pos": [
-        810,
-        1450
+        432,
+        1060
       ],
       "size": [
-        148,
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "backend",
+      "label": "Notifications",
+      "sublabel": "email · push",
+      "pos": [
+        672,
+        1060
+      ],
+      "size": [
+        200,
         62
       ]
     }
@@ -249,155 +211,113 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "E-Commerce",
+      "label": "Ecommerce",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream",
-        "pay",
-        "inv",
-        "wh",
-        "ship"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "st0",
+        "st1",
+        "st2",
+        "q",
+        "c0",
+        "c1",
+        "c2"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
-      "from": "clients",
-      "to": "edge",
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
-      "from": "edge",
-      "to": "lb",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
-      "from": "lb",
-      "to": "svc2",
+      "id": "e-gw-s3",
+      "from": "gw",
+      "to": "s3",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
+      "id": "e-gw-s4",
+      "from": "gw",
+      "to": "s4",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
+      "id": "e-st0",
+      "from": "s0",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
+      "id": "e-st1",
+      "from": "s1",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e9-store0-stream",
-      "from": "store0",
-      "to": "stream",
+      "id": "e-st2",
+      "from": "s4",
+      "to": "st2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
+      "id": "e-s-q",
+      "from": "s4",
+      "to": "q"
+    },
+    {
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
+      "id": "e-q-c1",
+      "from": "q",
+      "to": "c1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e12-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
+      "id": "e-q-c2",
+      "from": "q",
+      "to": "c2",
       "fromSide": "bottom",
       "toSide": "top"
-    },
-    {
-      "id": "e13-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e14-stream-worker2",
-      "from": "stream",
-      "to": "worker2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e16-svc2-pay",
-      "from": "svc2",
-      "to": "pay",
-      "fromSide": "right",
-      "toSide": "top",
-      "label": "authorize"
-    },
-    {
-      "id": "e17-svc2-inv",
-      "from": "svc2",
-      "to": "inv",
-      "fromSide": "right",
-      "toSide": "right",
-      "label": "reserve"
-    },
-    {
-      "id": "e18-stream-wh",
-      "from": "stream",
-      "to": "wh",
-      "fromSide": "right",
-      "toSide": "left"
-    },
-    {
-      "id": "e19-stream-ship",
-      "from": "stream",
-      "to": "ship",
-      "fromSide": "bottom",
-      "toSide": "left"
     }
   ]
 }

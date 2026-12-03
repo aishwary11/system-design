@@ -6,228 +6,162 @@
     "output": "notification-system.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      1840
+      1060,
+      1170
     ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
       "label": "Web / Mobile",
-      "sublabel": "API Clients",
+      "sublabel": "clients",
       "pos": [
-        338,
+        400,
         70
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "edge",
+      "id": "gw",
       "type": "backend",
-      "label": "WAF / API Gateway",
-      "sublabel": "TLS / Auth / Rate Limit",
+      "label": "API Gateway",
+      "sublabel": "TLS · auth",
       "pos": [
-        332,
-        322
+        390,
+        270
       ],
       "size": [
-        161,
+        220,
         62
       ]
     },
     {
-      "id": "lb",
-      "type": "backend",
-      "label": "Load Balancer (ALB)",
-      "pos": [
-        330,
-        574
-      ],
-      "size": [
-        165,
-        62
-      ]
-    },
-    {
-      "id": "svc0",
-      "type": "backend",
-      "label": "Notification Svc",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        80,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "svc1",
+      "id": "s0",
       "type": "backend",
       "label": "Template Svc",
-      "tag": "→ Service Mesh · → Metrics",
+      "sublabel": "render",
       "pos": [
-        338,
-        826
+        40,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc2",
+      "id": "s1",
       "type": "backend",
       "label": "Preference Svc",
-      "tag": "→ Service Mesh · → Metrics",
+      "sublabel": "opt-out",
       "pos": [
-        596,
-        826
+        280,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "worker0",
+      "id": "s2",
       "type": "backend",
-      "label": "Push Workers",
+      "label": "Notification Svc",
+      "sublabel": "dedup · route",
       "pos": [
-        80,
-        1582
+        520,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "worker1",
-      "type": "backend",
-      "label": "Email Workers",
-      "pos": [
-        338,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker2",
-      "type": "backend",
-      "label": "SMS Workers",
-      "pos": [
-        596,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store0",
-      "type": "database",
-      "label": "PostgreSQL + Redis",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        70,
-        1078
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "store1",
-      "type": "database",
-      "label": "Handlebars + Redis",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        338,
-        1078
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "store2",
+      "id": "st0",
       "type": "database",
       "label": "PostgreSQL",
-      "tag": "→ Multi-AZ Replica",
+      "sublabel": "notifications + outbox",
       "pos": [
-        606,
-        1078
+        40,
+        660
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "stream",
+      "id": "st1",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "idempotency · prefs",
+      "pos": [
+        280,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "q",
       "type": "messagebus",
       "label": "Kafka",
-      "tag": "→ DLQ",
+      "sublabel": "priority topics",
       "pos": [
-        338,
-        1330
+        380,
+        860
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "pushp",
-      "type": "external",
-      "label": "FCM / APNs",
-      "sublabel": "iOS · Android",
+      "id": "c0",
+      "type": "backend",
+      "label": "Push Workers",
+      "sublabel": "FCM · APNs",
       "pos": [
-        70,
-        1720
+        280,
+        1060
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "emailp",
-      "type": "external",
-      "label": "SendGrid / SES",
-      "sublabel": "transactional email",
+      "id": "c1",
+      "type": "backend",
+      "label": "Email Workers",
+      "sublabel": "SendGrid · SES",
       "pos": [
-        338,
-        1720
+        520,
+        1060
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "smsp",
-      "type": "external",
-      "label": "Twilio / Nexmo",
-      "sublabel": "global SMS",
+      "id": "c2",
+      "type": "backend",
+      "label": "SMS Workers",
+      "sublabel": "Twilio",
       "pos": [
-        606,
-        1720
+        760,
+        1060
       ],
       "size": [
-        148,
+        200,
         62
       ]
     }
@@ -237,138 +171,87 @@
       "kind": "region",
       "label": "Notification System",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "st0",
+        "st1",
+        "q",
+        "c0",
+        "c1",
+        "c2"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
-      "from": "clients",
-      "to": "edge",
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
-      "from": "edge",
-      "to": "lb",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
-      "from": "lb",
-      "to": "svc2",
+      "id": "e-st0",
+      "from": "s2",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
+      "id": "e-st1",
+      "from": "s2",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
+      "id": "e-s-q",
+      "from": "s2",
+      "to": "q",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
+      "id": "e-q-c1",
+      "from": "q",
+      "to": "c1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e9-store0-stream",
-      "from": "store0",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e12-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e13-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e14-stream-worker2",
-      "from": "stream",
-      "to": "worker2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e16-worker0-pushp",
-      "from": "worker0",
-      "to": "pushp",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e17-worker1-emailp",
-      "from": "worker1",
-      "to": "emailp",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e18-worker2-smsp",
-      "from": "worker2",
-      "to": "smsp",
+      "id": "e-q-c2",
+      "from": "q",
+      "to": "c2",
       "fromSide": "bottom",
       "toSide": "top"
     }

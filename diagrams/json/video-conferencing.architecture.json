@@ -6,186 +6,92 @@
     "output": "video-conferencing.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      1762
+      1060,
+      1170
     ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
-      "label": "Web / Mobile",
-      "sublabel": "Desktop App",
+      "label": "Participants",
+      "sublabel": "clients",
       "pos": [
-        342,
+        400,
         70
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "edge",
+      "id": "gw",
       "type": "backend",
-      "label": "WAF / API Gateway",
-      "sublabel": "TLS / Auth / Rate Limit",
+      "label": "Signaling Service",
+      "sublabel": "WebRTC",
       "pos": [
-        335,
-        322
+        390,
+        270
       ],
       "size": [
-        161,
+        220,
         62
       ]
     },
     {
-      "id": "lb",
+      "id": "s0",
       "type": "backend",
-      "label": "Load Balancer",
+      "label": "Media Server (SFU)",
+      "sublabel": "fan-out",
       "pos": [
-        342,
-        574
+        40,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc0",
+      "id": "s1",
       "type": "backend",
-      "label": "Signaling Svc",
-      "tag": "→ Service Mesh · → Metrics",
+      "label": "Recording",
+      "sublabel": "S3 + transcode",
       "pos": [
-        84,
-        826
+        280,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc1",
+      "id": "s2",
       "type": "backend",
-      "label": "Media Server",
-      "tag": "→ Service Mesh · → Metrics",
+      "label": "Chat Service",
+      "sublabel": "WebSocket",
       "pos": [
-        342,
-        826
+        520,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc2",
-      "type": "backend",
-      "label": "Recording Svc",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        600,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker0",
-      "type": "backend",
-      "label": "Recording Workers",
-      "pos": [
-        70,
-        1582
-      ],
-      "size": [
-        151,
-        62
-      ]
-    },
-    {
-      "id": "worker1",
-      "type": "backend",
-      "label": "Analytics",
-      "pos": [
-        331,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker2",
-      "type": "backend",
-      "label": "Notification Workers",
-      "pos": [
-        589,
-        1582
-      ],
-      "size": [
-        172,
-        62
-      ]
-    },
-    {
-      "id": "store0",
+      "id": "st0",
       "type": "database",
-      "label": "WebSocket + Redis",
-      "tag": "→ Multi-AZ Replica",
+      "label": "S3",
+      "sublabel": "recordings",
       "pos": [
-        82,
-        1078
+        280,
+        660
       ],
       "size": [
-        151,
-        62
-      ]
-    },
-    {
-      "id": "store1",
-      "type": "database",
-      "label": "SFU (mediasoup)",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        343,
-        1078
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store2",
-      "type": "database",
-      "label": "S3 + FFmpeg",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        601,
-        1078
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "stream",
-      "type": "messagebus",
-      "label": "Kafka",
-      "tag": "→ DLQ",
-      "pos": [
-        342,
-        1330
-      ],
-      "size": [
-        148,
+        200,
         62
       ]
     }
@@ -195,117 +101,47 @@
       "kind": "region",
       "label": "Video Conferencing",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "st0"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
-      "from": "clients",
-      "to": "edge",
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
-      "from": "edge",
-      "to": "lb",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
-      "from": "lb",
-      "to": "svc2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e9-store0-stream",
-      "from": "store0",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e12-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e13-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e14-stream-worker2",
-      "from": "stream",
-      "to": "worker2",
+      "id": "e-st0",
+      "from": "s1",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     }

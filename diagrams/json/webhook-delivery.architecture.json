@@ -100,7 +100,7 @@
       "label": "PostgreSQL",
       "tag": "subscriptions + delivery log",
       "pos": [
-        70,
+        80,
         1078
       ],
       "size": [
@@ -128,7 +128,7 @@
       "label": "Redis",
       "tag": "quotas + breaker state",
       "pos": [
-        606,
+        596,
         1078
       ],
       "size": [

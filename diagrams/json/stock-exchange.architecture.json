@@ -5,108 +5,151 @@
     "title": "Stock Exchange — System Architecture",
     "output": "stock-exchange.architecture.html",
     "quality_profile": "showcase",
-    "viewBox": [960, 1762]
+    "viewBox": [
+      1060,
+      1170
+    ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
-      "label": "Traders / OMS",
-      "sublabel": "FIX / WS Clients",
-      "pos": [335, 70],
-      "size": [148, 62]
+      "label": "Broker OMS",
+      "sublabel": "FIX",
+      "pos": [
+        400,
+        70
+      ],
+      "size": [
+        200,
+        62
+      ]
     },
     {
-      "id": "edge",
+      "id": "gw",
       "type": "backend",
       "label": "FIX Gateway",
-      "sublabel": "TLS / Auth / Throttle",
-      "pos": [328, 322],
-      "size": [161, 62]
+      "sublabel": "auth · sequencing",
+      "pos": [
+        420,
+        270
+      ],
+      "size": [
+        220,
+        62
+      ]
     },
     {
-      "id": "lb",
+      "id": "s0",
       "type": "backend",
-      "label": "Order Router (ALB)",
-      "pos": [326, 574],
-      "size": [165, 62]
+      "label": "Order Router",
+      "sublabel": "symbol shard",
+      "pos": [
+        40,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
     },
     {
-      "id": "svc0",
+      "id": "s1",
       "type": "backend",
-      "label": "Risk Check Svc",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [77, 826],
-      "size": [148, 62]
+      "label": "Risk Check",
+      "sublabel": "margin < 100µs",
+      "pos": [
+        280,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
     },
     {
-      "id": "svc1",
-      "type": "backend",
-      "label": "Matching Engine",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [335, 826],
-      "size": [148, 62]
-    },
-    {
-      "id": "svc2",
-      "type": "backend",
-      "label": "Market Data Svc",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [593, 826],
-      "size": [148, 62]
-    },
-    {
-      "id": "worker0",
-      "type": "backend",
-      "label": "Clearing Workers",
-      "pos": [70, 1582],
-      "size": [151, 62]
-    },
-    {
-      "id": "worker1",
-      "type": "backend",
-      "label": "Settlement (T+1)",
-      "pos": [331, 1582],
-      "size": [148, 62]
-    },
-    {
-      "id": "worker2",
+      "id": "s2",
       "type": "backend",
       "label": "Feed Handlers",
-      "pos": [589, 1582],
-      "size": [158, 62]
+      "sublabel": "normalize",
+      "pos": [
+        520,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
     },
     {
-      "id": "store0",
+      "id": "s3",
+      "type": "backend",
+      "label": "Matching Engine",
+      "sublabel": "single writer",
+      "pos": [
+        760,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st0",
       "type": "database",
-      "label": "Order DB (SQL)",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [72, 1078],
-      "size": [158, 62]
+      "label": "ClickHouse",
+      "sublabel": "ticks",
+      "pos": [
+        520,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
     },
     {
-      "id": "store1",
+      "id": "st1",
       "type": "database",
-      "label": "Order Book (In-Mem)",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [340, 1078],
-      "size": [148, 62]
+      "label": "In-Memory Book",
+      "sublabel": "order book",
+      "pos": [
+        760,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
     },
     {
-      "id": "store2",
-      "type": "database",
-      "label": "ClickHouse (Ticks)",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [598, 1078],
-      "size": [148, 62]
-    },
-    {
-      "id": "stream",
+      "id": "q",
       "type": "messagebus",
-      "label": "Kafka (Market Data)",
-      "tag": "→ DLQ",
-      "pos": [335, 1330],
-      "size": [148, 62]
+      "label": "Kafka",
+      "sublabel": "trades",
+      "pos": [
+        430,
+        860
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "backend",
+      "label": "Clearing Workers",
+      "sublabel": "net obligations",
+      "pos": [
+        430,
+        1060
+      ],
+      "size": [
+        200,
+        62
+      ]
     }
   ],
   "boundaries": [
@@ -114,35 +157,81 @@
       "kind": "region",
       "label": "Stock Exchange",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "st0",
+        "st1",
+        "q",
+        "c0"
       ]
     }
   ],
   "connections": [
-    { "id": "e1-clients-edge", "from": "clients", "to": "edge", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e2-edge-lb", "from": "edge", "to": "lb", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e3-lb-svc0", "from": "lb", "to": "svc0", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e4-lb-svc1", "from": "lb", "to": "svc1", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e5-lb-svc2", "from": "lb", "to": "svc2", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e6-svc0-store0", "from": "svc0", "to": "store0", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e7-svc1-store1", "from": "svc1", "to": "store1", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e8-svc2-store2", "from": "svc2", "to": "store2", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e9-store0-stream", "from": "store0", "to": "stream", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e10-store1-stream", "from": "store1", "to": "stream", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e11-store2-stream", "from": "store2", "to": "stream", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e12-stream-worker0", "from": "stream", "to": "worker0", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e13-stream-worker1", "from": "stream", "to": "worker1", "fromSide": "bottom", "toSide": "top" },
-    { "id": "e14-stream-worker2", "from": "stream", "to": "worker2", "fromSide": "bottom", "toSide": "top" }
+    {
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s3",
+      "from": "gw",
+      "to": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st0",
+      "from": "s2",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st1",
+      "from": "s3",
+      "to": "st1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s-q",
+      "from": "s3",
+      "to": "q",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
   ]
 }

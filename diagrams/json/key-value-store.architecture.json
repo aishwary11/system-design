@@ -6,186 +6,92 @@
     "output": "key-value-store.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      1762
+      1060,
+      1170
     ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
-      "label": "Web / Mobile",
-      "sublabel": "API Clients",
+      "label": "Clients",
+      "sublabel": "put/get",
       "pos": [
-        349,
+        400,
         70
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "edge",
+      "id": "gw",
       "type": "backend",
-      "label": "WAF / API Gateway",
-      "sublabel": "TLS / Auth / Rate Limit",
+      "label": "Partition Service",
+      "sublabel": "hash key",
       "pos": [
-        343,
-        322
+        420,
+        270
       ],
       "size": [
-        161,
+        220,
         62
       ]
     },
     {
-      "id": "lb",
+      "id": "s0",
       "type": "backend",
-      "label": "Load Balancer",
+      "label": "Replication",
+      "sublabel": "N replicas",
       "pos": [
-        349,
-        574
+        40,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc0",
+      "id": "s1",
       "type": "backend",
-      "label": "KV Store",
-      "tag": "→ Service Mesh · → Metrics",
+      "label": "Anti-entropy",
+      "sublabel": "Merkle trees",
       "pos": [
-        91,
-        826
+        280,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc1",
+      "id": "s2",
       "type": "backend",
-      "label": "Replication Svc",
-      "tag": "→ Service Mesh · → Metrics",
+      "label": "Compaction",
+      "sublabel": "SSTables",
       "pos": [
-        349,
-        826
+        520,
+        470
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "svc2",
-      "type": "backend",
-      "label": "Partition Svc",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        607,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker0",
-      "type": "backend",
-      "label": "Compaction Workers",
-      "pos": [
-        74,
-        1582
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "worker1",
-      "type": "backend",
-      "label": "Analytics",
-      "pos": [
-        342,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker2",
-      "type": "backend",
-      "label": "Anti-entropy Workers",
-      "pos": [
-        600,
-        1582
-      ],
-      "size": [
-        172,
-        62
-      ]
-    },
-    {
-      "id": "store0",
+      "id": "st0",
       "type": "database",
-      "label": "Custom Storage Engine",
-      "tag": "→ Multi-AZ Replica",
+      "label": "Storage Engine + Quorum",
+      "sublabel": "SSTables + WAL · read/write sets",
       "pos": [
-        70,
-        1078
+        40,
+        660
       ],
       "size": [
-        180,
-        62
-      ]
-    },
-    {
-      "id": "store1",
-      "type": "database",
-      "label": "Quorum R+W",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        360,
-        1078
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store2",
-      "type": "database",
-      "label": "Consistent Hashing",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        618,
-        1078
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "stream",
-      "type": "messagebus",
-      "label": "Kafka",
-      "tag": "→ DLQ",
-      "pos": [
-        349,
-        1330
-      ],
-      "size": [
-        148,
+        200,
         62
       ]
     }
@@ -193,119 +99,49 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "Key-Value Store",
+      "label": "Key Value Store",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "st0"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
-      "from": "clients",
-      "to": "edge",
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
-      "from": "edge",
-      "to": "lb",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
-      "from": "lb",
-      "to": "svc2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e9-store0-stream",
-      "from": "store0",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e12-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e13-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e14-stream-worker2",
-      "from": "stream",
-      "to": "worker2",
+      "id": "e-st0",
+      "from": "s0",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     }

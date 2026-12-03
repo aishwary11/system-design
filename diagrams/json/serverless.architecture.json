@@ -6,186 +6,134 @@
     "output": "serverless.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      1762
+      1060,
+      1170
     ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
-      "label": "Web / Mobile",
+      "label": "Developer",
+      "sublabel": "invoke",
       "pos": [
-        335,
+        400,
         70
       ],
       "size": [
-        148,
-        62
-      ],
-      "sublabel": "API Clients"
-    },
-    {
-      "id": "edge",
-      "type": "backend",
-      "label": "WAF / API Gateway",
-      "pos": [
-        328,
-        322
-      ],
-      "size": [
-        161,
-        62
-      ],
-      "sublabel": "TLS / Auth / Rate Limit"
-    },
-    {
-      "id": "lb",
-      "type": "backend",
-      "label": "Load Balancer (ALB)",
-      "pos": [
-        326,
-        574
-      ],
-      "size": [
-        165,
+        200,
         62
       ]
     },
     {
-      "id": "svc0",
+      "id": "gw",
       "type": "backend",
-      "label": "Invoke Frontend",
+      "label": "Frontend",
+      "sublabel": "auth",
       "pos": [
-        77,
-        826
+        390,
+        270
       ],
       "size": [
-        148,
+        220,
         62
-      ],
-      "tag": "→ Service Mesh · → Metrics"
+      ]
     },
     {
-      "id": "svc1",
+      "id": "s0",
+      "type": "backend",
+      "label": "Worker Manager",
+      "sublabel": "microVM",
+      "pos": [
+        40,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "backend",
+      "label": "Autoscaler",
+      "sublabel": "concurrency",
+      "pos": [
+        280,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s2",
       "type": "backend",
       "label": "Placement Svc",
+      "sublabel": "warm/cold",
       "pos": [
-        335,
-        826
+        520,
+        470
       ],
       "size": [
-        148,
+        200,
         62
-      ],
-      "tag": "→ Service Mesh · → Metrics"
+      ]
     },
     {
-      "id": "svc2",
-      "type": "backend",
-      "label": "Event Service",
-      "pos": [
-        593,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ],
-      "tag": "→ Service Mesh · → Metrics"
-    },
-    {
-      "id": "store0",
+      "id": "st0",
       "type": "database",
-      "label": "PostgreSQL Control",
+      "label": "Image Cache",
+      "sublabel": "NVMe",
       "pos": [
-        72,
-        1078
+        40,
+        660
       ],
       "size": [
-        158,
+        200,
         62
-      ],
-      "tag": "→ Multi-AZ Replica"
+      ]
     },
     {
-      "id": "store1",
+      "id": "st1",
       "type": "database",
-      "label": "Redis Placement",
+      "label": "Snapshots",
+      "sublabel": "memory",
       "pos": [
-        340,
-        1078
+        280,
+        660
       ],
       "size": [
-        148,
+        200,
         62
-      ],
-      "tag": "→ Multi-AZ Replica"
+      ]
     },
     {
-      "id": "store2",
-      "type": "database",
-      "label": "Snapshot Store",
-      "pos": [
-        598,
-        1078
-      ],
-      "size": [
-        148,
-        62
-      ],
-      "tag": "→ Multi-AZ Replica"
-    },
-    {
-      "id": "stream",
+      "id": "q",
       "type": "messagebus",
-      "label": "Event Queue",
+      "label": "Invoke Queue",
+      "sublabel": "async",
       "pos": [
-        335,
-        1330
+        380,
+        860
       ],
       "size": [
-        148,
-        62
-      ],
-      "tag": "→ DLQ"
-    },
-    {
-      "id": "worker0",
-      "type": "backend",
-      "label": "Worker Managers",
-      "pos": [
-        70,
-        1582
-      ],
-      "size": [
-        151,
+        200,
         62
       ]
     },
     {
-      "id": "worker1",
+      "id": "c0",
       "type": "backend",
-      "label": "Autoscalers",
+      "label": "Billing",
+      "sublabel": "1ms meter",
       "pos": [
-        331,
-        1582
+        280,
+        1060
       ],
       "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker2",
-      "type": "backend",
-      "label": "Billing Meters",
-      "pos": [
-        589,
-        1582
-      ],
-      "size": [
-        158,
+        200,
         62
       ]
     }
@@ -195,117 +143,71 @@
       "kind": "region",
       "label": "Serverless Platform",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "st0",
+        "st1",
+        "q",
+        "c0"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e-clients-edge",
-      "from": "clients",
-      "to": "edge",
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-edge-lb",
-      "from": "edge",
-      "to": "lb",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-lb-svc2",
-      "from": "lb",
-      "to": "svc2",
+      "id": "e-st0",
+      "from": "s0",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
+      "id": "e-st1",
+      "from": "s0",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "id": "e-s-q",
+      "from": "s2",
+      "to": "q",
+      "fromSide": "right",
+      "toSide": "right"
     },
     {
-      "id": "e-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-store0-stream",
-      "from": "store0",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-store1-stream",
-      "from": "store1",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-store2-stream",
-      "from": "store2",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-stream-worker2",
-      "from": "stream",
-      "to": "worker2",
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
       "fromSide": "bottom",
       "toSide": "top"
     }

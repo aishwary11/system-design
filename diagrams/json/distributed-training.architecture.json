@@ -168,7 +168,10 @@
       "toSide": "top",
       "variant": "dashed",
       "label": "restore",
-      "labelAt": [411, 1406]
+      "labelAt": [
+        411,
+        1406
+      ]
     }
   ]
 }

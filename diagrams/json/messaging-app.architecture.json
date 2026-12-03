@@ -6,200 +6,162 @@
     "output": "messaging-app.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      1040,
-      1762
+      1060,
+      1170
     ]
   },
   "components": [
     {
-      "id": "clients",
+      "id": "a0",
       "type": "external",
-      "label": "Mobile / Web",
-      "sublabel": "Desktop App",
+      "label": "Mobile / Desktop",
+      "sublabel": "clients",
       "pos": [
-        335,
+        400,
         70
       ],
       "size": [
-        148,
+        200,
         62
       ]
     },
     {
-      "id": "edge",
+      "id": "gw",
       "type": "backend",
-      "label": "WAF / API Gateway",
-      "sublabel": "TLS / Auth / Rate Limit",
-      "pos": [
-        328,
-        322
-      ],
-      "size": [
-        161,
-        62
-      ]
-    },
-    {
-      "id": "lb",
-      "type": "backend",
-      "label": "Load Balancer",
-      "pos": [
-        335,
-        574
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "svc0",
-      "type": "backend",
-      "label": "Chat Service",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        77,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "svc1",
-      "type": "backend",
-      "label": "Media Service",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        335,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "svc2",
-      "type": "backend",
-      "label": "Presence Svc",
-      "tag": "→ Service Mesh · → Metrics",
-      "pos": [
-        593,
-        826
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker0",
-      "type": "backend",
-      "label": "Push Workers",
-      "pos": [
-        77,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker1",
-      "type": "backend",
-      "label": "Analytics",
-      "pos": [
-        335,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "worker2",
-      "type": "backend",
-      "label": "Media Transcoder",
-      "pos": [
-        593,
-        1582
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store0",
-      "type": "database",
-      "label": "Cassandra + Redis",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        70,
-        1078
-      ],
-      "size": [
-        151,
-        62
-      ]
-    },
-    {
-      "id": "store1",
-      "type": "database",
-      "label": "S3 + CDN",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        331,
-        1078
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "store2",
-      "type": "database",
-      "label": "Redis (heartbeats)",
-      "tag": "→ Multi-AZ Replica",
-      "pos": [
-        589,
-        1078
-      ],
-      "size": [
-        158,
-        62
-      ]
-    },
-    {
-      "id": "stream",
-      "type": "messagebus",
-      "label": "Kafka",
-      "tag": "→ DLQ",
-      "pos": [
-        335,
-        1330
-      ],
-      "size": [
-        148,
-        62
-      ]
-    },
-    {
-      "id": "wsgw",
-      "type": "backend",
-      "label": "WebSocket Gateway",
+      "label": "WS Gateway",
       "sublabel": "persistent conns",
       "pos": [
-        660,
-        322
+        420,
+        270
       ],
       "size": [
-        148,
+        220,
+        62
+      ]
+    },
+    {
+      "id": "s0",
+      "type": "backend",
+      "label": "Media Service",
+      "sublabel": "S3 + CDN",
+      "pos": [
+        40,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "backend",
+      "label": "Chat Service",
+      "sublabel": "Cassandra writes",
+      "pos": [
+        280,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "backend",
+      "label": "Presence Service",
+      "sublabel": "heartbeats",
+      "pos": [
+        520,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st0",
+      "type": "database",
+      "label": "S3 + CDN",
+      "sublabel": "media",
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st1",
+      "type": "database",
+      "label": "Cassandra",
+      "sublabel": "messages",
+      "pos": [
+        280,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st2",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "heartbeats",
+      "pos": [
+        520,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "q",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "chat · presence events",
+      "pos": [
+        430,
+        860
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "backend",
+      "label": "Analytics",
+      "sublabel": "DAU",
+      "pos": [
+        310,
+        1060
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c1",
+      "type": "backend",
+      "label": "Push Workers",
+      "sublabel": "offline push",
+      "pos": [
+        550,
+        1060
+      ],
+      "size": [
+        200,
         62
       ]
     }
@@ -209,135 +171,89 @@
       "kind": "region",
       "label": "Messaging App",
       "wraps": [
-        "edge",
-        "lb",
-        "svc0",
-        "svc1",
-        "svc2",
-        "worker0",
-        "worker1",
-        "worker2",
-        "store0",
-        "store1",
-        "store2",
-        "stream",
-        "wsgw"
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "st0",
+        "st1",
+        "st2",
+        "q",
+        "c0",
+        "c1"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
-      "from": "clients",
-      "to": "edge",
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
-      "from": "edge",
-      "to": "lb",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
-      "from": "lb",
-      "to": "svc2",
+      "id": "e-st0",
+      "from": "s0",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
+      "id": "e-st1",
+      "from": "s1",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
+      "id": "e-st2",
+      "from": "s2",
+      "to": "st2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e9-store0-stream",
-      "from": "store0",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e12-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e13-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e14-stream-worker2",
-      "from": "stream",
-      "to": "worker2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e16-clients-wsgw",
-      "from": "clients",
-      "to": "wsgw",
+      "id": "e-s-q",
+      "from": "s2",
+      "to": "q",
       "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
+      "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e17-wsgw-lb",
-      "from": "wsgw",
-      "to": "lb",
+      "id": "e-q-c1",
+      "from": "q",
+      "to": "c1",
       "fromSide": "bottom",
-      "toSide": "right",
-      "label": "route"
+      "toSide": "top"
     }
   ]
 }
