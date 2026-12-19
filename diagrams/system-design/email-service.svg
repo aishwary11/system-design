@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1060" width="900" role="img" aria-label="Email Service — System Architecture">
+<title>Email Service — System Architecture</title>
+<rect x="0.5" y="0.5" width="1179" height="1059" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="22" y="216" width="1086" height="744" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="7 5"/>
+<rect x="34" y="224" width="113.60000000000001" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="90.80000000000001" y="238" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">Email Service</text>
+<path d="M590 122 L590 146 L606 146 L606 226 L580 226 L580 250" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M560 312 L560 381 L140 381 L140 450" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M580 312 L580 381 L410 381 L410 450" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M600 312 L600 381 L700 381 L700 450" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M240 481 L310 481" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M510 481 L600 481" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)" stroke-dasharray="5 4"/>
+<path d="M140 512 L140 536 L156 536 L156 636 L130 636 L130 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M400 512 L400 586 L340 586 L340 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M420 512 L420 586 L540 586 L540 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M700 512 L700 586 L770 586 L770 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M990 512 L990 1000 L340 1000 L340 722" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)" stroke-dasharray="5 4"/>
+<path d="M540 722 L540 801 L590 801 L590 880" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<path d="M690 911 L990 911 L990 512" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-email-service)"/>
+<rect x="480" y="63" width="220" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="480" y="60" width="220" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+<rect x="483" y="63" width="214" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="590" y="96" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#064e3b">Mail Clients</text>
+<rect x="470" y="253" width="220" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="470" y="250" width="220" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="473" y="253" width="214" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="580" y="286" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Mail Gateway</text>
+<rect x="40" y="453" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="40" y="450" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="43" y="453" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="140" y="486" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Spam &amp; Auth</text>
+<rect x="310" y="453" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="310" y="450" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="313" y="453" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="410" y="486" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Mailbox Service</text>
+<rect x="600" y="453" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="600" y="450" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="603" y="453" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="700" y="486" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Search Service</text>
+<rect x="890" y="453" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="890" y="450" width="200" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="893" y="453" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="990" y="486" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Delivery Agent</text>
+<rect x="40" y="663" width="180" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="40" y="660" width="180" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="43" y="663" width="174" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="130" y="696" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Redis</text>
+<rect x="450" y="663" width="180" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="450" y="660" width="180" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="453" y="663" width="174" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="540" y="696" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">PostgreSQL</text>
+<rect x="680" y="663" width="180" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="680" y="660" width="180" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="683" y="663" width="174" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="770" y="696" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Elasticsearch</text>
+<rect x="250" y="663" width="180" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="250" y="660" width="180" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="253" y="663" width="174" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="340" y="696" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
+<rect x="490" y="883" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="490" y="880" width="200" height="62" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+<rect x="493" y="883" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="590" y="916" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#7c2d12">Kafka</text>
+<defs><marker id="arr-email-service" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker><marker id="arrEm-email-service" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#10b981"/></marker></defs>
+</svg>

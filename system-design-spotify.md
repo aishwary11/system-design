@@ -363,7 +363,7 @@ const audio = new AudioService(); console.log("Audio service ready");
 
 ---
 
-<nav>← [serverless](system-design-serverless.md) · [All guides](README.md) · [stock exchange](system-design-stock-exchange.md) →</nav>
+<nav>← [splitwise](system-design-splitwise.md) · [All guides](README.md) · [stock exchange](system-design-stock-exchange.md) →</nav>
 
 ---
 

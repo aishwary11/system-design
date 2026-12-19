@@ -6,9 +6,9 @@
 
 # Classic LLD Problems
 
-**Parking lot, elevator, vending machine, library, ATM — the object models interviewers expect, with runnable invariants.**
+**Parking lot, elevator, vending machine, library, ATM, Splitwise — the object models interviewers expect, with runnable invariants.**
 
-<sub>5 PROBLEMS · 5 STATE MODELS · 12 EXTENSION POINTS</sub>
+<sub>6 PROBLEMS · 6 STATE MODELS · 13 EXTENSION POINTS</sub>
 
 </div>
 
@@ -20,7 +20,7 @@
 ## On this page
 
 <details open>
-<summary><b>10 sections</b></summary>
+<summary><b>11 sections</b></summary>
 
 1. [How to Answer a Classic LLD Question](#1-how-to-answer-a-classic-lld-question)
 2. [Parking Lot](#2-parking-lot)
@@ -28,10 +28,11 @@
 4. [Vending Machine](#4-vending-machine)
 5. [Library Management](#5-library-management)
 6. [ATM](#6-atm)
-7. [Coverage Map: The Rest of the Classic Set](#7-coverage-map-the-rest-of-the-classic-set)
-8. [Design Pattern Cheat Sheet](#8-design-pattern-cheat-sheet)
-9. [Hidden Tips & Tricks](#hidden-tips--tricks)
-10. [Do's & Don'ts](#dos--donts)
+7. [Splitwise](#7-splitwise)
+8. [Coverage Map: The Rest of the Classic Set](#8-coverage-map-the-rest-of-the-classic-set)
+9. [Design Pattern Cheat Sheet](#9-design-pattern-cheat-sheet)
+10. [Hidden Tips & Tricks](#hidden-tips--tricks)
+11. [Do's & Don'ts](#dos--donts)
 
 </details>
 
@@ -591,7 +592,158 @@ console.log(atm.withdraw(700)); // { amount: 700, notes: [[500,1],[200,1]], bala
 
 ---
 
-## 7. Coverage Map: The Rest of the Classic Set
+## 7. Splitwise
+
+**Scope.** Users create groups, add shared expenses with a split rule (equal, exact, percent, shares), see net balances, record settlements, and get simplified settle-up suggestions. Out of scope: real payment processing, receipt OCR, and live FX lookup — the expense stores the rate snapshot it was created with.
+
+**Core entities.**
+
+| Entity | Owns | Key behavior |
+| :--- | :--- | :--- |
+| `User` | id, name, default currency | `owes()`, `isOwed()` |
+| `Group` | id, members, currency, ledger | `addExpense()`, `settle()`, `balances()` |
+| `Expense` | payer, amountMinor, split rule, shares, version | `sharesFor()`, `total()` |
+| `ExpenseShare` | expenseId, userId, owedMinor | — |
+| `Settlement` | from, to, amountMinor, idempotencyKey | `apply()` |
+| `DebtSimplifier` | — | `simplify(balances)` |
+
+**Relationships.** `Group 1 → * Expense`; `Expense 1 → * ExpenseShare`; `Group 1 → * Settlement`; `User * ↔ * Group` through membership; balances are **derived** from the ledger, never stored as truth.
+
+**Key interfaces.**
+
+```js
+class SplitPolicy {
+  static equal(amountMinor, userIds) {
+    const ids = [...userIds].sort();
+    const base = Math.floor(amountMinor / ids.length);
+    let rem = amountMinor - base * ids.length;
+    return Object.fromEntries(ids.map((id) => [id, base + (rem-- > 0 ? 1 : 0)]));
+  }
+  static exact(amountMinor, shares) {
+    const sum = Object.values(shares).reduce((a, b) => a + b, 0);
+    if (sum !== amountMinor) throw new Error('shares must sum to total');
+    return { ...shares };
+  }
+}
+
+class Expense {
+  constructor(id, payerId, amountMinor, shares) {
+    const sum = Object.values(shares).reduce((a, b) => a + b, 0);
+    if (sum !== amountMinor) throw new Error('split does not sum to total');
+    this.id = id; this.payerId = payerId; this.amountMinor = amountMinor;
+    this.shares = shares; this.version = 1; this.deleted = false;
+  }
+}
+
+class Group {
+  constructor(id, currency = 'USD') {
+    this.id = id; this.currency = currency;
+    this.members = new Set(); this.entries = [];
+    this.idempotency = new Map(); this.nextId = 1;
+  }
+  addMember(userId) { this.members.add(userId); }
+  addExpense(key, payerId, amountMinor, split) {
+    if (this.idempotency.has(key)) return this.idempotency.get(key);   // retry-safe
+    if (!this.members.has(payerId)) throw new Error('payer is not a member');
+    for (const uid of Object.keys(split)) {
+      if (!this.members.has(uid)) throw new Error('participant is not a member');
+    }
+    const expense = new Expense(this.nextId++, payerId, amountMinor, split);
+    this.idempotency.set(key, expense);
+    this.entries.push(expense);
+    return expense;
+  }
+  editExpense(expenseId, expectedVersion, patch) {
+    const e = this.entries.find((x) => x.id === expenseId);
+    if (!e) throw new Error('unknown expense');
+    if (e.version !== expectedVersion) throw new Error('version conflict: reload first');
+    if (patch.shares) {
+      const sum = Object.values(patch.shares).reduce((a, b) => a + b, 0);
+      if (sum !== (patch.amountMinor ?? e.amountMinor)) throw new Error('split does not sum to total');
+      e.shares = patch.shares;
+    }
+    if (patch.amountMinor !== undefined) e.amountMinor = patch.amountMinor;
+    e.version += 1;
+    return e;
+  }
+  removeExpense(expenseId, expectedVersion) {
+    const e = this.entries.find((x) => x.id === expenseId);
+    if (!e || e.version !== expectedVersion) throw new Error('version conflict');
+    e.deleted = true; e.version += 1;          // soft delete keeps the audit trail
+  }
+  settle(key, fromId, toId, amountMinor) {
+    if (this.idempotency.has(key)) return this.idempotency.get(key);
+    if (fromId === toId) throw new Error('cannot settle with yourself');
+    if (!this.members.has(fromId) || !this.members.has(toId)) throw new Error('not a member');
+    const s = { kind: 'settlement', fromId, toId, amountMinor, key };
+    this.idempotency.set(key, s);
+    this.entries.push(s);
+    return s;
+  }
+  balances() {
+    const net = new Map([...this.members].map((id) => [id, 0]));
+    for (const e of this.entries) {
+      if (e.kind === 'settlement') {
+        net.set(e.fromId, net.get(e.fromId) + e.amountMinor);
+        net.set(e.toId, net.get(e.toId) - e.amountMinor);
+        continue;
+      }
+      if (e.deleted) continue;
+      net.set(e.payerId, net.get(e.payerId) + e.amountMinor);
+      for (const [uid, owed] of Object.entries(e.shares)) {
+        net.set(uid, net.get(uid) - owed);
+      }
+    }
+    return Object.fromEntries([...net].filter(([, v]) => v !== 0));
+  }
+  suggestSettlements() {
+    const bal = this.balances();
+    const debtors = Object.entries(bal).filter(([, v]) => v < 0)
+      .map(([id, v]) => ({ id, amt: -v })).sort((a, b) => b.amt - a.amt);
+    const creditors = Object.entries(bal).filter(([, v]) => v > 0)
+      .map(([id, v]) => ({ id, amt: v })).sort((a, b) => b.amt - a.amt);
+    const out = [];
+    let i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const d = debtors[i], c = creditors[j];
+      const pay = Math.min(d.amt, c.amt);
+      if (pay > 0) out.push({ from: d.id, to: c.id, amountMinor: pay });
+      d.amt -= pay; c.amt -= pay;
+      if (d.amt === 0) i++;
+      if (c.amt === 0) j++;
+    }
+    return out;
+  }
+}
+
+const g = new Group('trip');
+['ana', 'bo', 'cy', 'di'].forEach((u) => g.addMember(u));
+const e = g.addExpense('exp-1', 'ana', 1200, SplitPolicy.equal(1200, ['ana', 'bo', 'cy', 'di']));
+g.addExpense('exp-1', 'ana', 1200, SplitPolicy.equal(1200, ['ana', 'bo', 'cy', 'di'])); // duplicate -> same expense
+console.log(e.shares, g.balances()); // ana 900, others -300 each
+console.log(g.suggestSettlements()); // bo, cy, di each pay ana 300
+```
+
+**Invariants.**
+
+| Invariant | Why it matters | Test |
+| :--- | :--- | :--- |
+| Shares sum to the expense amount | money is never created or lost | submit a split that misses a cent |
+| Net balances in a group sum to zero | every debt has a matching credit | after add/edit/delete/settle, sum balances |
+| Retry with the same idempotency key is a no-op | offline mobile retries must not double-charge | post `exp-1` twice |
+| Edit checks the version | two devices cannot silently overwrite each other | edit with a stale version -> reject |
+| Delete is soft | audit trail survives | remove, then inspect entries |
+| Split rounding is deterministic | same inputs always give the same cents | split 1000 among 3 |
+
+**Extend it.** Swap the split rule with a `SplitPolicy` strategy (equal, exact, percent, shares); make money a `Money` value object with integer minor units and a currency; add `RecurringExpense` that emits expenses on a schedule; keep membership history so a member who leaves still owes what they borrowed; add an append-only `ExpenseEvent` log (event sourcing) to rebuild balances and audit edits; process settle-up payments through a provider with the same idempotency key.
+
+**What breaks.** Two phones edit the same expense (version conflict -> 409, reload, retry); a retried add after a network timeout (idempotency key returns the original); a member tries to leave while balances are open (block removal or keep them as a guest member until settled); a deleted expense appears in an old screenshot (soft delete keeps history, balances exclude it); a 200-member group simplifies on every read (cache balances in Redis, compute suggestions on demand); a foreign-currency expense after the rate moves (store the rate snapshot at creation, never recompute history).
+
+**Sources.** [System Design Primer — OOD prompts](https://github.com/donnemartin/system-design-primer#object-oriented-design-interview-questions-with-solutions) · [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) · [Strategy pattern](https://refactoring.guru/design-patterns/strategy) · [Splitwise HLD](system-design-splitwise.md).
+
+---
+
+## 8. Coverage Map: The Rest of the Classic Set
 
 The five designs above cover the state-heavy prompts. These are the other prompts that show up in LLD rounds, and where the mechanics already live:
 
@@ -603,18 +755,17 @@ The five designs above cover the state-heavy prompts. These are the other prompt
 | Circular array / ring buffer | head/tail, overwrite vs block | [Concurrent ring buffer](low-level-design.md#10-concurrent-ring-buffer) |
 | Hash map / LRU | buckets, eviction, thread safety | [LLD §2–§3](low-level-design.md#2-thread-safe-lru-cache) |
 | Snake & Ladder | board, dice, snakes, turn order | State + Strategy; no persistence needed |
-| Splitwise | users, groups, expenses, settle-up | Graph + greedy debt simplification |
 | Hotel / movie booking | inventory holds, seat locks, expiry | [Ticketing](system-design-ticketing-system.md) · [Airbnb](system-design-airbnb.md) |
 | Ride-hailing | driver matching, trip state | [Uber](system-design-uber.md) |
 | Food delivery | order state, restaurant/menu, dispatch | [Food delivery](system-design-food-delivery.md) |
 | Meeting scheduler | calendars, recurrence, free/busy | [Google Calendar](system-design-google-calendar.md) |
 | Chess | board, piece movement, check/checkmate | Command (undo) + Strategy (AI); validate king safety after every move |
 
-**How to use the map:** if the prompt is state-heavy (parking, elevator, vending, ATM), copy the scope → entities → invariants → state table sequence. If it is data-heavy (Splitwise, booking), start from the invariants and the storage model, then add classes. Do not force every prompt into the same diagram.
+**How to use the map:** if the prompt is state-heavy (parking, elevator, vending, ATM), copy the scope → entities → invariants → state table sequence. If it is data-heavy (expenses, booking), start from the invariants and the storage model, then add classes. Do not force every prompt into the same diagram.
 
 ---
 
-## 8. Design Pattern Cheat Sheet
+## 9. Design Pattern Cheat Sheet
 
 Use the weakest pattern that removes the change you actually expect. The interview trap is naming a pattern before naming the problem it solves.
 
@@ -649,7 +800,7 @@ Use the weakest pattern that removes the change you actually expect. The intervi
 
 ---
 
-## Hidden Tips & Tricks
+## 10. Hidden Tips & Tricks
 
 - **Start with the invariant, not the class list.** "One active ticket per spot" is the design; the classes are how you enforce it.
 - **Use composition before inheritance.** `PricingStrategy`, `AssignmentStrategy`, and `PaymentMethod` are interfaces, not base classes with a deep hierarchy.
@@ -660,7 +811,7 @@ Use the weakest pattern that removes the change you actually expect. The intervi
 
 ---
 
-## Do's & Don'ts
+## 11. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :-- | :-- |

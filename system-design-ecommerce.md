@@ -567,7 +567,7 @@ function search_products(query, filters = undefined, page = 1, limit = 20) {
 
 ---
 
-<nav>← [distributed lock manager](system-design-distributed-lock-manager.md) · [All guides](README.md) · [file storage](system-design-file-storage.md) →</nav>
+<nav>← [distributed lock manager](system-design-distributed-lock-manager.md) · [All guides](README.md) · [email service](system-design-email-service.md) →</nav>
 
 ---
 

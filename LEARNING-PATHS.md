@@ -6,7 +6,7 @@
 
 # Learning Paths — How to Read This Library
 
-<sub>3 ROUTES · 58 DESIGNS · 16 GUIDES · 1 COVERAGE MAP</sub>
+<sub>3 ROUTES · 60 DESIGNS · 16 GUIDES · 1 COVERAGE MAP</sub>
 
 </div>
 
@@ -421,7 +421,7 @@ If you cannot fill a line, that is the section to reread.
 
 - **Read the trade-off table before the architecture.** It tells you which decisions were contested, which is where the interview lives.
 - **The "Watch out for" line is the most valuable sentence in each doc.** It is the mistake the design exists to avoid.
-- **Do not memorise 58 designs.** Memorise the six questions and the ten patterns; the designs are combinations.
+- **Do not memorise 60 designs.** Memorise the six questions and the ten patterns; the designs are combinations.
 - **When a doc feels dense, find the diagram and trace one request.** Prose explains; the diagram locates.
 - **Read the failure table out loud.** "What happens when X dies?" is the follow-up to every design answer.
 

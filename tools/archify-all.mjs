@@ -6,7 +6,7 @@
  *   node tools/archify-all.mjs deliver
  *
  * Deliver layout (topic folders):
- *   diagrams/system-design/<topic>.architecture.html (58 system-design docs)
+ *   diagrams/system-design/<topic>.architecture.html (60 system-design docs)
  *   diagrams/concepts/concept-*.architecture.html    (sharding / replication / quorum)
  *   diagrams/features/<tech>-*.architecture.html     (technology and AI feature maps)
  *   diagrams/template.html                           (README reference diagram)

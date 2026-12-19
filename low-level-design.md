@@ -916,7 +916,7 @@ The preparation document that prompted this guide lists 25 prompts. Twelve are p
 | 24 | Model loading & eviction across GPUs | [GPU Scheduler & Model Lifecycle](system-design-gpu-scheduler.md) | **New** |
 | 25 | Checkpoint & recovery for distributed training | [Distributed Training Checkpoints](system-design-distributed-training.md) | **New** |
 
-**Classic object-oriented prompts:** the 25-question set above is concurrency-heavy. Parking lot, elevator, vending machine, library management, ATM, Splitwise, chess, and movie booking are covered in [Classic LLD Problems](lld-problems.md), so this guide stays focused on primitives rather than repeating object models.
+**Classic object-oriented prompts:** the 25-question set above is concurrency-heavy. Parking lot, elevator, vending machine, library management, ATM, [Splitwise](lld-problems.md#7-splitwise), chess, and movie booking are covered in [Classic LLD Problems](lld-problems.md), so this guide stays focused on primitives rather than repeating object models.
 
 **15 NEW · 10 LINKED EXISTING DOCS · 0 DUPLICATE TOPICS**
 

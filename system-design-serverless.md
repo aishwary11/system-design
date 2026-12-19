@@ -349,7 +349,7 @@ Real systems add snapshot-restore (Firecracker VM snapshots restore in ~10 ms vs
 
 ---
 
-<nav>← [search engine](system-design-search-engine.md) · [All guides](README.md) · [spotify](system-design-spotify.md) →</nav>
+<nav>← [search engine](system-design-search-engine.md) · [All guides](README.md) · [splitwise](system-design-splitwise.md) →</nav>
 
 ---
 

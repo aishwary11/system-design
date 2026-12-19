@@ -6,7 +6,7 @@
     "output": "llm-inference.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      1060,
+      1120,
       1170
     ]
   },
@@ -42,14 +42,14 @@
     {
       "id": "s0",
       "type": "backend",
-      "label": "Tokenizer",
+      "label": "Tokenizer Svc",
       "sublabel": "prompt tokens",
       "pos": [
-        40,
+        30,
         470
       ],
       "size": [
-        200,
+        176,
         62
       ]
     },
@@ -59,11 +59,11 @@
       "label": "Batching Scheduler",
       "sublabel": "continuous batching",
       "pos": [
-        280,
+        230,
         470
       ],
       "size": [
-        200,
+        176,
         62
       ]
     },
@@ -73,25 +73,39 @@
       "label": "Prefill Workers",
       "sublabel": "chunked prefill",
       "pos": [
-        520,
+        430,
         470
       ],
       "size": [
-        200,
+        176,
         62
       ]
     },
     {
       "id": "s3",
       "type": "backend",
-      "label": "GPU Decode Pool",
+      "label": "Prefill / Decode",
       "sublabel": "tensor parallel",
       "pos": [
-        760,
+        630,
         470
       ],
       "size": [
-        200,
+        176,
+        62
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "backend",
+      "label": "Response Svc",
+      "sublabel": "token fan-out",
+      "pos": [
+        830,
+        470
+      ],
+      "size": [
+        176,
         62
       ]
     },
@@ -101,7 +115,7 @@
       "label": "KV-Cache Pool",
       "sublabel": "page tables",
       "pos": [
-        520,
+        420,
         660
       ],
       "size": [
@@ -115,7 +129,7 @@
       "label": "Kafka",
       "sublabel": "telemetry",
       "pos": [
-        380,
+        430,
         860
       ],
       "size": [
@@ -165,7 +179,8 @@
         "st0",
         "q",
         "c0",
-        "c1"
+        "c1",
+        "s4"
       ]
     }
   ],
@@ -174,6 +189,20 @@
       "id": "e-a0-gw",
       "from": "a0",
       "to": "gw",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-q-c1",
+      "from": "q",
+      "to": "c1",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -206,30 +235,44 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-gw-s4",
+      "from": "gw",
+      "to": "s4",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s0-st0",
+      "from": "s0",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s2-st0",
       "from": "s2",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s3-s4",
       "from": "s3",
-      "to": "q",
+      "to": "s4",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s4-a0",
+      "from": "s4",
+      "to": "a0",
       "fromSide": "right",
       "toSide": "right"
     },
     {
-      "id": "e-q-c0",
-      "from": "q",
-      "to": "c0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-q-c1",
-      "from": "q",
-      "to": "c1",
+      "id": "e-s3-q",
+      "from": "s3",
+      "to": "q",
       "fromSide": "bottom",
       "toSide": "top"
     }

@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Email Service — System Architecture",
+    "output": "email-service.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1180,
+      1060
+    ]
+  },
+  "components": [
+    {
+      "id": "a0",
+      "type": "external",
+      "label": "Mail Clients",
+      "sublabel": "web · mobile · SMTP",
+      "pos": [
+        480,
+        60
+      ],
+      "size": [
+        220,
+        62
+      ]
+    },
+    {
+      "id": "gw",
+      "type": "backend",
+      "label": "Mail Gateway",
+      "sublabel": "SMTP · HTTPS · auth",
+      "pos": [
+        470,
+        250
+      ],
+      "size": [
+        220,
+        62
+      ]
+    },
+    {
+      "id": "s0",
+      "type": "backend",
+      "label": "Spam & Auth",
+      "sublabel": "SPF · DKIM · DMARC",
+      "pos": [
+        40,
+        450
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "backend",
+      "label": "Mailbox Service",
+      "sublabel": "threads · labels",
+      "pos": [
+        310,
+        450
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "backend",
+      "label": "Search Service",
+      "sublabel": "query · rank",
+      "pos": [
+        600,
+        450
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "backend",
+      "label": "Delivery Agent",
+      "sublabel": "SMTP · retries",
+      "pos": [
+        890,
+        450
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st0",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "rate · reputation",
+      "pos": [
+        40,
+        660
+      ],
+      "size": [
+        180,
+        62
+      ]
+    },
+    {
+      "id": "st1",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "messages + outbox",
+      "pos": [
+        450,
+        660
+      ],
+      "size": [
+        180,
+        62
+      ]
+    },
+    {
+      "id": "st2",
+      "type": "database",
+      "label": "Elasticsearch",
+      "sublabel": "search index",
+      "pos": [
+        680,
+        660
+      ],
+      "size": [
+        180,
+        62
+      ]
+    },
+    {
+      "id": "st3",
+      "type": "database",
+      "label": "Object Store",
+      "sublabel": "bodies · attachments",
+      "pos": [
+        250,
+        660
+      ],
+      "size": [
+        180,
+        62
+      ]
+    },
+    {
+      "id": "q",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "outbox events",
+      "pos": [
+        490,
+        880
+      ],
+      "size": [
+        200,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Email Service",
+      "wraps": [
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "st0",
+        "st1",
+        "st2",
+        "st3",
+        "q"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s0-s1",
+      "from": "s0",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-s2",
+      "from": "s1",
+      "to": "s2",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-st0",
+      "from": "s0",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st3",
+      "from": "s1",
+      "to": "st3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st1",
+      "from": "s1",
+      "to": "st1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st2",
+      "from": "s2",
+      "to": "st2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s3-st3",
+      "from": "s3",
+      "to": "st3",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "variant": "dashed",
+      "via": [
+        [
+          990,
+          1000
+        ],
+        [
+          340,
+          1000
+        ]
+      ]
+    },
+    {
+      "id": "e-st1-q",
+      "from": "st1",
+      "to": "q",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-q-s3",
+      "from": "q",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "bottom"
+    }
+  ]
+}

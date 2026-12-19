@@ -166,7 +166,8 @@
     {
       "id": "worker1",
       "type": "backend",
-      "label": "Retry / Backoff Workers",
+      "label": "Retry Scheduler",
+      "sublabel": "backoff workers",
       "pos": [
         338,
         1582

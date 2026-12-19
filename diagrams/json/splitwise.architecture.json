@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Splitwise — System Architecture",
+    "output": "splitwise.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1060,
+      1170
+    ]
+  },
+  "components": [
+    {
+      "id": "a0",
+      "type": "external",
+      "label": "Mobile / Web",
+      "sublabel": "groups · friends",
+      "pos": [
+        400,
+        70
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "gw",
+      "type": "backend",
+      "label": "API Gateway",
+      "sublabel": "TLS · auth",
+      "pos": [
+        390,
+        270
+      ],
+      "size": [
+        220,
+        62
+      ]
+    },
+    {
+      "id": "s0",
+      "type": "backend",
+      "label": "Group Service",
+      "sublabel": "users · groups",
+      "pos": [
+        40,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "backend",
+      "label": "Expense Service",
+      "sublabel": "splits · outbox",
+      "pos": [
+        280,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "backend",
+      "label": "Settlement Service",
+      "sublabel": "record payment",
+      "pos": [
+        520,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "backend",
+      "label": "Balance Service",
+      "sublabel": "net balances",
+      "pos": [
+        760,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st0",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "ledger + outbox",
+      "pos": [
+        280,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "st1",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "balance cache",
+      "pos": [
+        760,
+        660
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "q",
+      "type": "messagebus",
+      "label": "Kafka",
+      "sublabel": "outbox events",
+      "pos": [
+        380,
+        860
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "backend",
+      "label": "Notification Service",
+      "sublabel": "push · email",
+      "pos": [
+        300,
+        1060
+      ],
+      "size": [
+        200,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Splitwise",
+      "wraps": [
+        "gw",
+        "s0",
+        "s1",
+        "s2",
+        "s3",
+        "st0",
+        "st1",
+        "q",
+        "c0"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e-a0-gw",
+      "from": "a0",
+      "to": "gw",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s2",
+      "from": "gw",
+      "to": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-gw-s3",
+      "from": "gw",
+      "to": "s3",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st0a",
+      "from": "s0",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st0b",
+      "from": "s1",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st0c",
+      "from": "s2",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st1",
+      "from": "s3",
+      "to": "st1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st1-s3",
+      "from": "st0",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-st0-q",
+      "from": "st0",
+      "to": "q",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-q-s3",
+      "from": "q",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "right",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-q-c0",
+      "from": "q",
+      "to": "c0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

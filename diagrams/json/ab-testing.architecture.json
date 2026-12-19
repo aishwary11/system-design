@@ -125,7 +125,8 @@
     {
       "id": "store2",
       "type": "database",
-      "label": "S3 / Warehouse",
+      "label": "Metric Store",
+      "sublabel": "warehouse · S3",
       "tag": "exposure + metric log",
       "pos": [
         596,

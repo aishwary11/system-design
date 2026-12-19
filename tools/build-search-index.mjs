@@ -2,7 +2,7 @@
 /**
  * build-search-index.mjs — static, client-side search for the library
  *
- * 1. Indexes every `##` / `###` heading in the 81 root Markdown docs
+ * 1. Indexes every `##` / `###` / `####` heading in the root Markdown docs
  *    (system-design-*.md -> kind "design", everything else -> kind "guide")
  * 2. Indexes the 158 glossary terms, each with its one-line definition
  * 3. Indexes every diagram title and label from diagrams/json/*.json
@@ -93,7 +93,7 @@ function readDoc(root, file) {
   const used = new Map();
 
   for (let i = 0; i < lines.length; i++) {
-    const h = lines[i].match(/^(##|###)\s+(.+?)\s*$/);
+    const h = lines[i].match(/^(#{2,4})\s+(.+?)\s*$/);
     if (h) {
       const text = stripMd(h[2]);
       if (!text || SKIP_HEADINGS.has(text.toLowerCase())) continue;
@@ -232,8 +232,8 @@ export function buildSearchIndex(root, site) {
 }
 
 function renderPage(index) {
-  const counts = index.counts;
   const total = index.entries.length;
+  const itemTotal = index.docs + index.diagrams;
   const fmt = (n) => n.toLocaleString('en-US');
   return `<!doctype html>
 <html lang="en">
@@ -314,10 +314,10 @@ function renderPage(index) {
   </form>
 
   <div class="chips" role="group" aria-label="Filter results">
-    <button class="chip" type="button" data-kind="all" aria-pressed="true">All <span class="n">${fmt(total)}</span></button>
-    <button class="chip" type="button" data-kind="design" aria-pressed="false">Designs <span class="n">${fmt(counts.design)}</span></button>
-    <button class="chip" type="button" data-kind="guide" aria-pressed="false">Guides <span class="n">${fmt(counts.guide)}</span></button>
-    <button class="chip" type="button" data-kind="diagram" aria-pressed="false">Diagrams <span class="n">${fmt(counts.diagram)}</span></button>
+    <button class="chip" type="button" data-kind="all" aria-pressed="true">All <span class="n">${fmt(itemTotal)}</span></button>
+    <button class="chip" type="button" data-kind="design" aria-pressed="false">Designs <span class="n">${fmt(index.designs)}</span></button>
+    <button class="chip" type="button" data-kind="guide" aria-pressed="false">Guides <span class="n">${fmt(index.guides)}</span></button>
+    <button class="chip" type="button" data-kind="diagram" aria-pressed="false">Diagrams <span class="n">${fmt(index.diagrams)}</span></button>
   </div>
 
   <p class="status" id="status" role="status" aria-live="polite"></p>

@@ -540,7 +540,7 @@ const upload = new UploadService(); console.log("Upload service ready");
 
 ---
 
-<nav>← [ecommerce](system-design-ecommerce.md) · [All guides](README.md) · [food delivery](system-design-food-delivery.md) →</nav>
+<nav>← [email service](system-design-email-service.md) · [All guides](README.md) · [food delivery](system-design-food-delivery.md) →</nav>
 
 ---
 
