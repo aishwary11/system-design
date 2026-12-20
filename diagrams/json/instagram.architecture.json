@@ -17,7 +17,7 @@
       "label": "Mobile / Web",
       "sublabel": "clients",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth · rate limit",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Explore",
       "sublabel": "ML discovery",
       "pos": [
-        520,
+        530,
         470
       ],
       "size": [
@@ -129,7 +129,7 @@
       "label": "Kafka",
       "sublabel": "impressions · likes",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -157,7 +157,7 @@
       "label": "Notifications",
       "sublabel": "likes · follows",
       "pos": [
-        540,
+        530,
         1060
       ],
       "size": [
@@ -221,21 +221,21 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s1-st1",
       "from": "s1",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s3-q",
       "from": "s3",
       "to": "q",
       "fromSide": "right",
@@ -252,6 +252,13 @@
       "id": "e-q-c1",
       "from": "q",
       "to": "c1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s3-st1",
+      "from": "s3",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     }

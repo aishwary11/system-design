@@ -30,7 +30,7 @@
       "type": "backend",
       "label": "Ingest Pipeline",
       "pos": [
-        86,
+        84,
         322
       ],
       "size": [
@@ -58,7 +58,7 @@
       "type": "backend",
       "label": "Kibana / Analytics",
       "pos": [
-        684,
+        686,
         322
       ],
       "size": [
@@ -72,7 +72,7 @@
       "type": "database",
       "label": "Data Nodes",
       "pos": [
-        86,
+        84,
         626
       ],
       "size": [
@@ -101,7 +101,7 @@
       "type": "database",
       "label": "ML Node Models",
       "pos": [
-        684,
+        686,
         626
       ],
       "size": [
@@ -130,7 +130,7 @@
       "type": "backend",
       "label": "Bulk Indexers",
       "pos": [
-        86,
+        90,
         1158
       ],
       "size": [
@@ -156,7 +156,7 @@
       "type": "backend",
       "label": "kNN Workers",
       "pos": [
-        696,
+        692,
         1158
       ],
       "size": [

@@ -17,7 +17,7 @@
       "label": "Members",
       "sublabel": "web · mobile",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "auth",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "InMail",
       "sublabel": "WebSocket",
       "pos": [
-        520,
+        530,
         470
       ],
       "size": [
@@ -129,7 +129,7 @@
       "label": "Kafka",
       "sublabel": "post · like · connection",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -157,7 +157,7 @@
       "label": "Notifications",
       "sublabel": "job alerts",
       "pos": [
-        540,
+        530,
         1060
       ],
       "size": [

@@ -168,6 +168,23 @@ lexicon hot terms             -> served from RAM (~100M entries)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single crawler with a simple on-disk inverted index and query parser, batch indexing, no sharding. | ~$250 |
+| **1,001 – 100,000 req/s** | Crawler Kafka stream, parser/normalizer, indexer, segment merger, sharded index shards, query service with doc cache. | ~$10K |
+| **100,001 – 1,000,000 req/s** | Two-level sharding, distributed top-K merge, ML re-ranking, snippet cache, incremental indexing, crawl scheduling. | ~$100K |
+| **1,000,000+ req/s** | Multi-region index clusters, tiered doc cache, real-time index updates, semantic rerank shards, query federation. | ~$600K |
+
+### Optimize Further
+
+- Cache top-K results and snippets.
+- Merge index segments in the background and prune old postings.
+- Push filters into index postings instead of post-filtering results.
+
 ## Key Techniques & Patterns
 
 - **Inverted index + tiering**: postings as immutable segments, merged in background (LSM ideas applied to search)

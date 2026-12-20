@@ -180,6 +180,24 @@ How the platform grows with transaction volume:
 | 10K-1M | 50K txns/min | 12 scoring pods + Redis cluster + Cassandra 6 + Kafka 3 | $18,000 |
 | 1M-10M+ | 30K txns/sec | 60 scoring pods + 18-node Redis + Cassandra 24 + GPU inference pool + graph cluster | $150,000 |
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Synchronous scoring API with rules and Redis velocity counters, PostgreSQL decision log, manual case review. | ~$200 |
+| **1,001 – 100,000 req/s** | Kafka event ingest, scoring service with an ML model, Redis feature store, async workers, case queue, retraining pipeline. | ~$7K |
+| **100,001 – 1,000,000 req/s** | Partitioned Kafka by account, feature shards, model serving replicas, streaming ring detector, decision log in ClickHouse. | ~$70K |
+| **1,000,000+ req/s** | Regional scoring cells, feature store replicas, real-time graph clustering, active learning loop, sub-50ms model gateway. | ~$380K |
+
+### Optimize Further
+
+- Fetch all features for a transaction in one MGET call.
+- Run cheap in-memory rules before the model call.
+- Log full events asynchronously and sample them for training.
+
 ## Key Techniques & Patterns
 
 - **Two-phase scoring**: cheap velocity rules first (99% of events exit here), ML only for the gray zone — cuts inference cost 10×

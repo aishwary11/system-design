@@ -17,7 +17,7 @@
       "label": "Payments Service",
       "sublabel": "transaction events",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "sync path",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Kafka",
       "sublabel": "scored events",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -177,21 +177,21 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s1-st1",
       "from": "s1",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s1-q",
       "from": "s1",
       "to": "q",
       "fromSide": "right",
@@ -208,6 +208,20 @@
       "id": "e-q-c1",
       "from": "q",
       "to": "c1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-c0-st1",
+      "from": "c0",
+      "to": "st1",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s0-st1",
+      "from": "s0",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     }

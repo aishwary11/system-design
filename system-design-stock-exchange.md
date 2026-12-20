@@ -78,9 +78,9 @@ Design the core trading platform of a stock exchange (NSE / NASDAQ / BSE-style):
 | Peak order rate | 2M orders/sec (index rebalancing, IPO listing days) |
 | Matching latency | p99 < 50 µs engine-side, < 1 ms end-to-end |
 | Market data feed | 5-10M updates/sec fan-out |
-| Trading window | 6.25 h/day, 250 days/yr |
+| Trading window | 6.5 h/day (NYSE/Nasdaq core session 9:30–16:00 ET), 250 days/yr ([NYSE hours](https://www.nyse.com/markets/hours-calendars)) |
 | Data volume | ~30B order events/yr, ~5 TB/day tick history |
-| Downtime budget | 99.99% during market hours ≈ 95 s/year |
+| Downtime budget | 99.99% during market hours ≈ 585 s/year (~10 min; 0.01% of 5.85M s) |
 
 ## Requirements
 
@@ -184,6 +184,24 @@ How the architecture grows from a pilot venue to a national exchange:
 | 1K-10K | Pilot, 50 symbols | 1 matching node + PostgreSQL + single Kafka | $2,000 |
 | 10K-1M | 500 symbols, 1 venue | 8 engine shards + PG HA + 3-broker Kafka + ClickHouse | $20,000 |
 | 1M-10M+ | 2,000+ symbols, multi-venue | 32 shards + kernel-bypass NICs + active-active DCs + surveillance | $200,000 |
+
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single matching process with an in-memory book and flat-file order log, simple FIX gateway, synchronous risk check. | ~$1K |
+| **1,001 – 100,000 req/s** | FIX gateway, order router, risk check, matching engine per symbol, Kafka trade feed, ClickHouse tick history, clearing workers. | ~$18K |
+| **100,001 – 1,000,000 req/s** | Sharded matching engines by symbol, replicated sequenced order log, hot standby, market data fan-out, surveillance stream. | ~$120K |
+| **1,000,000+ req/s** | Multi-venue colocation, hardware-assisted feeds, deterministic replication, cross-region disaster recovery, T+0 clearing pipelines. | ~$600K |
+
+### Optimize Further
+
+- Keep matching state in memory with an append-only sequenced log.
+- Log trades asynchronously off the hot path.
+- Partition symbols across cores and shards.
 
 ## Key Techniques & Patterns
 

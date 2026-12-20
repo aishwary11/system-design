@@ -17,7 +17,7 @@
       "label": "Web / Mobile",
       "sublabel": "clients",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -45,8 +45,8 @@
       "label": "Template Service",
       "sublabel": "render",
       "pos": [
-        40,
-        470
+        760,
+        660
       ],
       "size": [
         200,
@@ -70,7 +70,7 @@
     {
       "id": "s2",
       "type": "backend",
-      "label": "Notification Svc",
+      "label": "Notification Service",
       "sublabel": "dedup · route",
       "pos": [
         520,
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "priority topics",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -193,20 +193,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
-      "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s2",
       "from": "gw",
       "to": "s2",
@@ -214,21 +200,35 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s2-s1",
+      "from": "s2",
+      "to": "s1",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "e-s2-s0",
+      "from": "s2",
+      "to": "s0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s2-st0",
       "from": "s2",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s2-st1",
       "from": "s2",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s2-q",
       "from": "s2",
       "to": "q",
       "fromSide": "right",

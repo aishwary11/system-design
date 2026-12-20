@@ -179,6 +179,24 @@ How the serving platform grows from pilot to global scale:
 | 10K-1M | 2K req/sec | 64 × A100/H100 TP=4 groups + prefix cache + Kafka metering | $220,000 |
 | 1M-10M+ | 50K req/sec | 2,000+ GPUs TP=8, multi-region, speculative decoding, NVMe KV offload | $5,000,000+ |
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single GPU or CPU server with API gateway and tokenizer, static batch size, Prometheus metrics, no shared KV cache. | ~$1.5K |
+| **1,001 – 100,000 req/s** | Gateway with rate limits, tokenizer service, continuous batching scheduler, prefill/decode pools, KV-cache pool, Kafka telemetry. | ~$25K |
+| **100,001 – 1,000,000 req/s** | Multi-GPU tensor-parallel pools, prefix KV-cache sharing, prefill/decode split, speculative decoding, autoscaled GPU groups. | ~$180K |
+| **1,000,000+ req/s** | Regional GPU cells, anycast gateway, distributed KV cache, disaggregated serving, model sharded replicas, SLO-aware routing. | ~$1.2M |
+
+### Optimize Further
+
+- Share KV cache for repeated prefixes and apply continuous batching at every decode step.
+- Route short prompts to smaller models.
+- Keep prefill and decode on separate GPU pools to protect TPOT.
+
 ## Key Techniques & Patterns
 
 - **Continuous batching**: requests join/leave the batch at every decode step — no batch-padding waits; the single biggest throughput lever (2-5× vs static batching)

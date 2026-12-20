@@ -15,7 +15,7 @@
       "id": "a0",
       "type": "external",
       "label": "Rider pings",
-      "sublabel": "Kafka events",
+      "sublabel": "gps stream",
       "pos": [
         400,
         70
@@ -29,13 +29,27 @@
       "id": "gw",
       "type": "backend",
       "label": "Ping Ingest",
-      "sublabel": "trip key",
+      "sublabel": "trip_id key",
       "pos": [
-        390,
+        400,
         270
       ],
       "size": [
-        220,
+        200,
+        62
+      ]
+    },
+    {
+      "id": "c0",
+      "type": "backend",
+      "label": "Deviation Scorer",
+      "sublabel": "online score",
+      "pos": [
+        40,
+        470
+      ],
+      "size": [
+        200,
         62
       ]
     },
@@ -43,10 +57,10 @@
       "id": "s0",
       "type": "backend",
       "label": "Cleaning Svc",
-      "sublabel": "Spark",
+      "sublabel": "Kalman",
       "pos": [
         40,
-        470
+        660
       ],
       "size": [
         200,
@@ -60,7 +74,7 @@
       "sublabel": "OSRM",
       "pos": [
         280,
-        470
+        660
       ],
       "size": [
         200,
@@ -70,11 +84,11 @@
     {
       "id": "s2",
       "type": "backend",
-      "label": "Consensus Builder",
-      "sublabel": "H3 cells",
+      "label": "Confidence Tagger",
+      "sublabel": "4 signals",
       "pos": [
         520,
-        470
+        660
       ],
       "size": [
         200,
@@ -84,24 +98,10 @@
     {
       "id": "s3",
       "type": "backend",
-      "label": "Ping Relay",
-      "sublabel": "closed trips",
+      "label": "Consensus Builder",
+      "sublabel": "HMM + Viterbi",
       "pos": [
         760,
-        470
-      ],
-      "size": [
-        200,
-        62
-      ]
-    },
-    {
-      "id": "st0",
-      "type": "database",
-      "label": "Delta Lake",
-      "sublabel": "trips",
-      "pos": [
-        40,
         660
       ],
       "size": [
@@ -113,10 +113,10 @@
       "id": "q",
       "type": "messagebus",
       "label": "Kafka",
-      "sublabel": "raw pings",
+      "sublabel": "ping stream",
       "pos": [
-        380,
-        860
+        280,
+        470
       ],
       "size": [
         200,
@@ -124,13 +124,13 @@
       ]
     },
     {
-      "id": "c0",
-      "type": "backend",
-      "label": "Deviation Scorer",
-      "sublabel": "online",
+      "id": "st0",
+      "type": "database",
+      "label": "Delta Lake",
+      "sublabel": "consensus tables",
       "pos": [
-        280,
-        1060
+        760,
+        880
       ],
       "size": [
         200,
@@ -163,51 +163,52 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
+      "id": "e-gw-q",
       "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s2",
-      "from": "gw",
-      "to": "s2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s3",
-      "from": "gw",
-      "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st0",
-      "from": "s0",
-      "to": "st0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-s-q",
-      "from": "s3",
       "to": "q",
-      "fromSide": "right",
-      "toSide": "right"
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "e-q-c0",
       "from": "q",
       "to": "c0",
+      "fromSide": "left",
+      "toSide": "top",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-q-s0",
+      "from": "q",
+      "to": "s0",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s0-s1",
+      "from": "s0",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-s2",
+      "from": "s1",
+      "to": "s2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s2-s3",
+      "from": "s2",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s3-st0",
+      "from": "s3",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     }

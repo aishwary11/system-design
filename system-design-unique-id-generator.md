@@ -168,6 +168,23 @@ table: id_ranges (only for the range-based variant)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single process minting 64-bit Snowflake-style IDs with one machine id, no coordinator or database. | ~$30 |
+| **1,001 – 100,000 req/s** | Small ID-node fleet with coordinator-assigned machine ids, clock rollback guard, pre-generated buffer for bursts. | ~$800 |
+| **100,001 – 1,000,000 req/s** | Per-zone machine-id ranges, clock sync monitoring, buffer pools, metrics for clock drift and sequence exhaustion. | ~$8K |
+| **1,000,000+ req/s** | Region-scoped bit layouts, two-phase clock safety, ID validation SLOs, multi-cluster coordination and drift alarms. | ~$40K |
+
+### Optimize Further
+
+- Derive machine bits from instance metadata and keep a local sequence buffer.
+- Fail closed on clock rollback instead of retrying repeatedly.
+- Batch IDs per request when callers need ranges.
+
 ## Key Techniques & Patterns
 
 - **Snowflake bit-packing**: timestamp + machine + sequence in one 64-bit word

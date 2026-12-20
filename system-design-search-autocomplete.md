@@ -113,7 +113,7 @@ A real-time search autocomplete system providing instant suggestions as users ty
 
 ### Data Flow
 
-1. User types query - Trie Service returns top-5 suggestions (< 50ms)
+1. User types query through the API Gateway - Trie Service returns top-5 suggestions (< 50ms)
 2. Trie stored in Redis (in-memory, sub-ms lookups)
 3. Ranking Service applies ML model: popularity + personalization
 4. Full search - Search Service queries Elasticsearch cluster
@@ -220,6 +220,23 @@ ZADD trending:5min {score} {query}
 | **ML** | Personalized suggestions |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single trie in memory with a Redis cache, API returns top-5, nightly rebuild from query logs. | ~$120 |
+| **1,001 – 100,000 req/s** | Trie Service, Ranking Service, Redis trie shards, Elasticsearch full search, Kafka click events, trie updater workers. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Sharded trie by prefix hash, edge caching, streaming popularity updates, personalization features, ranking model service. | ~$40K |
+| **1,000,000+ req/s** | Regional typeahead caches, approximate top-K per prefix, event-driven trie updates, CDN edge suggestions. | ~$220K |
+
+### Optimize Further
+
+- Serve suggestions from a local prefix cache and rebuild only changed prefixes.
+- Rank only the top candidates returned by the trie.
+- Debounce keystroke queries before calling the API.
 
 ## Key Design Decisions
 

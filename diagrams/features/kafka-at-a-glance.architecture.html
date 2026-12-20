@@ -223,20 +223,20 @@
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Producers" x="40" y="40" width="868" height="112" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Producers" x="40" y="40" width="849" height="112" rx="12" class="c-region" stroke-width="1"/>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Consumer" x="112" y="544" width="724" height="112" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="1" data-composition-frame-label="Consumer" x="112" y="544" width="743" height="112" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
         <path data-edge-from="apps" data-edge-to="brokers" data-edge-key="0" data-edge-id="e1-apps-brokers" data-composition-points="156,132;156,227;454,227;454,322" d="M 156 132 L 156 219 Q 156 227 164 227 L 446 227 Q 454 227 454 235 L 454 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="cdc" data-edge-to="brokers" data-edge-key="1" data-edge-id="e2-cdc-brokers" data-composition-points="452.5,132;452.5,227;474,227;474,322" d="M 452.5 132 L 452.5 219 Q 452.5 227 460.5 227 L 466 227 Q 474 227 474 235 L 474 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="streams" data-edge-to="brokers" data-edge-key="2" data-edge-id="e3-streams-brokers" data-composition-points="770.5,132;770.5,227;494,227;494,322" d="M 770.5 132 L 770.5 219 Q 770.5 227 762.5 227 L 502 227 Q 494 227 494 235 L 494 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="streams" data-edge-to="brokers" data-edge-key="2" data-edge-id="e3-streams-brokers" data-composition-points="751.5,132;751.5,227;494,227;494,322" d="M 751.5 132 L 751.5 219 Q 751.5 227 743.5 227 L 502 227 Q 494 227 494 235 L 494 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="brokers" data-edge-to="g1" data-edge-key="3" data-edge-id="e4-brokers-g1" data-composition-points="454,384;454,479;216,479;216,574" d="M 454 384 L 454 471 Q 454 479 446 479 L 224 479 Q 216 479 216 487 L 216 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="brokers" data-edge-to="g2" data-edge-key="4" data-edge-id="e5-brokers-g2" data-composition-points="474,384;474,574" d="M 474 384 L 474 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="brokers" data-edge-to="g3" data-edge-key="5" data-edge-id="e6-brokers-g3" data-composition-points="494,384;494,479;732,479;732,574" d="M 494 384 L 494 471 Q 494 479 502 479 L 724 479 Q 732 479 732 487 L 732 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="brokers" data-edge-to="g3" data-edge-key="5" data-edge-id="e6-brokers-g3" data-composition-points="494,384;494,479;751,479;751,574" d="M 494 384 L 494 471 Q 494 479 502 479 L 743 479 Q 751 479 751 487 L 751 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="g1" data-edge-to="sinks" data-edge-key="6" data-edge-id="e7-g1-sinks" data-composition-points="216,636;216,731;454,731;454,826" d="M 216 636 L 216 723 Q 216 731 224 731 L 446 731 Q 454 731 454 739 L 454 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="g2" data-edge-to="sinks" data-edge-key="7" data-edge-id="e8-g2-sinks" data-composition-points="474,636;474,826" d="M 474 636 L 474 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="g3" data-edge-to="sinks" data-edge-key="8" data-edge-id="e9-g3-sinks" data-composition-points="732,636;732,731;494,731;494,826" d="M 732 636 L 732 723 Q 732 731 724 731 L 502 731 Q 494 731 494 739 L 494 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="g3" data-edge-to="sinks" data-edge-key="8" data-edge-id="e9-g3-sinks" data-composition-points="751,636;751,731;494,731;494,826" d="M 751 636 L 751 723 Q 751 731 743 731 L 502 731 Q 494 731 494 739 L 494 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
         <g id="node-apps" data-node-id="apps" data-node-label="Application Services" tabindex="0" role="button" aria-label="Focus Application Services, key-based partitioning, Producers" aria-pressed="false" data-node-kind="backend" data-node-sublabel="key-based partitioning" data-node-tag="← Schema Registry" data-node-context="Producers">
@@ -264,13 +264,13 @@
 
         <g id="node-streams" data-node-id="streams" data-node-label="Kafka Streams" tabindex="0" role="button" aria-label="Focus Kafka Streams, processors / joins / aggregations, Producers" aria-pressed="false" data-node-kind="backend" data-node-sublabel="processors / joins / aggregations" data-node-context="Producers">
           <title>Kafka Streams · processors / joins / aggregations · Producers</title>
-          <rect x="663" y="70" width="215" height="62" rx="6" class="c-mask"/>
-          <rect x="663" y="70" width="215" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(669 76) scale(0.6875)">
+          <rect x="644" y="70" width="215" height="62" rx="6" class="c-mask"/>
+          <rect x="644" y="70" width="215" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(650 76) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="770.5" y="99" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Kafka Streams</text>
-        <text data-detail="context" x="770.5" y="115" class="t-muted" font-size="9" text-anchor="middle">processors / joins / aggregations</text>
+          <text data-node-label="" data-detail-anchor="" x="751.5" y="99" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Kafka Streams</text>
+        <text data-detail="context" x="751.5" y="115" class="t-muted" font-size="9" text-anchor="middle">processors / joins / aggregations</text>
         </g>
 
         <g id="node-g1" data-node-id="g1" data-node-label="Shipping" tabindex="0" role="button" aria-label="Focus Shipping, group shipping, Consumer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="group shipping" data-node-context="Consumer">
@@ -298,13 +298,13 @@
 
         <g id="node-g3" data-node-id="g3" data-node-label="Search Indexer" tabindex="0" role="button" aria-label="Focus Search Indexer, group search, Consumer" aria-pressed="false" data-node-kind="backend" data-node-sublabel="group search" data-node-context="Consumer">
           <title>Search Indexer · group search · Consumer</title>
-          <rect x="658" y="574" width="148" height="62" rx="6" class="c-mask"/>
-          <rect x="658" y="574" width="148" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(664 580) scale(0.6875)">
+          <rect x="677" y="574" width="148" height="62" rx="6" class="c-mask"/>
+          <rect x="677" y="574" width="148" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(683 580) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="732" y="603" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Search Indexer</text>
-        <text data-detail="context" x="732" y="619" class="t-muted" font-size="9" text-anchor="middle">group search</text>
+          <text data-node-label="" data-detail-anchor="" x="751" y="603" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Search Indexer</text>
+        <text data-detail="context" x="751" y="619" class="t-muted" font-size="9" text-anchor="middle">group search</text>
         </g>
 
         <g id="node-sinks" data-node-id="sinks" data-node-label="Postgres / S3" tabindex="0" role="button" aria-label="Focus Postgres / S3, Elasticsearch, Architecture component" aria-pressed="false" data-node-kind="database" data-node-sublabel="Elasticsearch" data-node-context="Architecture component">

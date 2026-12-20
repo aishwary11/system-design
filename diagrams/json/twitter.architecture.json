@@ -6,8 +6,8 @@
     "output": "twitter.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      1060,
-      1170
+      1280,
+      1180
     ]
   },
   "components": [
@@ -17,7 +17,7 @@
       "label": "Users / Clients",
       "sublabel": "web · mobile",
       "pos": [
-        400,
+        530,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth · rate limit",
       "pos": [
-        390,
+        520,
         270
       ],
       "size": [
@@ -45,7 +45,7 @@
       "label": "Timeline Service",
       "sublabel": "cached timelines",
       "pos": [
-        40,
+        100,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Search Service",
       "sublabel": "Elasticsearch",
       "pos": [
-        280,
+        960,
         470
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Tweet Service",
       "sublabel": "writes · PostgreSQL",
       "pos": [
-        520,
+        530,
         470
       ],
       "size": [
@@ -87,7 +87,7 @@
       "label": "Redis",
       "sublabel": "timelines",
       "pos": [
-        40,
+        100,
         660
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Elasticsearch",
       "sublabel": "index",
       "pos": [
-        280,
+        960,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "PostgreSQL",
       "sublabel": "tweets",
       "pos": [
-        520,
+        530,
         660
       ],
       "size": [
@@ -129,7 +129,7 @@
       "label": "Kafka",
       "sublabel": "impressions · likes",
       "pos": [
-        380,
+        530,
         860
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Analytics",
       "sublabel": "KPIs",
       "pos": [
-        280,
+        270,
         1060
       ],
       "size": [
@@ -157,7 +157,7 @@
       "label": "Notifications",
       "sublabel": "push · email",
       "pos": [
-        540,
+        620,
         1060
       ],
       "size": [
@@ -200,13 +200,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s2",
       "from": "gw",
       "to": "s2",
@@ -214,32 +207,97 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-gw-s1",
+      "from": "gw",
+      "to": "s1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s2-st2",
+      "from": "s2",
+      "to": "st2",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-s2-st0",
+      "from": "s2",
+      "to": "st0",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          420,
+          501
+        ],
+        [
+          420,
+          750
+        ],
+        [
+          58,
+          750
+        ],
+        [
+          58,
+          691
+        ]
+      ]
+    },
+    {
+      "id": "e-s0-st2",
+      "from": "s0",
+      "to": "st2",
+      "fromSide": "left",
+      "toSide": "bottom",
+      "variant": "dashed",
+      "via": [
+        [
+          24,
+          501
+        ],
+        [
+          24,
+          800
+        ],
+        [
+          630,
+          800
+        ]
+      ]
+    },
+    {
+      "id": "e-s1-st1",
       "from": "s1",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st2",
-      "from": "s2",
-      "to": "st2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-s-q",
-      "from": "s2",
-      "to": "q",
+      "id": "e-q-s1",
+      "from": "q",
+      "to": "s1",
       "fromSide": "right",
-      "toSide": "right"
+      "toSide": "right",
+      "via": [
+        [
+          1200,
+          891
+        ],
+        [
+          1200,
+          501
+        ]
+      ]
     },
     {
       "id": "e-q-c0",

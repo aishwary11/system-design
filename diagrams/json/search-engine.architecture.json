@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "viewBox": [
       1060,
-      1170
+      800
     ]
   },
   "components": [
@@ -45,7 +45,7 @@
       "label": "Indexer",
       "sublabel": "postings",
       "pos": [
-        40,
+        520,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Merger",
       "sublabel": "LSM segments",
       "pos": [
-        280,
+        760,
         470
       ],
       "size": [
@@ -74,7 +74,7 @@
       "sublabel": "scatter + merge",
       "pos": [
         520,
-        470
+        660
       ],
       "size": [
         200,
@@ -87,7 +87,7 @@
       "label": "Parser",
       "sublabel": "HTML → text",
       "pos": [
-        760,
+        280,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Index Shards",
       "sublabel": "postings",
       "pos": [
-        280,
+        760,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Doc Cache",
       "sublabel": "snippets",
       "pos": [
-        520,
+        280,
         660
       ],
       "size": [
@@ -129,8 +129,8 @@
       "label": "Kafka",
       "sublabel": "raw content",
       "pos": [
-        380,
-        860
+        40,
+        470
       ],
       "size": [
         200,
@@ -143,8 +143,8 @@
       "label": "Analytics",
       "sublabel": "crawl stats",
       "pos": [
-        280,
-        1060
+        40,
+        660
       ],
       "size": [
         200,
@@ -178,52 +178,52 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
+      "id": "e-gw-q",
       "from": "gw",
-      "to": "s0",
+      "to": "q",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s2",
-      "from": "gw",
-      "to": "s2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s3",
-      "from": "gw",
+      "id": "e-q-s3",
+      "from": "q",
       "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-st0",
+      "id": "e-s3-s0",
+      "from": "s3",
+      "to": "s0",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s0-s1",
+      "from": "s0",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-st0",
       "from": "s1",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s2-st0",
       "from": "s2",
-      "to": "st1",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "to": "st0",
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-s-q",
-      "from": "s3",
-      "to": "q",
-      "fromSide": "right",
+      "id": "e-s2-st1",
+      "from": "s2",
+      "to": "st1",
+      "fromSide": "left",
       "toSide": "right"
     },
     {

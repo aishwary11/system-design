@@ -17,7 +17,7 @@
       "label": "Users",
       "sublabel": "apps",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "auth",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "swipes",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -199,21 +199,21 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s2-st1",
       "from": "s2",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s2-q",
       "from": "s2",
       "to": "q",
       "fromSide": "right",
@@ -230,6 +230,13 @@
       "id": "e-q-c1",
       "from": "q",
       "to": "c1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s2-st0",
+      "from": "s2",
+      "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     }

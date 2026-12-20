@@ -5,11 +5,11 @@
 <rect x="34" y="244" width="77.6" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
 <text x="72.8" y="258" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">Pastebin</text>
 <path d="M500 132 L500 270" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
-<path d="M480 332 L480 401 L140 401 L140 470" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
-<path d="M500 332 L500 401 L380 401 L380 470" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
-<path d="M520 332 L520 401 L620 401 L620 470" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
-<path d="M620 532 L620 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
+<path d="M490 332 L490 401 L380 401 L380 470" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
+<path d="M510 332 L510 401 L620 401 L620 470" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
 <path d="M380 532 L380 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
+<path d="M620 532 L620 660" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
+<path d="M140 532 L140 760 L620 760 L620 722" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-pastebin)"/>
 <rect x="400" y="73" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="400" y="70" width="200" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
 <rect x="403" y="73" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>

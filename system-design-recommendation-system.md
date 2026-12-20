@@ -158,6 +158,23 @@ impressions  (user_id, item_id, ts, position, clicked, watched_pct)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single profile/candidate table with simple popularity ranking, PostgreSQL, nightly batch, no feature store. | ~$200 |
+| **1,001 – 100,000 req/s** | Two-tower retrieval, Redis feature store, ranker worker, re-ranker rules, Kafka impression logs, offline training pipeline. | ~$8K |
+| **100,001 – 1,000,000 req/s** | ANN vector index shards, GPU ranker, online feature streaming, exploration policies, lakehouse training, A/B integration. | ~$70K |
+| **1,000,000+ req/s** | Multi-region feature stores, distributed ANN, model serving cells, real-time feedback loop, cold-start policy service. | ~$400K |
+
+### Optimize Further
+
+- Retrieve only a small candidate set with ANN before heavy ranking.
+- Precompute user and item embeddings on a schedule.
+- Batch feature lookups and log impressions on a sample.
+
 ## Key Techniques & Patterns
 
 - **Two-stage funnel**: retrieval (cheap, recall-oriented) → ranking (expensive, precision-oriented)

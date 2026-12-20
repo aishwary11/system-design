@@ -107,7 +107,7 @@ Real-time collaborative document editor with OT/CRDT conflict resolution.
 ### Data Flow
 
 1. User opens document - Document Service loads from Spanner
-2. WebSocket to Collaboration Service (OT/CRDT engine)
+2. WebSocket Gateway connects the client to the Sync Service (Collaboration Service, OT/CRDT engine)
 3. User types operation - OT transforms against concurrent ops
 4. Server applies operation, broadcasts to all connected users
 5. Presence Service tracks cursors, selections in real-time
@@ -176,6 +176,23 @@ CREATE TABLE comments (
 - PG cluster sharded, 100+ Redis, multi-region OT servers, GCS multi-region
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single document service with PostgreSQL and one WebSocket process, in-memory OT, periodic snapshots. | ~$200 |
+| **1,001 – 100,000 req/s** | WebSocket gateways, Sync Service with OT/CRDT, presence on Redis pub/sub, operation log, Kafka analytics/index, export workers. | ~$5K |
+| **100,001 – 1,000,000 req/s** | Sharded documents by doc id, regional WebSocket gateways, presence clusters, operation log compaction, snapshot storage, indexing workers. | ~$55K |
+| **1,000,000+ req/s** | Cell-based document routing, global presence with regional fan-out, CRDT fallback, offline merge, cold snapshot archive. | ~$300K |
+
+### Optimize Further
+
+- Send operations over persistent WebSockets and compact the operation log into snapshots.
+- Keep presence state in ephemeral Redis with TTL.
+- Debounce analytics and indexing events per document.
 
 ## Key Design Decisions
 The choices that shape this architecture, and why each was made:

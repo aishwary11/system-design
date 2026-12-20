@@ -448,6 +448,23 @@ while true:
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single scheduler, PostgreSQL plus Redis sorted set, one worker process, in-memory retries, simple cron rules. | ~$120 |
+| **1,001 – 100,000 req/s** | Scheduler API fleet, polling scheduler/queue manager with Redis ZSET, Kafka ready topics, worker pool, retry manager, DLQ. | ~$3.5K |
+| **100,001 – 1,000,000 req/s** | Sharded scheduling buckets by time, Kafka partitions by priority, leased workers, outbox for status, ClickHouse metrics. | ~$40K |
+| **1,000,000+ req/s** | Region-aware schedulers, hierarchical timing wheels, worker pools per tenant, deduplicated DLQ replay, SLA routing. | ~$200K |
+
+### Optimize Further
+
+- Replace per-second sorted-set scans with timing-wheel buckets.
+- Move due jobs to Kafka once and let workers pull instead of polling.
+- Batch retry timers in Redis to avoid one timer per job.
+
 ## Key Design Decisions
 
 ### 1. Why Redis ZSET for Delayed Queue?

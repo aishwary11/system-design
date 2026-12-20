@@ -118,7 +118,7 @@ Google Maps is a comprehensive mapping and navigation service providing map rend
 
 ### Data Flow
 
-1. User opens map - Map Service renders tiles from CDN cache
+1. User opens map through the API Gateway - Map Service renders tiles from CDN cache
 2. User requests route - Routing Service computes with A*/Dijkstra
 3. Traffic Service overlays real-time congestion (Kafka GPS feed)
 4. ETA updated every 30 seconds based on live traffic
@@ -203,6 +203,23 @@ CREATE TABLE poi (
 - 1000+ CDN edge nodes globally
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single map tile service with PostGIS and CloudFront cache, precomputed routing graph, fixed ETA profiles. | ~$500 |
+| **1,001 – 100,000 req/s** | Split tile, routing, traffic, search and ETA. CDN tile cache, Kafka GPS feed, Redis caches, graph shards. | ~$15K |
+| **100,001 – 1,000,000 req/s** | Regional tile CDN edges, routing clusters with contraction hierarchies, real-time traffic stream, ML traffic model, geo-sharded POI search. | ~$150K |
+| **1,000,000+ req/s** | Global edge tile delivery, multi-region routing failover, live sensor fusion, personalized ETA, vector tiles and offline packs. | ~$800K |
+
+### Optimize Further
+
+- Pre-render tiles into the CDN at multiple zoom levels.
+- Cache geocoding and route results by rounded coordinates.
+- Batch GPS pings in time windows before traffic aggregation.
 
 ## Key Techniques & Patterns
 The recurring techniques and patterns this design applies, mapped to where they are used:

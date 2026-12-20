@@ -17,7 +17,7 @@
       "label": "Mobile",
       "sublabel": "maps app",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Navigation",
       "sublabel": "WebSocket",
       "pos": [
-        520,
+        530,
         470
       ],
       "size": [
@@ -98,7 +98,7 @@
     {
       "id": "st0",
       "type": "database",
-      "label": "Tile Cache (CDN)",
+      "label": "CDN Edge Cache",
       "sublabel": "tiles",
       "pos": [
         40,
@@ -129,7 +129,7 @@
       "label": "Kafka",
       "sublabel": "GPS · route requests",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -157,7 +157,7 @@
       "label": "Analytics",
       "sublabel": "patterns",
       "pos": [
-        540,
+        530,
         1060
       ],
       "size": [

@@ -125,13 +125,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s2",
       "from": "gw",
       "to": "s2",
@@ -139,7 +132,21 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s0-s1",
+      "from": "s0",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s0-a0",
+      "from": "s0",
+      "to": "a0",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-st0",
       "from": "s1",
       "to": "st0",
       "fromSide": "bottom",

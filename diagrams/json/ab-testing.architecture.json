@@ -6,8 +6,8 @@
     "output": "ab-testing.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      2020
+      1200,
+      1600
     ]
   },
   "components": [
@@ -17,7 +17,7 @@
       "label": "Client SDKs",
       "sublabel": "App · Web · Server",
       "pos": [
-        338,
+        520,
         70
       ],
       "size": [
@@ -31,8 +31,8 @@
       "label": "Assignment API",
       "sublabel": "Bucket · Sticky · Auth",
       "pos": [
-        332,
-        322
+        514,
+        300
       ],
       "size": [
         161,
@@ -44,8 +44,8 @@
       "type": "backend",
       "label": "Experiment Router",
       "pos": [
-        330,
-        574
+        512,
+        530
       ],
       "size": [
         165,
@@ -55,11 +55,11 @@
     {
       "id": "svc0",
       "type": "backend",
-      "label": "Metrics & Guardrails",
+      "label": "Ramp Orchestrator",
       "tag": "→ Warehouse · → Alerts",
       "pos": [
-        80,
-        826
+        970,
+        760
       ],
       "size": [
         148,
@@ -72,8 +72,8 @@
       "label": "Experiment Registry",
       "tag": "→ Postgres",
       "pos": [
-        338,
-        826
+        70,
+        760
       ],
       "size": [
         148,
@@ -86,8 +86,8 @@
       "label": "Analysis Engine",
       "tag": "→ Warehouse",
       "pos": [
-        596,
-        826
+        970,
+        1220
       ],
       "size": [
         148,
@@ -100,8 +100,8 @@
       "label": "PostgreSQL",
       "tag": "registry + targeting",
       "pos": [
-        80,
-        1078
+        65,
+        990
       ],
       "size": [
         158,
@@ -114,8 +114,8 @@
       "label": "Redis",
       "tag": "assignment cache",
       "pos": [
-        338,
-        1078
+        370,
+        760
       ],
       "size": [
         158,
@@ -129,8 +129,8 @@
       "sublabel": "warehouse · S3",
       "tag": "exposure + metric log",
       "pos": [
-        596,
-        1078
+        670,
+        1220
       ],
       "size": [
         148,
@@ -143,8 +143,8 @@
       "label": "Kafka",
       "tag": "→ exposure · metric · guardrail",
       "pos": [
-        338,
-        1330
+        670,
+        760
       ],
       "size": [
         148,
@@ -156,8 +156,8 @@
       "type": "backend",
       "label": "Exposure Logger",
       "pos": [
-        80,
-        1582
+        375,
+        990
       ],
       "size": [
         148,
@@ -169,8 +169,8 @@
       "type": "backend",
       "label": "Metric Rollup",
       "pos": [
-        338,
-        1582
+        670,
+        990
       ],
       "size": [
         148,
@@ -182,8 +182,8 @@
       "type": "backend",
       "label": "SRM & Guardrail Monitor",
       "pos": [
-        596,
-        1582
+        970,
+        990
       ],
       "size": [
         148,
@@ -196,8 +196,8 @@
       "label": "Experiment Dashboard",
       "sublabel": "Analyze · Ship / Rollback",
       "pos": [
-        318,
-        1834
+        950,
+        1450
       ],
       "size": [
         188,
@@ -227,126 +227,123 @@
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
+      "id": "e-clients-edge",
       "from": "clients",
       "to": "edge",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
+      "id": "e-edge-lb",
       "from": "edge",
       "to": "lb",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
-      "from": "lb",
-      "to": "svc0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e4-lb-svc1",
+      "id": "e-lb-svc1",
       "from": "lb",
       "to": "svc1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
+      "id": "e-lb-store1",
       "from": "lb",
-      "to": "svc2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
       "to": "store1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e9-store0-stream",
-      "from": "store0",
+      "id": "e-lb-stream",
+      "from": "lb",
       "to": "stream",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
+      "id": "e-lb-svc0",
+      "from": "lb",
+      "to": "svc0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
+      "id": "e-svc1-store0",
+      "from": "svc1",
+      "to": "store0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e12-stream-worker0",
+      "id": "e-stream-worker0",
       "from": "stream",
       "to": "worker0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e13-stream-worker1",
+      "id": "e-stream-worker1",
       "from": "stream",
       "to": "worker1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e14-stream-worker2",
+      "id": "e-stream-worker2",
       "from": "stream",
       "to": "worker2",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "via": [
+        [
+          744,
+          900
+        ],
+        [
+          940,
+          900
+        ],
+        [
+          940,
+          1021
+        ]
+      ]
+    },
+    {
+      "id": "e-worker0-worker1",
+      "from": "worker0",
+      "to": "worker1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-worker1-store2",
+      "from": "worker1",
+      "to": "store2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e15-worker1-dashboard",
-      "from": "worker1",
-      "to": "dashboard",
-      "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "emphasis"
-    },
-    {
-      "id": "e16-worker0-dashboard",
-      "from": "worker0",
-      "to": "dashboard",
-      "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "dashed"
-    },
-    {
-      "id": "e17-worker2-dashboard",
+      "id": "e-worker2-svc0",
       "from": "worker2",
+      "to": "svc0",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e-svc2-store2",
+      "from": "svc2",
+      "to": "store2",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "e-svc2-dashboard",
+      "from": "svc2",
       "to": "dashboard",
       "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "dashed"
+      "toSide": "top"
     }
   ]
 }

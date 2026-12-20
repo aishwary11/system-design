@@ -103,13 +103,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
-      "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s1",
       "from": "gw",
       "to": "s1",
@@ -117,11 +110,27 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-gw-s0",
+      "from": "gw",
+      "to": "s0",
+      "fromSide": "left",
+      "toSide": "right",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-s1-st0",
       "from": "s1",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e-s1-s0",
+      "from": "s1",
+      "to": "s0",
+      "fromSide": "left",
+      "toSide": "right",
+      "variant": "dashed"
     }
   ]
 }

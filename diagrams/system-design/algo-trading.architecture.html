@@ -226,9 +226,9 @@
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Trading Platform (colocation or hybrid)" x="46" y="292" width="734" height="1876" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="mdf" data-edge-to="feeds" data-edge-key="0" data-edge-id="e1-mdf-feeds" data-composition-points="418,132;418,156;434,156;434,298;415,298;415,322" d="M 418 132 L 418 148 Q 418 156 426 156 L 426 156 Q 434 156 434 164 L 434 290 Q 434 298 426 298 L 423 298 Q 415 298 415 306 L 415 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="feeds" data-edge-to="mdbus" data-edge-key="1" data-edge-id="e2-feeds-mdbus" data-composition-points="425,384;425,574" d="M 425 384 L 425 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="feeds" data-edge-to="ticks" data-edge-key="2" data-edge-id="e3-feeds-ticks" data-composition-points="405,384;405,479;155,479;155,574" d="M 405 384 L 405 471 Q 405 479 397 479 L 163 479 Q 155 479 155 487 L 155 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="mdf" data-edge-to="feeds" data-edge-key="0" data-edge-id="e1-mdf-feeds" data-composition-points="416,132;416,322" d="M 416 132 L 416 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="feeds" data-edge-to="mdbus" data-edge-key="1" data-edge-id="e2-feeds-mdbus" data-composition-points="426,384;426,574" d="M 426 384 L 426 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="feeds" data-edge-to="ticks" data-edge-key="2" data-edge-id="e3-feeds-ticks" data-composition-points="406,384;406,479;155,479;155,574" d="M 406 384 L 406 471 Q 406 479 398 479 L 163 479 Q 155 479 155 487 L 155 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="ticks" data-edge-to="backtest" data-edge-key="3" data-edge-id="e4-ticks-backtest" data-composition-points="155,636;155,826" d="M 155 636 L 155 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="mdbus" data-edge-to="strategies" data-edge-key="4" data-edge-id="e5-mdbus-strategies" data-composition-points="416,636;416,826" d="M 416 636 L 416 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="strategies" data-edge-to="risk" data-edge-key="5" data-edge-id="e6-strategies-risk" data-composition-points="416,888;416,1078" d="M 416 888 L 416 1078" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
@@ -245,25 +245,25 @@
         <!-- Components -->
         <g id="node-mdf" data-node-id="mdf" data-node-label="Market Data Feeds" tabindex="0" role="button" aria-label="Focus Market Data Feeds, 12 feeds · L1 + trades, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="12 feeds · L1 + trades" data-node-context="Architecture component">
           <title>Market Data Feeds · 12 feeds · L1 + trades · Architecture component</title>
-          <rect x="338" y="70" width="160" height="62" rx="6" class="c-mask"/>
-          <rect x="338" y="70" width="160" height="62" rx="6" class="c-external" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(344 76) scale(0.6875)">
+          <rect x="336" y="70" width="160" height="62" rx="6" class="c-mask"/>
+          <rect x="336" y="70" width="160" height="62" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(342 76) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="418" y="99" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Market Data Feeds</text>
-        <text data-detail="context" x="418" y="115" class="t-muted" font-size="9" text-anchor="middle">12 feeds · L1 + trades</text>
+          <text data-node-label="" data-detail-anchor="" x="416" y="99" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Market Data Feeds</text>
+        <text data-detail="context" x="416" y="115" class="t-muted" font-size="9" text-anchor="middle">12 feeds · L1 + trades</text>
         </g>
 
         <g id="node-feeds" data-node-id="feeds" data-node-label="Feed Handlers" tabindex="0" role="button" aria-label="Focus Feed Handlers, decode · normalize, Trading Platform (colocation or hybrid)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="decode · normalize" data-node-context="Trading Platform (colocation or hybrid)">
           <title>Feed Handlers · decode · normalize · Trading Platform (colocation or hybrid)</title>
-          <rect x="332" y="322" width="166" height="62" rx="6" class="c-mask"/>
-          <rect x="332" y="322" width="166" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(338 328) scale(0.6875)">
+          <rect x="333" y="322" width="166" height="62" rx="6" class="c-mask"/>
+          <rect x="333" y="322" width="166" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(339 328) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="415" y="351" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Feed Handlers</text>
-        <text data-detail="context" x="415" y="367" class="t-muted" font-size="9" text-anchor="middle">decode · normalize</text>
+          <text data-node-label="" data-detail-anchor="" x="416" y="351" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Feed Handlers</text>
+        <text data-detail="context" x="416" y="367" class="t-muted" font-size="9" text-anchor="middle">decode · normalize</text>
         </g>
 
         <g id="node-ticks" data-node-id="ticks" data-node-label="Tick Store" tabindex="0" role="button" aria-label="Focus Tick Store, Trading Platform (colocation or hybrid)" aria-pressed="false" data-node-kind="database" data-node-tag="Parquet · 30 d hot" data-node-context="Trading Platform (colocation or hybrid)">

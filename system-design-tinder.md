@@ -113,7 +113,7 @@ A location-based dating platform supporting profile discovery, swiping, matching
 
 ### Data Flow
 
-1. User creates profile - Profile Service stores in PostgreSQL
+1. User creates profile through the API Gateway - Profile Service stores in PostgreSQL
 2. Discovery: Matching Service loads profiles from nearby users
 3. User swipes - Like/Pass stored in PostgreSQL (bilateral check)
 4. If both liked - Match created - push notification to both
@@ -274,6 +274,23 @@ SETEX rank_feature:{profile_id} 3600 {score}
 | **Geo** | S2 Cells + custom spatial index |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL profiles and simple distance query, basic swipe table, single chat service. | ~$200 |
+| **1,001 – 100,000 req/s** | Split profile, discovery, matching, chat, notifications and ranking. Redis GEO/cache, Kafka swipe events, batch ML ranking. | ~$6K |
+| **100,001 – 1,000,000 req/s** | Geo-sharded discovery, reciprocal-like storage, chat WebSocket shards, ML ranking service, photo CDN, moderation. | ~$60K |
+| **1,000,000+ req/s** | City-cell discovery with local Redis GEO, real-time ranking features, multi-region chat, trust scoring, offline recommendation. | ~$320K |
+
+### Optimize Further
+
+- Precompute candidate decks for active users.
+- Query nearby cells and filter by preferences locally.
+- Batch swipe events for model training.
 
 ## Key Design Decisions
 

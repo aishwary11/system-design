@@ -226,12 +226,12 @@
         <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="GPU Platform" x="44" y="292" width="734" height="1120" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="tenants" data-edge-to="admission" data-edge-key="0" data-edge-id="e1-tenants-admission" data-composition-points="411,132;411,156;427,156;427,298;410.5,298;410.5,322" d="M 411 132 L 411 148 Q 411 156 419 156 L 419 156 Q 427 156 427 164 L 427 290 Q 427 298 419 298 L 418.5 298 Q 410.5 298 410.5 306 L 410.5 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="admission" data-edge-to="scheduler" data-edge-key="1" data-edge-id="e2-admission-scheduler" data-composition-points="410.5,384;410.5,408;427,408;427,550;411,550;411,574" d="M 410.5 384 L 410.5 400 Q 410.5 408 418.5 408 L 419 408 Q 427 408 427 416 L 427 542 Q 427 550 419 550 L 419 550 Q 411 550 411 558 L 411 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="tenants" data-edge-to="admission" data-edge-key="0" data-edge-id="e1-tenants-admission" data-composition-points="411,132;411,156;427.5,156;427.5,298;411.5,298;411.5,322" d="M 411 132 L 411 148 Q 411 156 419 156 L 419.5 156 Q 427.5 156 427.5 164 L 427.5 290 Q 427.5 298 419.5 298 L 419.5 298 Q 411.5 298 411.5 306 L 411.5 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="admission" data-edge-to="scheduler" data-edge-key="1" data-edge-id="e2-admission-scheduler" data-composition-points="411.5,384;411.5,408;427.5,408;427.5,550;411,550;411,574" d="M 411.5 384 L 411.5 400 Q 411.5 408 419.5 408 L 419.5 408 Q 427.5 408 427.5 416 L 427.5 542 Q 427.5 550 419.5 550 L 419 550 Q 411 550 411 558 L 411 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="scheduler" data-edge-to="devices" data-edge-key="2" data-edge-id="e3-scheduler-devices" data-composition-points="411,636;411,826" d="M 411 636 L 411 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="devices" data-edge-to="nodes" data-edge-key="3" data-edge-id="e4-devices-nodes" data-composition-points="411,888;411,912;427,912;427,1306;410,1306;410,1330" d="M 411 888 L 411 904 Q 411 912 419 912 L 419 912 Q 427 912 427 920 L 427 1298 Q 427 1306 419 1306 L 418 1306 Q 410 1306 410 1314 L 410 1330" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="registry" data-edge-to="nodes" data-edge-label="load weights" data-edge-key="4" data-edge-id="e5-registry-nodes" data-composition-points="232,1109;266,1109;266,1361;300,1361" d="M 232 1109 L 258 1109 Q 266 1109 266 1117 L 266 1353 Q 266 1361 274 1361 L 300 1361" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="nodes" data-edge-to="telemetry" data-edge-label="utilization" data-edge-key="5" data-edge-id="e6-nodes-telemetry" data-composition-points="520,1361;674,1361;674,1140" d="M 520 1361 L 666 1361 Q 674 1361 674 1353 L 674 1140" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="devices" data-edge-to="nodes" data-edge-key="3" data-edge-id="e4-devices-nodes" data-composition-points="411,888;411,1330" d="M 411 888 L 411 1330" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="registry" data-edge-to="nodes" data-edge-label="load weights" data-edge-key="4" data-edge-id="e5-registry-nodes" data-composition-points="232,1109;266.5,1109;266.5,1361;301,1361" d="M 232 1109 L 258.5 1109 Q 266.5 1109 266.5 1117 L 266.5 1353 Q 266.5 1361 274.5 1361 L 301 1361" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="nodes" data-edge-to="telemetry" data-edge-label="utilization" data-edge-key="5" data-edge-id="e6-nodes-telemetry" data-composition-points="521,1361;674,1361;674,1140" d="M 521 1361 L 666 1361 Q 674 1361 674 1353 L 674 1140" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Components -->
         <g id="node-tenants" data-node-id="tenants" data-node-label="Tenants" tabindex="0" role="button" aria-label="Focus Tenants, Training · Inference · Notebooks, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="Training · Inference · Notebooks" data-node-context="Architecture component">
@@ -248,13 +248,13 @@
 
         <g id="node-admission" data-node-id="admission" data-node-label="Admission &amp; Queue" tabindex="0" role="button" aria-label="Focus Admission &amp; Queue, Quota · priority · gang, GPU Platform" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Quota · priority · gang" data-node-context="GPU Platform">
           <title>Admission &amp; Queue · Quota · priority · gang · GPU Platform</title>
-          <rect x="330" y="322" width="161" height="62" rx="6" class="c-mask"/>
-          <rect x="330" y="322" width="161" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(336 328) scale(0.6875)">
+          <rect x="331" y="322" width="161" height="62" rx="6" class="c-mask"/>
+          <rect x="331" y="322" width="161" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(337 328) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="410.5" y="351" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Admission &amp; Queue</text>
-        <text data-detail="context" x="410.5" y="367" class="t-muted" font-size="9" text-anchor="middle">Quota · priority · gang</text>
+          <text data-node-label="" data-detail-anchor="" x="411.5" y="351" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Admission &amp; Queue</text>
+        <text data-detail="context" x="411.5" y="367" class="t-muted" font-size="9" text-anchor="middle">Quota · priority · gang</text>
         </g>
 
         <g id="node-scheduler" data-node-id="scheduler" data-node-label="GPU Scheduler" tabindex="0" role="button" aria-label="Focus GPU Scheduler, Filter · score · reserve, GPU Platform" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Filter · score · reserve" data-node-context="GPU Platform">
@@ -304,13 +304,13 @@
 
         <g id="node-nodes" data-node-id="nodes" data-node-label="GPU Nodes" tabindex="0" role="button" aria-label="Focus GPU Nodes, NVLink · TP/PP groups, GPU Platform" aria-pressed="false" data-node-kind="backend" data-node-sublabel="NVLink · TP/PP groups" data-node-context="GPU Platform">
           <title>GPU Nodes · NVLink · TP/PP groups · GPU Platform</title>
-          <rect x="300" y="1330" width="220" height="62" rx="6" class="c-mask"/>
-          <rect x="300" y="1330" width="220" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(306 1336) scale(0.6875)">
+          <rect x="301" y="1330" width="220" height="62" rx="6" class="c-mask"/>
+          <rect x="301" y="1330" width="220" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(307 1336) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="410" y="1359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">GPU Nodes</text>
-        <text data-detail="context" x="410" y="1375" class="t-muted" font-size="9" text-anchor="middle">NVLink · TP/PP groups</text>
+          <text data-node-label="" data-detail-anchor="" x="411" y="1359" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">GPU Nodes</text>
+        <text data-detail="context" x="411" y="1375" class="t-muted" font-size="9" text-anchor="middle">NVLink · TP/PP groups</text>
         </g>
 
         <!-- Connection labels -->
@@ -319,8 +319,8 @@
 
 
         <g data-detail="context" data-edge-from="registry" data-edge-to="nodes" data-edge-label="load weights" data-edge-key="4" data-edge-id="e5-registry-nodes">
-          <rect x="232.2" y="1215" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="266" y="1225" class="t-muted" font-size="8" text-anchor="middle">load weights</text>
+          <rect x="232.7" y="1215" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="266.5" y="1225" class="t-muted" font-size="8" text-anchor="middle">load weights</text>
         </g>
         <g data-detail="context" data-edge-from="nodes" data-edge-to="telemetry" data-edge-label="utilization" data-edge-key="5" data-edge-id="e6-nodes-telemetry">
           <rect x="642.6" y="1230.5" width="62.8" height="14" rx="3" class="c-mask"/>

@@ -476,6 +476,23 @@ s3://netflix-data-lake/
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single origin with a CDN and monolith APIs, fixed bitrate ladder, basic overnight recommendations. | ~$700 |
+| **1,001 – 100,000 req/s** | Split catalog, playback, recommendation and encoding. Cassandra/EVCache, CDN caches, Kafka events, encoding workers. | ~$30K |
+| **100,001 – 1,000,000 req/s** | Per-title encoding ladders, regional CDN caches, playback manifests, ML recommendations, device telemetry, DRM service. | ~$250K |
+| **1,000,000+ req/s** | Global CDN distribution, multi-region control plane, adaptive per-title models, A/B experimentation, edge metrics. | ~$1.5M |
+
+### Optimize Further
+
+- Encode per-title ladders to cut storage and egress.
+- Pre-position popular titles at CDN edges before peak hours.
+- Cache manifests and recommendations per profile.
+
 ## Key Design Decisions
 
 ### 1. Why Cassandra for Content Catalog?
@@ -553,7 +570,7 @@ The alternatives considered, and which one won and why:
 | Approach A | Approach B | Winner | Reason |
 | ----------- | ----------- | -------- | -------- |
 | Cassandra | MongoDB | Cassandra | Multi-master, 99.99% availability, linear scalability |
-| EVCache | Redis | EVCache | Custom Memcached fork, 99.99% hit rate at Netflix scale |
+| EVCache | Redis | EVCache | Memcached-based cache with sidecars and client routing; high hit rates on hot workloads ([EVCache](https://netflix.github.io/EVCache/)) |
 | Open Connect | CloudFront | Open Connect | Appliances inside ISP networks plus settlement-free peering; the win is transit cost and locality, not a fixed multiplier over third-party CDNs |
 | SageMaker | Custom ML | SageMaker | Managed service, faster experimentation |
 | Kafka | Kinesis | Kafka | Better ecosystem; Kafka transactions give exactly-once *within* a consume-process-produce loop, not once across external sinks |

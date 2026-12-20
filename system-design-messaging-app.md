@@ -304,6 +304,23 @@ LTRIM recent:{conversation_id} 0 99
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single WebSocket server with PostgreSQL messages, direct push, media stored locally or in S3. | ~$300 |
+| **1,001 – 100,000 req/s** | Stateless WebSocket gateways, Cassandra messages, Redis presence, Kafka fan-out, push workers, CDN media. | ~$10K |
+| **100,001 – 1,000,000 req/s** | Sharded conversations by chat id, regional gateways, hierarchical group fan-out, media transcoding, delivery-receipts pipeline. | ~$90K |
+| **1,000,000+ req/s** | Cell-based chat routing, local presence clusters, multi-region media, end-to-end key service, offline sync queues. | ~$500K |
+
+### Optimize Further
+
+- Keep only hot conversations in cache and archive older message chunks.
+- Batch presence updates instead of sending each change.
+- Send group messages through per-node fan-out instead of listing every member.
+
 ## Key Design Decisions
 
 ### 1. Why Cassandra for Messages?

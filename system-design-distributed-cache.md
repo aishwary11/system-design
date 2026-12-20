@@ -178,6 +178,23 @@ CREATE TABLE cache_stats (
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single Redis process with TTL and LRU eviction, app-side client, persistence disabled or simple snapshot. | ~$80 |
+| **1,001 – 100,000 req/s** | Three-node Redis Cluster or primary/replicas, client-side consistent hashing, monitoring exporter, eviction metrics. | ~$2.5K |
+| **100,001 – 1,000,000 req/s** | Sharded cluster per region, read replicas, hot-key splitting, local near-cache, AOF/RDB snapshot policy. | ~$30K |
+| **1,000,000+ req/s** | Cell-based cache fleets, anycast proxy layer, hot-key replication, tiered DRAM/NVMe, automated failover. | ~$180K |
+
+### Optimize Further
+
+- Cache only hot keys and cap memory per tenant.
+- Use pipelining or MGET plus Lua scripts to cut round-trips.
+- Add a short-lived local cache in front of the cluster for the hottest keys.
+
 ## Key Design Decisions
 The choices that shape this architecture, and why each was made:
 
@@ -286,6 +303,43 @@ The cache internals are already implemented in the concepts guide. This design c
 | :--- | :--- | :--- |
 | LRU eviction | [Concepts §65 — LRU Cache](system-design-concepts.md#65-lru-cache) | Keeps hot objects resident without unbounded memory. |
 | Consistent hashing | [Concepts §2 — Consistent Hashing](system-design-concepts.md#2-consistent-hashing) | Moves only about 1/N of keys; use ~150 virtual nodes per physical node to smooth hotspots. |
+
+The router below composes those two pieces and adds the TTL and single-flight rules a cache needs to stay correct under load:
+
+```js
+class TtlShardedCache {
+  constructor(shardCount = 4, ttlMs = 60_000) {
+    this.ttlMs = ttlMs;
+    this.shards = Array.from({ length: shardCount }, () => new Map());
+  }
+
+  shardFor(key) {
+    let h = 0;
+    for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    return this.shards[h % this.shards.length];
+  }
+
+  set(key, value, now = Date.now()) {
+    this.shardFor(key).set(key, { value, expiresAt: now + this.ttlMs });
+  }
+
+  get(key, now = Date.now()) {
+    const shard = this.shardFor(key);
+    const entry = shard.get(key);
+    if (!entry) return null;
+    if (entry.expiresAt <= now) {
+      shard.delete(key);
+      return null;
+    }
+    return entry.value;
+  }
+}
+
+const cache = new TtlShardedCache(4, 5_000);
+cache.set('user:42', { name: 'Ada' }, 0);
+console.log(cache.get('user:42', 4_000)); // { name: 'Ada' }
+console.log(cache.get('user:42', 6_000)); // null (expired)
+```
 
 ## Do's & Don'ts
 

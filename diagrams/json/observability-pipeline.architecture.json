@@ -6,8 +6,8 @@
     "output": "observability-pipeline.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      2020
+      1200,
+      1950
     ]
   },
   "components": [
@@ -17,7 +17,7 @@
       "label": "Instrumented Services",
       "sublabel": "OTel SDK auto-instrumentation",
       "pos": [
-        318,
+        506,
         70
       ],
       "size": [
@@ -31,8 +31,8 @@
       "label": "OTel Collector Gateway",
       "sublabel": "Batch · Redact · Route",
       "pos": [
-        314,
-        322
+        502,
+        290
       ],
       "size": [
         196,
@@ -44,8 +44,8 @@
       "type": "backend",
       "label": "Signal Router",
       "pos": [
-        330,
-        574
+        518,
+        510
       ],
       "size": [
         165,
@@ -58,8 +58,8 @@
       "label": "Metrics Ingest",
       "tag": "→ TSDB · cardinality cap",
       "pos": [
-        80,
-        826
+        126,
+        730
       ],
       "size": [
         148,
@@ -72,8 +72,8 @@
       "label": "Log Index",
       "tag": "→ Object store",
       "pos": [
-        338,
-        826
+        526,
+        730
       ],
       "size": [
         148,
@@ -86,8 +86,8 @@
       "label": "Trace Sampler",
       "tag": "→ Object store",
       "pos": [
-        596,
-        826
+        926,
+        730
       ],
       "size": [
         148,
@@ -100,8 +100,8 @@
       "label": "TSDB Blocks",
       "tag": "samples + rollups",
       "pos": [
-        80,
-        1078
+        121,
+        950
       ],
       "size": [
         158,
@@ -114,8 +114,8 @@
       "label": "Object Store",
       "tag": "logs / parquet",
       "pos": [
-        338,
-        1078
+        521,
+        950
       ],
       "size": [
         158,
@@ -128,8 +128,8 @@
       "label": "Object Store",
       "tag": "traces / parquet",
       "pos": [
-        596,
-        1078
+        926,
+        950
       ],
       "size": [
         148,
@@ -142,8 +142,8 @@
       "label": "Kafka",
       "tag": "→ raw signals · backpressure",
       "pos": [
-        338,
-        1330
+        526,
+        1170
       ],
       "size": [
         148,
@@ -155,8 +155,8 @@
       "type": "backend",
       "label": "Rollup & Downsample",
       "pos": [
-        80,
-        1582
+        126,
+        1390
       ],
       "size": [
         148,
@@ -168,8 +168,8 @@
       "type": "backend",
       "label": "Log Fingerprint",
       "pos": [
-        338,
-        1582
+        526,
+        1390
       ],
       "size": [
         148,
@@ -181,8 +181,8 @@
       "type": "backend",
       "label": "Trace Compactor",
       "pos": [
-        596,
-        1582
+        926,
+        1390
       ],
       "size": [
         148,
@@ -195,11 +195,39 @@
       "label": "Grafana + Alertmanager",
       "sublabel": "Dashboards · SLO burn alerts",
       "pos": [
-        318,
-        1834
+        506,
+        1830
       ],
       "size": [
         188,
+        62
+      ]
+    },
+    {
+      "id": "qf",
+      "label": "Query Frontend",
+      "sublabel": "Rollups first · raw fallback",
+      "pos": [
+        126,
+        1610
+      ],
+      "type": "backend",
+      "size": [
+        148,
+        62
+      ]
+    },
+    {
+      "id": "ae",
+      "label": "Alert Evaluator",
+      "sublabel": "Rules · SLO burn rates",
+      "pos": [
+        526,
+        1610
+      ],
+      "type": "backend",
+      "size": [
+        148,
         62
       ]
     }
@@ -220,13 +248,15 @@
         "stream",
         "worker0",
         "worker1",
-        "worker2"
+        "worker2",
+        "qf",
+        "ae"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-apps-edge",
+      "id": "e-apps-edge",
       "from": "apps",
       "to": "edge",
       "fromSide": "bottom",
@@ -234,119 +264,164 @@
       "variant": "emphasis"
     },
     {
-      "id": "e2-edge-lb",
+      "id": "e-edge-lb",
       "from": "edge",
       "to": "lb",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e3-lb-svc0",
+      "id": "e-lb-svc0",
       "from": "lb",
       "to": "svc0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
+      "id": "e-lb-svc1",
       "from": "lb",
       "to": "svc1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
+      "id": "e-lb-svc2",
       "from": "lb",
       "to": "svc2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e6-svc0-store0",
+      "id": "e-svc0-store0",
       "from": "svc0",
       "to": "store0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e7-svc1-store1",
+      "id": "e-svc1-store1",
       "from": "svc1",
       "to": "store1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e8-svc2-store2",
+      "id": "e-svc2-store2",
       "from": "svc2",
       "to": "store2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e9-store0-stream",
+      "id": "e-store0-stream",
       "from": "store0",
       "to": "stream",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e10-store1-stream",
+      "id": "e-store1-stream",
       "from": "store1",
       "to": "stream",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e11-store2-stream",
+      "id": "e-store2-stream",
       "from": "store2",
       "to": "stream",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e12-stream-worker0",
+      "id": "e-stream-worker0",
       "from": "stream",
       "to": "worker0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e13-stream-worker1",
+      "id": "e-stream-worker1",
       "from": "stream",
       "to": "worker1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e14-stream-worker2",
+      "id": "e-stream-worker2",
       "from": "stream",
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e15-worker0-consume",
+      "id": "e-worker0-store0",
       "from": "worker0",
-      "to": "consume",
-      "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "emphasis"
+      "to": "store0",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          60,
+          1421
+        ],
+        [
+          60,
+          981
+        ]
+      ]
     },
     {
-      "id": "e16-worker1-consume",
-      "from": "worker1",
-      "to": "consume",
+      "id": "e-worker0-qf",
+      "from": "worker0",
+      "to": "qf",
       "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "dashed"
+      "toSide": "top"
     },
     {
-      "id": "e17-worker2-consume",
+      "id": "e-worker2-store2",
       "from": "worker2",
+      "to": "store2",
+      "fromSide": "right",
+      "toSide": "right",
+      "variant": "dashed",
+      "via": [
+        [
+          1120,
+          1421
+        ],
+        [
+          1120,
+          981
+        ]
+      ]
+    },
+    {
+      "id": "e-qf-ae",
+      "from": "qf",
+      "to": "ae",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-ae-consume",
+      "from": "ae",
       "to": "consume",
       "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "dashed"
+      "toSide": "top"
+    },
+    {
+      "id": "e-qf-consume",
+      "from": "qf",
+      "to": "consume",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "via": [
+        [
+          200,
+          1861
+        ]
+      ]
     }
   ]
 }

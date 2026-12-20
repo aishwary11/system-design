@@ -180,6 +180,23 @@ sandbox:lang:{lang}     -> warm microVM pool (per-language)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single API with a queue table and runner process, Docker sandbox, PostgreSQL results, handful of tests. | ~$180 |
+| **1,001 – 100,000 req/s** | Submission API, per-language queue, Firecracker/gVisor judge workers, test case store, Redis leaderboard, Kafka events. | ~$5K |
+| **100,001 – 1,000,000 req/s** | Autoscaled worker pools per language, sandbox image cache, early-exit judging, plagiarism batch, leaderboard ZSET shards. | ~$55K |
+| **1,000,000+ req/s** | Regional judge pools, warm microVM snapshots, deterministic sandbox isolation, streaming verdicts, anti-cheat telemetry. | ~$300K |
+
+### Optimize Further
+
+- Reuse warm microVM snapshots per language.
+- Stop judging on the first failing test and run the full suite only for accepted code.
+- Stream verdicts to the user while tests continue.
+
 ## Key Techniques & Patterns
 
 - **Sandbox isolation**: microVM/gVisor, seccomp, no network, cgroup limits — adversarial tenants

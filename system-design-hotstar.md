@@ -445,6 +445,23 @@ SETEX recommendations:{user_id} 1800 {json_array}
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Origin server with a single CDN and monolith APIs, basic bitrate ladder, Redis score cache, simple analytics. | ~$500 |
+| **1,001 – 100,000 req/s** | Multi-bitrate transcoding workers, multi-CDN steering, live score pub/sub, WebSocket chat, Kafka viewing events, analytics. | ~$20K |
+| **100,001 – 1,000,000 req/s** | Edge caching tiers, adaptive bitrate ladders, regional transcoders, chat fan-out clusters, real-time metrics, notifications. | ~$200K |
+| **1,000,000+ req/s** | Multi-CDN anycast, edge micro-caches, per-match capacity cells, low-latency HLS/DASH, live ad insertion, global event pipeline. | ~$1.2M |
+
+### Optimize Further
+
+- Pre-warm CDN edges before a match and shift traffic by health.
+- Transcode only the renditions viewers actually request.
+- Sample telemetry on the edge and standardize ad breaks.
+
 ## Key Design Decisions
 
 ### 1. Why Cassandra for Watch History?

@@ -112,7 +112,7 @@ Professional networking platform with job matching, feed, messaging, learning, a
 
 ### Data Flow
 
-1. User posts update - Feed Service fans out to connections feeds
+1. User posts update through the API Gateway - Feed Service fans out to connections feeds
 2. Connection suggestions: Neo4j graph traversal (2nd-degree)
 3. Job matching: ML model matches profile to job postings
 4. Feed ranking: ML sorts by relevance, recency, engagement
@@ -233,6 +233,23 @@ How the architecture grows from MVP to global scale:
 | 1M-10M+ | 10M+ | 50+ app + sharded PG + Cassandra + Neo4j | $500,000 |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL, Neo4j for the graph, feed assembled on read, job search through database queries. | ~$400 |
+| **1,001 – 100,000 req/s** | Split feed, graph, job, messaging, search and profile. Kafka events, Elasticsearch, Redis feed cache, read replicas. | ~$12K |
+| **100,001 – 1,000,000 req/s** | Feed ranking service, graph shards, batch job matching, InMail over WebSocket, notification fan-out, data lake. | ~$110K |
+| **1,000,000+ req/s** | Cell-based member shards, distributed graph queries, real-time feature store, ML ranking, multi-region feed caches. | ~$600K |
+
+### Optimize Further
+
+- Fan out feed on write for active members and pull for infrequent readers.
+- Cache slices of the connection graph.
+- Run job matching as a batch job instead of per request.
 
 ## Key Techniques & Patterns
 

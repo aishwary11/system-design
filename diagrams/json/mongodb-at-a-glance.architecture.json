@@ -30,7 +30,7 @@
       "type": "backend",
       "label": "Mongos Router",
       "pos": [
-        86,
+        84,
         322
       ],
       "size": [
@@ -58,7 +58,7 @@
       "type": "backend",
       "label": "Analytics App",
       "pos": [
-        684,
+        686,
         322
       ],
       "size": [
@@ -72,7 +72,7 @@
       "type": "database",
       "label": "Shard Replica Sets",
       "pos": [
-        86,
+        84,
         626
       ],
       "size": [
@@ -101,7 +101,7 @@
       "type": "database",
       "label": "S3 Snapshots",
       "pos": [
-        684,
+        686,
         626
       ],
       "size": [
@@ -130,7 +130,7 @@
       "type": "backend",
       "label": "Search Indexer",
       "pos": [
-        86,
+        90,
         1158
       ],
       "size": [
@@ -156,7 +156,7 @@
       "type": "backend",
       "label": "Archive Workers",
       "pos": [
-        696,
+        692,
         1158
       ],
       "size": [

@@ -297,6 +297,23 @@ Checkpoint:
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single batch job with bronze/silver/gold folders on object storage, cron orchestrator, schema checked in code. | ~$250 |
+| **1,001 – 100,000 req/s** | Kafka ingestion, Spark batch plus Flink streaming, schema registry, quality gates, partition pruning, data catalog. | ~$9K |
+| **100,001 – 1,000,000 req/s** | Autoscaled Spark and Flink clusters, exactly-once sinks, table compaction, lineage service, cost monitoring. | ~$85K |
+| **1,000,000+ req/s** | Multi-region lakehouse, event-time watermarks, cell-isolated ingestion, tiered storage, automated data-quality rollback. | ~$400K |
+
+### Optimize Further
+
+- Compact small files and partition by event date plus tenant.
+- Push filters into Parquet/table scans instead of reading full partitions.
+- Keep streaming only for SLAs that need it and run backfills as batch jobs.
+
 ## Key Design Decisions
 
 ### 1. Batch, micro-batch or streaming?

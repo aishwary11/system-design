@@ -69,7 +69,7 @@
       "label": "Vector Search",
       "sublabel": "Query Engine + Vector Sets",
       "pos": [
-        596,
+        591,
         320
       ],
       "size": [
@@ -97,7 +97,7 @@
       "label": "Context Retriever",
       "sublabel": "Right Context, Right Time",
       "pos": [
-        560,
+        566,
         570
       ],
       "size": [

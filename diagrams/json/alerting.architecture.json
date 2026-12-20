@@ -55,7 +55,7 @@
     {
       "id": "stream",
       "type": "messagebus",
-      "label": "Kafka (Metrics Stream)",
+      "label": "Kafka",
       "pos": [
         460,
         405
@@ -124,7 +124,7 @@
     {
       "id": "store0",
       "type": "database",
-      "label": "TSDB (M3 / Cortex)",
+      "label": "TSDB",
       "pos": [
         60,
         640
@@ -165,7 +165,7 @@
     {
       "id": "store2",
       "type": "database",
-      "label": "ClickHouse (LTS)",
+      "label": "ClickHouse",
       "sublabel": "Incident History",
       "pos": [
         330,

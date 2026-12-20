@@ -173,7 +173,7 @@ console.log('rollup rows/day     :', rollupRows);
 ### Data Flow
 
 1. A product surface calls its **Client SDK**: `getVariant({ unitKey, layer, experimentId })`. The SDK hashes locally (`sha256(layerSalt:unitKey) → 0..9999`), checks its in-process cache, then Redis, and only then calls the **Assignment API**
-2. The **Assignment API** resolves targeting, applies holds and sticky overrides, records an assignment in Redis (24h TTL) and publishes `assignment.events` to Kafka for audit
+2. The **Assignment API** calls the **Experiment Router**, which resolves targeting, applies holds and sticky overrides, records an assignment in Redis (24h TTL) and publishes `assignment.events` to Kafka for audit
 3. The surface renders the variant, and the SDK emits exactly one **exposure** (`unitKey`, experiment, variant, timestamp, surface). Exposures are the *only* analysis denominator — traffic that never saw the variant is never counted
 4. **Exposure Logger** consumes `exposure.events`, deduplicates on `(unit_key, experiment_id, day)` and appends to the warehouse / object store
 5. **Metric Rollup** joins exposures with metric events (clicks, purchases, latency) over streaming windows and writes per-variant moments — `n`, `sum`, `sum_sq`, covariate sums — into the **Metric Store**
@@ -367,6 +367,24 @@ CREATE TABLE guardrail_events (
 | **Guardrails** | Per-experiment plus platform-wide SRM sweeps; rollback wired to SLOs |
 | **Ramp** | Cockpit with per-segment ramps (country, platform, new vs returning) |
 | **Holdouts** | Permanent 1–2% holdout cohorts measuring cumulative product effect |
+
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single Assignment API + Redis cache + one PostgreSQL. SDK hashes locally; exposures go to a Kafka or file sink. | ~$150 |
+| **1,001 – 100,000 req/s** | Stateless Assignment API fleet behind a load balancer, Redis Cluster, 3-broker Kafka, warehouse for exposures, streaming rollups. | ~$3.5K |
+| **100,001 – 1,000,000 req/s** | Sharded Redis by tenant/experiment, multi-region read replicas, partitioned Kafka, real-time metric store and guardrail workers. | ~$45K |
+| **1,000,000+ req/s** | Global edge assignment with regional salt caches, cell-isolated registries, sampled exposure logs, precomputed dashboards. | ~$220K |
+
+### Optimize Further
+
+- Push the assignment decision into the SDK cache so the API sees mostly cold lookups.
+- Query only precomputed per-variant aggregates instead of raw exposure rows.
+- Colocate guardrail checks with the metric store to avoid re-scanning events.
 
 ## Key Techniques & Patterns
 

@@ -230,9 +230,10 @@
         <path data-edge-from="gw" data-edge-to="s0" data-edge-key="1" data-edge-id="e-gw-s0" data-composition-points="520,332;520,401;140,401;140,470" d="M 520 332 L 520 393 Q 520 401 512 401 L 148 401 Q 140 401 140 409 L 140 470" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="gw" data-edge-to="s1" data-edge-key="2" data-edge-id="e-gw-s1" data-composition-points="540,332;540,401;380,401;380,470" d="M 540 332 L 540 393 Q 540 401 532 401 L 388 401 Q 380 401 380 409 L 380 470" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="s0" data-edge-to="st0" data-edge-key="3" data-edge-id="e-st0" data-composition-points="140,532;140,660" d="M 140 532 L 140 660" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="s1" data-edge-to="q" data-edge-key="4" data-edge-id="e-s-q" data-composition-points="480,501;654,501;654,891;630,891" d="M 480 501 L 646 501 Q 654 501 654 509 L 654 883 Q 654 891 646 891 L 630 891" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="q" data-edge-to="c0" data-edge-key="5" data-edge-id="e-q-c0" data-composition-points="520,922;520,991;410,991;410,1060" d="M 520 922 L 520 983 Q 520 991 512 991 L 418 991 Q 410 991 410 999 L 410 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="q" data-edge-to="c1" data-edge-key="6" data-edge-id="e-q-c1" data-composition-points="540,922;540,991;650,991;650,1060" d="M 540 922 L 540 983 Q 540 991 548 991 L 642 991 Q 650 991 650 999 L 650 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="s0" data-edge-to="s1" data-edge-key="4" data-edge-id="e-s0-s1" data-composition-points="240,501;280,501" d="M 240 501 L 280 501" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="s1" data-edge-to="q" data-edge-key="5" data-edge-id="e-s-q" data-composition-points="380,532;380,696;530,696;530,860" d="M 380 532 L 380 688 Q 380 696 388 696 L 522 696 Q 530 696 530 704 L 530 860" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="q" data-edge-to="c0" data-edge-key="6" data-edge-id="e-q-c0" data-composition-points="530,922;530,991;410,991;410,1060" d="M 530 922 L 530 983 Q 530 991 522 991 L 418 991 Q 410 991 410 999 L 410 1060" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="c0" data-edge-to="c1" data-edge-key="7" data-edge-id="e-c0-c1" data-composition-points="510,1091;550,1091" d="M 510 1091 L 550 1091" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
         <g id="node-a0" data-node-id="a0" data-node-label="Client" tabindex="0" role="button" aria-label="Focus Client, schedule jobs, Architecture component" aria-pressed="false" data-node-kind="external" data-node-sublabel="schedule jobs" data-node-context="Architecture component">
@@ -269,14 +270,14 @@
         <text data-detail="context" x="140" y="515" class="t-muted" font-size="9" text-anchor="middle">persist jobs</text>
         </g>
 
-        <g id="node-s1" data-node-id="s1" data-node-label="Poller" tabindex="0" role="button" aria-label="Focus Poller, ZRANGEBYSCORE, Delayed Job Scheduler" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ZRANGEBYSCORE" data-node-context="Delayed Job Scheduler">
-          <title>Poller · ZRANGEBYSCORE · Delayed Job Scheduler</title>
+        <g id="node-s1" data-node-id="s1" data-node-label="Queue Manager" tabindex="0" role="button" aria-label="Focus Queue Manager, ZRANGEBYSCORE, Delayed Job Scheduler" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ZRANGEBYSCORE" data-node-context="Delayed Job Scheduler">
+          <title>Queue Manager · ZRANGEBYSCORE · Delayed Job Scheduler</title>
           <rect x="280" y="470" width="200" height="62" rx="6" class="c-mask"/>
           <rect x="280" y="470" width="200" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(286 476) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="380" y="499" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Poller</text>
+          <text data-node-label="" data-detail-anchor="" x="380" y="499" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Queue Manager</text>
         <text data-detail="context" x="380" y="515" class="t-muted" font-size="9" text-anchor="middle">ZRANGEBYSCORE</text>
         </g>
 
@@ -329,6 +330,7 @@
         </g>
 
         <!-- Connection labels -->
+
 
 
 

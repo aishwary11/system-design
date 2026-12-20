@@ -17,7 +17,7 @@
       "label": "Web / Mobile",
       "sublabel": "editors",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -28,10 +28,10 @@
     {
       "id": "gw",
       "type": "backend",
-      "label": "WS Gateway",
+      "label": "WebSocket Gateway",
       "sublabel": "OT over WS",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -56,7 +56,7 @@
     {
       "id": "s1",
       "type": "backend",
-      "label": "Collaboration",
+      "label": "Sync Service",
       "sublabel": "OT/CRDT",
       "pos": [
         280,
@@ -70,7 +70,7 @@
     {
       "id": "s2",
       "type": "backend",
-      "label": "Presence",
+      "label": "Presence Service",
       "sublabel": "cursors",
       "pos": [
         520,
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "edit · share",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -181,8 +181,8 @@
       "id": "e-gw-s0",
       "from": "gw",
       "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "left",
+      "toSide": "right"
     },
     {
       "id": "e-gw-s1",
@@ -199,25 +199,32 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s1-s0",
+      "from": "s1",
+      "to": "s0",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
-      "from": "s2",
-      "to": "st1",
+      "id": "e-s0-q",
+      "from": "s0",
+      "to": "q",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s2-st1",
       "from": "s2",
-      "to": "q",
-      "fromSide": "right",
-      "toSide": "right"
+      "to": "st1",
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "e-q-c0",

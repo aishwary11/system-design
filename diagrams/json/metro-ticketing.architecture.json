@@ -17,7 +17,7 @@
       "label": "Riders",
       "sublabel": "gates · app",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Gate Scanner",
       "sublabel": "entry · exit",
       "pos": [
-        520,
+        530,
         470
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "entry · exit · fare",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Analytics",
       "sublabel": "reports",
       "pos": [
-        540,
+        530,
         1060
       ],
       "size": [

@@ -31,7 +31,7 @@
       "label": "Admission & Queue",
       "sublabel": "Quota · priority · gang",
       "pos": [
-        330,
+        331,
         322
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "GPU Nodes",
       "sublabel": "NVLink · TP/PP groups",
       "pos": [
-        300,
+        301,
         1330
       ],
       "size": [

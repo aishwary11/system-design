@@ -205,6 +205,23 @@ EXPIRE rate:ip:192.168.1.1:window:1725148800 60
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | In-process or single-node Redis token bucket, per-API-key rules in middleware, basic 429 with Retry-After. | ~$60 |
+| **1,001 – 100,000 req/s** | API gateway rate limiting with Redis Cluster counters, sliding-window Lua scripts, config service, metrics. | ~$2K |
+| **100,001 – 1,000,000 req/s** | Multi-region Redis counter shards, local token buckets with periodic sync, per-tenant config cache, adaptive limits. | ~$20K |
+| **1,000,000+ req/s** | Edge rate limiting with regional counter shards, soft-limit syncing, hard-limit fallback, quota service. | ~$120K |
+
+### Optimize Further
+
+- Check a local token bucket first and sync with Redis less often.
+- Run Lua scripts for atomic counter updates.
+- Cache rule configuration locally with a short refresh interval.
+
 ## Key Design Decisions
 
 ### 1. Where to Place Rate Limiter?

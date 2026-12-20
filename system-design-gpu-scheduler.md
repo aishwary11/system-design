@@ -232,6 +232,23 @@ At the top tier the scheduler becomes a **federation problem**: each cluster sch
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single Kubernetes-style scheduler with a device plugin and manual GPU quotas, static MIG slices. | ~$500 |
+| **1,001 – 100,000 req/s** | Admission queue, GPU scheduler with filter/score, MIG and NVLink aware device manager, model registry, basic telemetry. | ~$15K |
+| **100,001 – 1,000,000 req/s** | Gang scheduling reservations, topology-aware placement, fair-share quotas, pre-warm pools, telemetry pipeline, node autoscaler. | ~$120K |
+| **1,000,000+ req/s** | Multi-cluster GPU pool, tenant cell isolation, resource slices, hierarchical fair-share, checkpointed preemption. | ~$600K |
+
+### Optimize Further
+
+- Pack small jobs onto MIG slices and reserve full GPUs for big training jobs.
+- Reuse pre-warmed model images on hot nodes.
+- Release idle nodes quickly and batch telemetry export.
+
 ## Key Techniques & Patterns
 
 ### Isolation: choose by blast radius, not utilization

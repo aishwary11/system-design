@@ -111,7 +111,7 @@ Two-sided marketplace connecting hosts and guests with search, booking, payments
 
 ### Data Flow
 
-1. Guest searches - Search Service filters by location, dates, price
+1. Guest searches through the API Gateway - Search Service filters by location, dates, price
 2. Pricing ML: dynamic pricing based on demand, season, events
 3. Guest requests booking - Booking Service records a pending request/temporary hold with an explicit, product-defined expiry; a 48-hour host response window is not a universal inventory-hold TTL
 4. Host confirms - Booking transitions to confirmed and the payment flow follows the provider's authorization/capture semantics; reconcile ambiguous outcomes
@@ -169,6 +169,23 @@ CREATE TABLE bookings (
 - Cassandra for messaging, multi-region, ML pricing
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Modular monolith + PostgreSQL + Redis. Search through database filters; host confirmations handled by email. | ~$300 |
+| **1,001 – 100,000 req/s** | Split Search, Booking, Payment, Review, Pricing and Messaging. Elasticsearch, read replicas, Kafka events, notification workers. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Shard bookings by listing/region hash, add multi-region search replicas, pricing feature cache, CDN images, payment outbox. | ~$85K |
+| **1,000,000+ req/s** | Cell-based regional marketplaces, geo-partitioned listings, separate payout ledger, global CDN, per-city search clusters. | ~$500K |
+
+### Optimize Further
+
+- Cache listing pages and availability windows at the edge for search-heavy traffic.
+- Precompute pricing features on a schedule instead of during booking.
+- Move old bookings and messages to cheaper object storage.
 
 ## Key Techniques & Patterns
 The recurring techniques and patterns this design applies, mapped to where they are used:
@@ -315,7 +332,12 @@ class CalendarChecker {
   }
 }
 
-const search = new SearchService(); console.log("Search service ready");
+const fakeDb = {
+  query: async (_sql, params) => ({ rows: [{ c: params[0] === 'L1' ? 0 : 1 }] }),
+};
+const checker = new CalendarChecker(fakeDb);
+const ok = await checker.isAvailable('L1', '2026-01-10', '2026-01-12');
+console.log('available:', ok);
 ```
 
 ## Do's & Don'ts

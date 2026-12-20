@@ -15,7 +15,7 @@
       "id": "a0",
       "type": "external",
       "label": "Commit / Webhook",
-      "sublabel": "Git events",
+      "sublabel": "trigger",
       "pos": [
         400,
         70
@@ -28,8 +28,8 @@
     {
       "id": "gw",
       "type": "backend",
-      "label": "Frontend",
-      "sublabel": "status · approvals",
+      "label": "Webhook",
+      "sublabel": "auth · dedupe",
       "pos": [
         390,
         270
@@ -43,23 +43,9 @@
       "id": "s0",
       "type": "backend",
       "label": "CI Orchestrator",
-      "sublabel": "build · test matrix",
+      "sublabel": "build · test",
       "pos": [
         40,
-        470
-      ],
-      "size": [
-        200,
-        62
-      ]
-    },
-    {
-      "id": "s1",
-      "type": "backend",
-      "label": "Rollout Workers",
-      "sublabel": "drain · update · resume",
-      "pos": [
-        280,
         470
       ],
       "size": [
@@ -71,7 +57,21 @@
       "id": "s2",
       "type": "backend",
       "label": "Deploy Controller",
-      "sublabel": "strategy · batches",
+      "sublabel": "rollout state",
+      "pos": [
+        280,
+        470
+      ],
+      "size": [
+        200,
+        62
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "backend",
+      "label": "Rollout Workers",
+      "sublabel": "fleet agent",
       "pos": [
         520,
         470
@@ -85,7 +85,7 @@
       "id": "s3",
       "type": "backend",
       "label": "Health Evaluator",
-      "sublabel": "metrics · rollback",
+      "sublabel": "SLO gates",
       "pos": [
         760,
         470
@@ -115,7 +115,7 @@
       "label": "Git Manifests",
       "sublabel": "GitOps",
       "pos": [
-        520,
+        280,
         660
       ],
       "size": [
@@ -151,43 +151,51 @@
       "id": "e-gw-s0",
       "from": "gw",
       "to": "s0",
-      "fromSide": "bottom",
+      "fromSide": "left",
       "toSide": "top"
     },
     {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s2",
-      "from": "gw",
-      "to": "s2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s3",
-      "from": "gw",
-      "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st0",
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
+      "id": "e-s0-s2",
+      "from": "s0",
+      "to": "s2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s2-st1",
       "from": "s2",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e-s2-s1",
+      "from": "s2",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-s3",
+      "from": "s1",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s3-s2",
+      "from": "s3",
+      "to": "s2",
+      "fromSide": "top",
+      "toSide": "top",
+      "variant": "dashed"
     }
   ]
 }

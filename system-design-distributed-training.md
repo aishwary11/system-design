@@ -218,6 +218,23 @@ At the largest tier, **aggregate storage bandwidth becomes the bottleneck**, not
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single node or small GPU job, manual checkpoint to local or object storage, simple restart on failure. | ~$1K |
+| **1,001 – 100,000 req/s** | Rendezvous service for ranks, periodic synchronous checkpoints, sharded parallel uploads, checksum manifest. | ~$25K |
+| **100,001 – 1,000,000 req/s** | Async checkpoint staging to host memory, separate checkpoint process group, multipart object-store upload, recovery controller. | ~$150K |
+| **1,000,000+ req/s** | Multi-cluster training, topology-aware placement, incremental shard checkpoints, region replication, failure-domain recovery. | ~$700K |
+
+### Optimize Further
+
+- Stage checkpoints from GPU to pinned memory and resume training during upload.
+- Keep only the last few checkpoints plus periodic full snapshots.
+- Use incremental shard deltas where the framework supports them.
+
 ## Key Techniques & Patterns
 
 - **Sharded checkpoint (DCP-style)**: every rank writes its own shard in parallel; the loader reads a logical state dict and reshards on load. This is what makes world-size changes possible.

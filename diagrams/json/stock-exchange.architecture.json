@@ -17,7 +17,7 @@
       "label": "Broker OMS",
       "sublabel": "FIX",
       "pos": [
-        400,
+        387,
         70
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Risk Check",
       "sublabel": "margin < 100µs",
       "pos": [
-        280,
+        387,
         470
       ],
       "size": [
@@ -73,8 +73,8 @@
       "label": "Feed Handlers",
       "sublabel": "normalize",
       "pos": [
-        520,
-        470
+        40,
+        660
       ],
       "size": [
         200,
@@ -87,7 +87,7 @@
       "label": "Matching Engine",
       "sublabel": "single writer",
       "pos": [
-        760,
+        720,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "ClickHouse",
       "sublabel": "ticks",
       "pos": [
-        520,
+        387,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "In-Memory Book",
       "sublabel": "order book",
       "pos": [
-        760,
+        720,
         660
       ],
       "size": [
@@ -185,46 +185,46 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s1",
-      "from": "gw",
+      "id": "e-s0-s1",
+      "from": "s0",
       "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-gw-s2",
-      "from": "gw",
-      "to": "s2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s3",
-      "from": "gw",
+      "id": "e-s1-s3",
+      "from": "s1",
       "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-st0",
-      "from": "s2",
-      "to": "st0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st1",
+      "id": "e-s3-st1",
       "from": "s3",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s3-q",
       "from": "s3",
       "to": "q",
       "fromSide": "right",
       "toSide": "right"
+    },
+    {
+      "id": "e-q-st0",
+      "from": "q",
+      "to": "st0",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e-q-s2",
+      "from": "q",
+      "to": "s2",
+      "fromSide": "left",
+      "toSide": "bottom"
     },
     {
       "id": "e-q-c0",

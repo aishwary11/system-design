@@ -16,7 +16,7 @@
 A quick-reference catalog of MongoDB features used in document-oriented backends: documents & collections, CRUD, indexes, the aggregation pipeline, schema design (embedding vs referencing), multi-document transactions, change streams, replication, sharding, time-series collections, and performance fundamentals — each with a small, concrete example.
 
 **MongoDB in one line:** a distributed **document database** — you store JSON-like BSON documents, query them with a rich expression language, and scale horizontally with built-in sharding and replica sets. It trades relational joins for flexible schemas and locality.
-> **Latest stable (verified 28 Oct 2026): MongoDB 9.0.4** (13 Oct). MongoDB 9.0 adds a configurable per-operation memory limit and caps concurrently open multi-document transactions; 9.0.4 includes security and reliability fixes. Treat patch releases as important operational updates, not feature versions; see the [official 9.0 release notes](https://www.mongodb.com/docs/manual/release-notes/9.0/) and [current stable-release page](https://www.mongodb.com/docs/manual/release-notes/).
+> **Latest stable (verified 20 Dec 2026): MongoDB 9.0.9** (8 Dec). MongoDB 9.0 adds a configurable per-operation memory limit, caps concurrently open multi-document transactions, and extends Queryable Encryption to prefix, suffix, and substring queries; 9.0.9 contains security and reliability fixes. Treat patch releases as important operational updates, not feature versions; see the [official 9.0 release notes](https://www.mongodb.com/docs/manual/release-notes/9.0/) and [current stable-release page](https://www.mongodb.com/docs/manual/release-notes/).
 
 
 ### Document database at a glance

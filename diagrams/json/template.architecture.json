@@ -31,7 +31,7 @@
       "label": "WAF / API Gateway",
       "sublabel": "TLS / Auth / Rate Limit",
       "pos": [
-        72,
+        73,
         322
       ],
       "size": [
@@ -44,7 +44,7 @@
       "type": "backend",
       "label": "Load Balancer (ALB)",
       "pos": [
-        70,
+        71,
         574
       ],
       "size": [

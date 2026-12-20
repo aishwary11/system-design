@@ -169,6 +169,23 @@ snapshot:{fn}:{version}       -> S3 key of memory snapshot + page cache
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single frontend with a queue and a fixed worker pool on VMs, container execution, static scaling, basic logs. | ~$150 |
+| **1,001 – 100,000 req/s** | Invoke gateway, placement service, worker manager with image cache and snapshots, autoscaler, async queue, billing meter. | ~$5K |
+| **100,001 – 1,000,000 req/s** | MicroVM pool with warm snapshots, per-function concurrency limits, predictive pre-warm, queue backpressure, node autoscaling. | ~$50K |
+| **1,000,000+ req/s** | Multi-region worker cells, fast snapshot restore, GPU/CPU pools, isolated tenants, serverless billing pipeline. | ~$300K |
+
+### Optimize Further
+
+- Keep warm snapshots for hot functions and scale idle functions to zero.
+- Bin-pack functions by memory footprint on hosts.
+- Stream billing events instead of synchronous metering.
+
 ## Key Techniques & Patterns
 
 - **MicroVM snapshots**: memory serialized once at init; restore = mmap pages → ~90ms cold start

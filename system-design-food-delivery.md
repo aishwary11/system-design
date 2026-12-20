@@ -247,6 +247,23 @@ CREATE TABLE order_items (
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL, one dispatch loop and Redis GEO; restaurant and driver apps poll for updates. | ~$250 |
+| **1,001 – 100,000 req/s** | Split Order, Delivery, Restaurant, Payment. Kafka order events, Redis GEO matching, read replicas, push notifications. | ~$6K |
+| **100,001 – 1,000,000 req/s** | Regional dispatch clusters, geo shards for driver locations, surge pricing cache, outbox payments, CDN menus. | ~$60K |
+| **1,000,000+ req/s** | City-cell dispatch with local Redis GEO, cross-city routing, dynamic pricing stream, driver allocation SLOs, cold analytics lake. | ~$320K |
+
+### Optimize Further
+
+- Shard driver locations by geohash cell and search only nearby cells.
+- Cache restaurant menus at the edge.
+- Precompute ETA features and only rerun them when traffic changes.
+
 ## Key Design Decisions
 
 ### 1. Why Redis GEO for Driver Location?

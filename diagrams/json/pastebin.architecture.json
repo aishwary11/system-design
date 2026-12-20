@@ -133,13 +133,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
-      "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s1",
       "from": "gw",
       "to": "s1",
@@ -154,18 +147,35 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s1-st2",
+      "from": "s1",
+      "to": "st2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s2-st0",
       "from": "s2",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st2",
-      "from": "s1",
-      "to": "st2",
+      "id": "e-s0-st0",
+      "from": "s0",
+      "to": "st0",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "bottom",
+      "via": [
+        [
+          140,
+          760
+        ],
+        [
+          620,
+          760
+        ]
+      ]
     }
   ]
 }

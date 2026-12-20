@@ -161,6 +161,23 @@ channel:{channel_id}:typing -> SET with 8s TTLs (lossy, no persistence)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single WebSocket gateway and node process with PostgreSQL; direct fan-out to local sockets; files in S3. | ~$300 |
+| **1,001 – 100,000 req/s** | Stateless WebSocket gateways, Redis sessions, Cassandra messages, Kafka fan-out, push workers, single-region voice SFU. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Hierarchical gateway fan-out by room, Cassandra time buckets, regional voice SFUs, batched presence, media CDN. | ~$80K |
+| **1,000,000+ req/s** | Cell-based gateways by guild/region, local socket registries, cross-region voice failover, event-sourced permissions, cold archive. | ~$450K |
+
+### Optimize Further
+
+- Fan out per room and gateway node instead of per member.
+- Drop or batch typing and presence events under load.
+- Keep hot message reads in memory while archiving old messages to object storage.
+
 ## Key Techniques & Patterns
 
 - **Hierarchical fan-out**: room → nodes → sockets; never O(members) work per message

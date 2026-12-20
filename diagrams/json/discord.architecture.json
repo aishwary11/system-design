@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "viewBox": [
       1060,
-      1170
+      800
     ]
   },
   "components": [
@@ -45,7 +45,7 @@
       "label": "Fan-out Workers",
       "sublabel": "room → nodes",
       "pos": [
-        40,
+        520,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Message Service",
       "sublabel": "Cassandra + Kafka",
       "pos": [
-        280,
+        40,
         470
       ],
       "size": [
@@ -73,8 +73,8 @@
       "label": "Redis",
       "sublabel": "sessions · cursors",
       "pos": [
-        40,
-        660
+        770,
+        270
       ],
       "size": [
         200,
@@ -87,7 +87,7 @@
       "label": "Cassandra",
       "sublabel": "messages",
       "pos": [
-        280,
+        40,
         660
       ],
       "size": [
@@ -101,8 +101,8 @@
       "label": "Kafka",
       "sublabel": "message events",
       "pos": [
-        380,
-        860
+        280,
+        470
       ],
       "size": [
         200,
@@ -115,8 +115,8 @@
       "label": "Local Sockets",
       "sublabel": "per gateway node",
       "pos": [
-        280,
-        1060
+        770,
+        470
       ],
       "size": [
         200,
@@ -148,13 +148,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
-      "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s1",
       "from": "gw",
       "to": "s1",
@@ -162,32 +155,39 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
-      "from": "s0",
+      "id": "e-gw-st0",
+      "from": "gw",
       "to": "st0",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-st1",
+      "id": "e-s1-st1",
       "from": "s1",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s1-q",
       "from": "s1",
       "to": "q",
       "fromSide": "right",
-      "toSide": "right"
+      "toSide": "left"
     },
     {
-      "id": "e-q-c0",
+      "id": "e-q-s0",
       "from": "q",
+      "to": "s0",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s0-c0",
+      "from": "s0",
       "to": "c0",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     }
   ]
 }

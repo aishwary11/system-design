@@ -42,7 +42,7 @@
     {
       "id": "s0",
       "type": "backend",
-      "label": "Product Svc",
+      "label": "Product Service",
       "sublabel": "browse · Redis cache",
       "pos": [
         40,
@@ -70,7 +70,7 @@
     {
       "id": "s2",
       "type": "backend",
-      "label": "Payment Svc",
+      "label": "Payment Service",
       "sublabel": "Stripe · Razorpay",
       "pos": [
         448,
@@ -84,7 +84,7 @@
     {
       "id": "s3",
       "type": "backend",
-      "label": "Inventory Svc",
+      "label": "Inventory Service",
       "sublabel": "optimistic lock",
       "pos": [
         652,

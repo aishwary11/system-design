@@ -17,7 +17,7 @@
       "label": "Calendar Clients",
       "sublabel": "web · mobile",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "Calendar API",
       "sublabel": "auth",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "event stream",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [

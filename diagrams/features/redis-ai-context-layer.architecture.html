@@ -230,12 +230,12 @@
         <!-- Connection paths (before components for correct z-order) -->
         <path data-edge-from="agent" data-edge-to="redis" data-edge-label="prompts" data-edge-key="0" data-edge-id="e1" data-composition-points="228,101;680,101" d="M 228 101 L 680 101" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="redis" data-edge-to="mem" data-edge-label="memory ops" data-edge-key="1" data-edge-id="e2" data-composition-points="759,132;759,226;474,226;474,320" d="M 759 132 L 759 218 Q 759 226 751 226 L 482 226 Q 474 226 474 234 L 474 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="redis" data-edge-to="vec" data-edge-label="KNN" data-edge-key="2" data-edge-id="e3" data-composition-points="779,132;779,226;670,226;670,320" d="M 779 132 L 779 218 Q 779 226 771 226 L 678 226 Q 670 226 670 234 L 670 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="redis" data-edge-to="vec" data-edge-label="KNN" data-edge-key="2" data-edge-id="e3" data-composition-points="779,132;779,226;665,226;665,320" d="M 779 132 L 779 218 Q 779 226 771 226 L 673 226 Q 665 226 665 234 L 665 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="redis" data-edge-to="lang" data-edge-label="Q/A" data-edge-key="3" data-edge-id="e4" data-composition-points="799,132;799,226;866,226;866,320" d="M 799 132 L 799 218 Q 799 226 807 226 L 858 226 Q 866 226 866 234 L 866 320" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="mem" data-edge-to="ctx" data-edge-label="memories" data-edge-key="4" data-edge-id="e5" data-composition-points="474,382;474,476;639,476;639,570" d="M 474 382 L 474 468 Q 474 476 482 476 L 631 476 Q 639 476 639 484 L 639 570" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="vec" data-edge-to="ctx" data-edge-label="neighbors" data-edge-key="5" data-edge-id="e6" data-composition-points="659,382;659,570" d="M 659 382 L 659 570" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="lang" data-edge-to="ctx" data-edge-label="hit" data-edge-key="6" data-edge-id="e7" data-composition-points="866,382;866,476;679,476;679,570" d="M 866 382 L 866 468 Q 866 476 858 476 L 687 476 Q 679 476 679 484 L 679 570" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="ctx" data-edge-to="llm" data-edge-label="context" data-edge-key="7" data-edge-id="e8" data-composition-points="560,601;228,601" d="M 560 601 L 228 601" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="mem" data-edge-to="ctx" data-edge-label="memories" data-edge-key="4" data-edge-id="e5" data-composition-points="474,382;474,476;645,476;645,570" d="M 474 382 L 474 468 Q 474 476 482 476 L 637 476 Q 645 476 645 484 L 645 570" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="vec" data-edge-to="ctx" data-edge-label="neighbors" data-edge-key="5" data-edge-id="e6" data-composition-points="665,382;665,570" d="M 665 382 L 665 570" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="lang" data-edge-to="ctx" data-edge-label="hit" data-edge-key="6" data-edge-id="e7" data-composition-points="866,382;866,476;685,476;685,570" d="M 866 382 L 866 468 Q 866 476 858 476 L 693 476 Q 685 476 685 484 L 685 570" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="ctx" data-edge-to="llm" data-edge-label="context" data-edge-key="7" data-edge-id="e8" data-composition-points="566,601;228,601" d="M 566 601 L 228 601" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         <path data-edge-from="llm" data-edge-to="agent" data-edge-label="answer" data-edge-key="8" data-edge-id="e9-llm-agent" data-composition-points="154,570;154,132" d="M 154 570 L 154 132" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
@@ -286,14 +286,14 @@
 
         <g id="node-vec" data-node-id="vec" data-node-label="Vector Search" tabindex="0" role="button" aria-label="Focus Vector Search, Query Engine + Vector Sets, Redis" aria-pressed="false" data-node-kind="database" data-node-sublabel="Query Engine + Vector Sets" data-node-context="Redis">
           <title>Vector Search · Query Engine + Vector Sets · Redis</title>
-          <rect x="596" y="320" width="148" height="62" rx="6" class="c-mask"/>
-          <rect x="596" y="320" width="148" height="62" rx="6" class="c-database" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(602 326) scale(0.6875)">
+          <rect x="591" y="320" width="148" height="62" rx="6" class="c-mask"/>
+          <rect x="591" y="320" width="148" height="62" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(597 326) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="670" y="349" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Vector Search</text>
-        <text data-detail="context" x="670" y="365" class="t-muted" font-size="8.9" text-anchor="middle">Query Engine + Vector Sets</text>
+          <text data-node-label="" data-detail-anchor="" x="665" y="349" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Vector Search</text>
+        <text data-detail="context" x="665" y="365" class="t-muted" font-size="8.9" text-anchor="middle">Query Engine + Vector Sets</text>
         </g>
 
         <g id="node-lang" data-node-id="lang" data-node-label="LangCache" tabindex="0" role="button" aria-label="Focus LangCache, Semantic Cache, Redis" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Semantic Cache" data-node-context="Redis">
@@ -309,16 +309,16 @@
 
         <g id="node-ctx" data-node-id="ctx" data-node-label="Context Retriever" tabindex="0" role="button" aria-label="Focus Context Retriever, Right Context, Right Time, Redis" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="Right Context, Right Time" data-node-context="Redis">
           <title>Context Retriever · Right Context, Right Time · Redis</title>
-          <rect x="560" y="570" width="198" height="62" rx="6" class="c-mask"/>
-          <rect x="560" y="570" width="198" height="62" rx="6" class="c-messagebus" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(566 576) scale(0.6875)">
+          <rect x="566" y="570" width="198" height="62" rx="6" class="c-mask"/>
+          <rect x="566" y="570" width="198" height="62" rx="6" class="c-messagebus" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(572 576) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="659" y="599" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Context Retriever</text>
-        <text data-detail="context" x="659" y="615" class="t-muted" font-size="9" text-anchor="middle">Right Context, Right Time</text>
+          <text data-node-label="" data-detail-anchor="" x="665" y="599" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Context Retriever</text>
+        <text data-detail="context" x="665" y="615" class="t-muted" font-size="9" text-anchor="middle">Right Context, Right Time</text>
         </g>
 
         <!-- Connection labels -->
@@ -331,28 +331,28 @@
           <text x="616.5" y="216" class="t-muted" font-size="8" text-anchor="middle">memory ops</text>
         </g>
         <g data-detail="context" data-edge-from="redis" data-edge-to="vec" data-edge-label="KNN" data-edge-key="2" data-edge-id="e3">
-          <rect x="709.5" y="206" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="724.5" y="216" class="t-muted" font-size="8" text-anchor="middle">KNN</text>
+          <rect x="707" y="206" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="722" y="216" class="t-muted" font-size="8" text-anchor="middle">KNN</text>
         </g>
         <g data-detail="context" data-edge-from="redis" data-edge-to="lang" data-edge-label="Q/A" data-edge-key="3" data-edge-id="e4">
           <rect x="817.5" y="206" width="30" height="14" rx="3" class="c-mask"/>
           <text x="832.5" y="216" class="t-muted" font-size="8" text-anchor="middle">Q/A</text>
         </g>
         <g data-detail="context" data-edge-from="mem" data-edge-to="ctx" data-edge-label="memories" data-edge-key="4" data-edge-id="e5">
-          <rect x="532.3" y="456" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="556.5" y="466" class="t-muted" font-size="8" text-anchor="middle">memories</text>
+          <rect x="535.3" y="456" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="559.5" y="466" class="t-muted" font-size="8" text-anchor="middle">memories</text>
         </g>
         <g data-detail="context" data-edge-from="vec" data-edge-to="ctx" data-edge-label="neighbors" data-edge-key="5" data-edge-id="e6">
-          <rect x="632.4" y="386" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="659" y="396" class="t-muted" font-size="8" text-anchor="middle">neighbors</text>
+          <rect x="638.4" y="386" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="665" y="396" class="t-muted" font-size="8" text-anchor="middle">neighbors</text>
         </g>
         <g data-detail="context" data-edge-from="lang" data-edge-to="ctx" data-edge-label="hit" data-edge-key="6" data-edge-id="e7">
-          <rect x="757.5" y="456" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="772.5" y="466" class="t-muted" font-size="8" text-anchor="middle">hit</text>
+          <rect x="760.5" y="456" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="775.5" y="466" class="t-muted" font-size="8" text-anchor="middle">hit</text>
         </g>
         <g data-detail="context" data-edge-from="ctx" data-edge-to="llm" data-edge-label="context" data-edge-key="7" data-edge-id="e8">
-          <rect x="372.2" y="581" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="394" y="591" class="t-backend" font-size="8" text-anchor="middle">context</text>
+          <rect x="375.2" y="581" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="397" y="591" class="t-backend" font-size="8" text-anchor="middle">context</text>
         </g>
         <g data-detail="context" data-edge-from="llm" data-edge-to="agent" data-edge-label="answer" data-edge-key="8" data-edge-id="e9-llm-agent">
           <rect x="134.6" y="550" width="38.8" height="14" rx="3" class="c-mask"/>

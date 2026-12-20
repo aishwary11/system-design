@@ -17,7 +17,7 @@
       "label": "Client",
       "sublabel": "requests",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "Recs API",
       "sublabel": "retrieval",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -45,7 +45,7 @@
       "label": "Feature Svc",
       "sublabel": "online features",
       "pos": [
-        40,
+        280,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Re-ranker",
       "sublabel": "diversity",
       "pos": [
-        280,
+        760,
         470
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Retrieval Svc",
       "sublabel": "ANN + trending",
       "pos": [
-        520,
+        40,
         470
       ],
       "size": [
@@ -87,7 +87,7 @@
       "label": "Ranker",
       "sublabel": "GPU scoring",
       "pos": [
-        760,
+        530,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Redis",
       "sublabel": "online store",
       "pos": [
-        40,
+        280,
         660
       ],
       "size": [
@@ -129,7 +129,7 @@
       "label": "Kafka",
       "sublabel": "impressions · clicks",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -157,7 +157,7 @@
       "label": "Analytics",
       "sublabel": "KPIs",
       "pos": [
-        540,
+        530,
         1060
       ],
       "size": [
@@ -193,20 +193,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
-      "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s2",
       "from": "gw",
       "to": "s2",
@@ -214,29 +200,36 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s3",
-      "from": "gw",
-      "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "id": "e-s2-s0",
+      "from": "s2",
+      "to": "s0",
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-st0",
+      "id": "e-s0-st0",
       "from": "s0",
       "to": "st0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st1",
-      "from": "s3",
-      "to": "st1",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "id": "e-s0-s3",
+      "from": "s0",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s3-s1",
       "from": "s3",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-q",
+      "from": "s1",
       "to": "q",
       "fromSide": "right",
       "toSide": "right"
@@ -254,6 +247,13 @@
       "to": "c1",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e-q-st1",
+      "from": "q",
+      "to": "st1",
+      "fromSide": "right",
+      "toSide": "left"
     }
   ]
 }

@@ -112,7 +112,7 @@ A URL shortening service that converts long URLs to short, shareable links with 
 
 ### Data Flow
 
-1. User submits long URL - Shorten Service generates Base62 ID
+1. User submits long URL through the API Gateway - Shorten Service generates Base62 ID
 2. ID from pre-generated counter (Distributed ID Generator)
 3. Long URL + metadata stored in PostgreSQL + Redis cache
 4. Short URL redirect - Redirect Service looks up Redis (sub-ms)
@@ -203,6 +203,23 @@ INCR url:{short_code}:clicks
 | **CDN** | Multi-CDN (redirect at edge) |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single API with PostgreSQL and Redis cache, Base62 counter or Snowflake-like ID, simple 302 redirects. | ~$120 |
+| **1,001 – 100,000 req/s** | Stateless redirect fleet, Redis Cluster, sharded PostgreSQL by short code, pre-minted ID ranges, CDN redirects, Kafka clicks. | ~$3K |
+| **100,001 – 1,000,000 req/s** | Edge CDN redirects for hot links, regional Redis clusters, sharded PostgreSQL/KV store, sampled click analytics, rate limiting. | ~$28K |
+| **1,000,000+ req/s** | Anycast multi-CDN redirectors, local edge lookup caches, replicated KV store, async analytics pipeline, abuse detection. | ~$150K |
+
+### Optimize Further
+
+- Mint short codes in ranges to avoid a database lookup on writes.
+- Serve permanent redirects from the CDN edge.
+- Sample click logs before analytics ingestion.
 
 ## Key Design Decisions
 

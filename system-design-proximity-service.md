@@ -270,6 +270,23 @@ Level 20: ~1 m cells (street)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single API with PostGIS and Redis GEO, one grid, nearby search by SQL distance. | ~$150 |
+| **1,001 – 100,000 req/s** | Split venue, review and proximity services. Redis GEO shards, PostgreSQL/Elasticsearch search, Kafka location updates, read replicas. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Geo-hashed search shards, dynamic location ingestion, candidate-cell fan-out, ranking service, per-cell cache. | ~$40K |
+| **1,000,000+ req/s** | Global geo-cell clusters, streaming location updates, multi-resolution H3 indexes, edge caching, local failover. | ~$220K |
+
+### Optimize Further
+
+- Query only neighboring geohash cells and deduplicate the results.
+- Cache popular area searches.
+- Update locations in batches instead of one write per ping.
+
 ## Key Design Decisions
 
 ### 1. Why Redis GEO over PostGIS for Hot Queries?

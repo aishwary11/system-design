@@ -87,7 +87,7 @@ A hosted email service like Gmail: SMTP servers receive mail from other domains,
 
 ### Functional Requirements
 
-- Receive mail over SMTP (MX records point to the service) and send mail over SMTP
+- Receive mail over SMTP on port 25 (MX records point to the service), accept client submission on port 587/465, and send mail over SMTP
 - Send mail from web, mobile and API clients (with authentication)
 - Mailboxes, folders, labels, threads/conversations, read/unread state
 - Search by sender, recipient, subject, body text, date, labels and attachments
@@ -138,7 +138,7 @@ A hosted email service like Gmail: SMTP servers receive mail from other domains,
 
 | Service | Responsibility | Tech Stack | Database |
 | :--- | :--- | :--- | :--- |
-| Mail Gateway | TLS, SMTP/HTTPS/IMAP ingress, auth, rate limits | Go / Envoy | Redis (rate) |
+| Mail Gateway | TLS, SMTP (25 inbound, 587/465 submission), HTTPS and IMAP (993) ingress, auth, rate limits | Go / Envoy | Redis (rate) |
 | Spam & Auth Service | SPF/DKIM/DMARC checks, reputation, spam score | Go + rules/ML | Redis |
 | Mailbox Service | Mailboxes, threads, labels, message write path, outbox | Go | PostgreSQL + Object Store |
 | Search Service | Index messages and serve search queries | Java / Go | Elasticsearch |
@@ -284,6 +284,23 @@ SET  mail:session:<token> <user> EX 86400
 - Estimated cost: ~$85,000/month
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single mail gateway, PostgreSQL mailbox, one delivery worker, inline spam/auth checks, S3 for attachments. | ~$400 |
+| **1,001 – 100,000 req/s** | Multiple gateway/MX instances, PostgreSQL primary and replicas partitioned by owner, Redis rate limits, Kafka outbox, Elasticsearch, delivery agent fleet by domain. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Sharded mailbox clusters by owner hash, regional MX hosts, object-store bodies, per-domain reputation queues, regional Elasticsearch. | ~$85K |
+| **1,000,000+ req/s** | Multi-region mailbox cells, dedicated delivery IP pools by reputation, edge spam filtering, event-sourced mailbox changes, cold storage tiering. | ~$400K |
+
+### Optimize Further
+
+- Store message bodies once in object storage and keep only metadata in PostgreSQL.
+- Deduplicate inbound attachments by content hash before writing.
+- Index search asynchronously from Kafka instead of in the SMTP path.
 
 ## Key Techniques & Patterns
 

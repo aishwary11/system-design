@@ -115,7 +115,7 @@ Design the observability backend for a fleet of thousands of services: metrics a
 
 ### Data Flow
 
-1. Services expose `/metrics` (pull) or push via agents; the **Ingest Gateway** validates, enforces per-team cardinality quotas, batches, and produces to **Kafka** (durable buffer — the query path never gates ingest)
+1. Services expose `/metrics` (pull) or push via agents; traffic reaches the **Load Balancer (ALB)** and then the **Ingest Gateway**, which validates, enforces per-team cardinality quotas, batches, and produces to **Kafka** (durable buffer — the query path never gates ingest)
 2. **Metrics Ingest Svc** consumes Kafka, writes head blocks to the **TSDB** (LSM: in-memory head + WAL, flushed to immutable chunks), appends to out-of-order queue on clock skew
 3. **Query Svc** fans range queries to TSDB shards, merges partially-merged results; `--downsampling` flag routes old ranges to 1m/1h rollup tables transparently
 4. Rule engines (part of Alertmanager Svc) evaluate 500K rules/min against the TSDB; threshold breaches start a `for:` timer — sustained breaches become **alert instances**
@@ -184,6 +184,24 @@ How the platform grows with the fleet it watches:
 | 1K-10K | 10K series, 1 team | 1 Prometheus + Alertmanager + Grafana | $300 |
 | 10K-1M | 1M series, 20 teams | 6 TSDB shards + HA pair + Kafka 3 + ClickHouse | $6,000 |
 | 1M-10M+ | 50M series, 200 teams | 30 TSDB shards + query tier + 18-node Kafka + CH LTS + meta-stack | $60,000 |
+
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | One Prometheus-style server with local TSDB and Alertmanager. Scrape a small target set; rules loaded from files. | ~$150 |
+| **1,001 – 100,000 req/s** | Kafka ingest buffer, metrics ingest service, replicated TSDB, query service, HA Alertmanager, downsampling jobs. | ~$6K |
+| **100,001 – 1,000,000 req/s** | Sharded TSDB ingesters, object-backed blocks, multi-region query frontends, tiered rollups, anomaly scoring workers. | ~$70K |
+| **1,000,000+ req/s** | Cell-based regional ingestion, object-store blocks with catalog, query federation, cold ClickHouse history, sampled anomaly scoring. | ~$400K |
+
+### Optimize Further
+
+- Drop high-cardinality labels at ingest and enforce per-tenant series caps.
+- Route long-range queries to rollup blocks and keep raw blocks for short windows.
+- Evaluate alert rules against cached series instead of re-querying every rule.
 
 ## Key Techniques & Patterns
 

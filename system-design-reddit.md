@@ -110,7 +110,7 @@ Users post links/text to subreddits; others vote and reply **in nested threads**
 
 ### Data Flow
 
-1. Post/comment writes go to Content Service → Cassandra (partitioned by post/subreddit)
+1. Post/comment writes go through the API Gateway to Content Service → Cassandra (partitioned by post/subreddit)
 2. Votes go to Vote Service: one vote per (user, target) enforced via Cassandra LWT; emitted to Kafka
 3. Score aggregates updated in Redis; hot-rank scores recomputed on a schedule (every few minutes per post, decaying)
 4. Feed queries fan out to per-subreddit post lists (cached), merge and rank at read time
@@ -160,6 +160,23 @@ tree:{post_id}:{page}     -> cached comment tree page (TTL 30s)
 | 1M-10M+ | 10M+ | 20 app + Cassandra 12 + Redis cluster + Kafka + ES search | $60,000 |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL and Redis, simple upvote counters, comment tree in SQL, chronological feed. | ~$250 |
+| **1,001 – 100,000 req/s** | Split content, vote, feed and ranking. Cassandra posts, LWT votes, Redis score cache, Kafka events, moderation audit. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Sharded subreddit feeds, hot-score workers, comment tree caching, vote dedupe shards, mod audit pipeline, CDN media. | ~$75K |
+| **1,000,000+ req/s** | Cell-based subreddit clusters, streaming rankings, comment tree CDN caches, vote integrity service, cold archive. | ~$380K |
+
+### Optimize Further
+
+- Precompute hot ranks periodically and read cached feeds.
+- Store comment trees per post partition.
+- Dedupe votes with a unique (user, target) key.
 
 ## Key Techniques & Patterns
 

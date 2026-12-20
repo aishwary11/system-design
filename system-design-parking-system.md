@@ -242,6 +242,23 @@ SET pricing:lot:101:peak 1.5 EX 300
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL and Redis slot holds with TTL, simple proximity query, manual gate control. | ~$120 |
+| **1,001 – 100,000 req/s** | Split booking, payment, slot manager and proximity services. Redis GEO, Kafka events, IoT gateway, notifications. | ~$3.5K |
+| **100,001 – 1,000,000 req/s** | Sharded slots by lot and city, Redis hold leases, IoT sensor ingestion, dynamic pricing, offline gate mode, analytics. | ~$35K |
+| **1,000,000+ req/s** | City-cell parking clusters, edge gate validation, live sensor mesh, reservation auction, cross-lot navigation, analytics lake. | ~$180K |
+
+### Optimize Further
+
+- Keep slot holds in Redis with a short TTL and confirm in the database once.
+- Cache lot maps and availability at the edge.
+- Aggregate sensor updates before writing to the database.
+
 ## Key Design Decisions
 The choices that shape this architecture, and why each was made:
 

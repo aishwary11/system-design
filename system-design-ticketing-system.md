@@ -292,6 +292,23 @@ SETEX reservation:{reservation_id} 600 {json_data}
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL seat map and Redis hold, synchronous payment, simple queue screen. | ~$200 |
+| **1,001 – 100,000 req/s** | Split seat, inventory, booking, payment and ticket generation. Database-authoritative holds, Kafka outbox, Redis advisory cache. | ~$6K |
+| **100,001 – 1,000,000 req/s** | Shard inventory by event and venue, conditional database holds, waiting-room admissions, payment idempotency, QR generation workers. | ~$55K |
+| **1,000,000+ req/s** | Event-cell clusters, multi-region DR, hot-event waiting rooms, seat allocation shards, ticket fraud checks. | ~$300K |
+
+### Optimize Further
+
+- Use a waiting-room queue before seat selection.
+- Hold seats with a conditional database update and TTL.
+- Generate QR tickets asynchronously from outbox events.
+
 ## Key Design Decisions
 
 ### 1. Why Optimistic Locking Over Pessimistic?

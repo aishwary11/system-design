@@ -46,7 +46,7 @@
       "label": "Kafka Streams",
       "sublabel": "processors / joins / aggregations",
       "pos": [
-        663,
+        644,
         70
       ],
       "size": [
@@ -89,7 +89,7 @@
       "label": "Search Indexer",
       "sublabel": "group search",
       "pos": [
-        658,
+        677,
         574
       ],
       "size": [

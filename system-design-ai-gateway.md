@@ -385,6 +385,24 @@ CREATE TABLE budget_alerts (
 | **Resilience** | Active-active providers, per-model breakers, automatic region failover |
 | **FinOps** | Chargeback, anomaly detection on spend, per-feature cost attribution |
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single Gateway API + Redis quota counters + PostgreSQL registry. Static provider keys and one upstream credential. | ~$200 |
+| **1,001 – 100,000 req/s** | Stateless gateway pods, Redis Cluster quotas, health probes, Kafka usage events, ledger writer into PostgreSQL. | ~$5K |
+| **100,001 – 1,000,000 req/s** | Regional gateway cells, sharded quota counters, semantic cache fleet, Kafka partitions by tenant, circuit-breaker pools. | ~$70K |
+| **1,000,000+ req/s** | Edge gateway with regional failover, tenant-sharded ledger, local embedding cache, quota shards by tenant hash, provider egress pools. | ~$450K |
+
+### Optimize Further
+
+- Cache exact prompts and bound semantic-cache lookup by model version and TTL.
+- Compute quota checks in one Redis Lua call to avoid extra round-trips.
+- Route cheap aliases to small models and fail over only on health signals.
+
 ## Key Techniques & Patterns
 
 | Technique | Description | Used In |

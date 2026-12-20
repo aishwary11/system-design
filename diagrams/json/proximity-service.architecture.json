@@ -17,7 +17,7 @@
       "label": "Users",
       "sublabel": "app",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "Proximity API",
       "sublabel": "geo queries",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "check-ins",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [

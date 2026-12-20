@@ -17,7 +17,7 @@
       "label": "Customer / Driver",
       "sublabel": "apps",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "API Gateway",
       "sublabel": "TLS · auth · rate limit",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Order Svc",
       "sublabel": "ACID orders",
       "pos": [
-        520,
+        527,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "PostgreSQL",
       "sublabel": "orders",
       "pos": [
-        520,
+        527,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "order_status · location",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Notifications",
       "sublabel": "order · driver",
       "pos": [
-        540,
+        527,
         1060
       ],
       "size": [

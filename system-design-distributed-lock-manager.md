@@ -171,6 +171,23 @@ storage.write(shard17, data)   -> must present fencing_token >= stored token
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Three-node Raft cluster or a single etcd/ZooKeeper ensemble, client leases, fencing tokens checked by resources. | ~$120 |
+| **1,001 – 100,000 req/s** | Five-node consensus group across zones, session manager, watchers on persistent connections, monitoring metrics. | ~$3K |
+| **100,001 – 1,000,000 req/s** | Multiple lock shards each with its own Raft group, regional read followers, snapshots to object storage, watch hubs. | ~$30K |
+| **1,000,000+ req/s** | Multi-region cells with leader affinity, read-local watchers, log compaction, leased client sessions, fencing at resources. | ~$160K |
+
+### Optimize Further
+
+- Shard locks by key hash across consensus groups.
+- Batch lease renewals per client session.
+- Serve watches from an edge cache and push only applied changes.
+
 ## Key Techniques & Patterns
 
 - **Consensus Algorithms (Raft/Paxos)** (§23): the core — every op through the log

@@ -17,7 +17,7 @@
       "label": "Query / Advertiser",
       "sublabel": "clients",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "Ad Server API",
       "sublabel": "targeting",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Ad Retrieval",
       "sublabel": "inverted index",
       "pos": [
-        520,
+        527,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Inverted Index",
       "sublabel": "ads by keyword",
       "pos": [
-        520,
+        527,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "impressions · clicks",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Fraud Svc",
       "sublabel": "click scoring",
       "pos": [
-        540,
+        527,
         1060
       ],
       "size": [

@@ -45,7 +45,7 @@
       "label": "Transcoding",
       "sublabel": "per-title ladder",
       "pos": [
-        40,
+        280,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Search Service",
       "sublabel": "metadata · transcripts",
       "pos": [
-        280,
+        527,
         470
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Recommendation",
       "sublabel": "ML rows",
       "pos": [
-        520,
+        760,
         470
       ],
       "size": [
@@ -87,7 +87,7 @@
       "label": "Video Service",
       "sublabel": "upload · storage",
       "pos": [
-        760,
+        40,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "CDN",
       "sublabel": "ABR segments",
       "pos": [
-        40,
+        280,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Elasticsearch",
       "sublabel": "search index",
       "pos": [
-        280,
+        527,
         660
       ],
       "size": [
@@ -129,7 +129,7 @@
       "label": "Cloud Storage",
       "sublabel": "originals",
       "pos": [
-        760,
+        40,
         660
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Kafka",
       "sublabel": "watch_time · likes",
       "pos": [
-        380,
+        460,
         860
       ],
       "size": [
@@ -171,7 +171,7 @@
       "label": "Monetization",
       "sublabel": "ad targeting",
       "pos": [
-        540,
+        527,
         1060
       ],
       "size": [
@@ -208,9 +208,9 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
+      "id": "e-gw-s3",
       "from": "gw",
-      "to": "s0",
+      "to": "s3",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -229,39 +229,39 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s3",
-      "from": "gw",
-      "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "id": "e-s3-s0",
+      "from": "s3",
+      "to": "s0",
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-st0",
-      "from": "s0",
-      "to": "st0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st1",
-      "from": "s1",
-      "to": "st1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st2",
+      "id": "e-s3-st2",
       "from": "s3",
       "to": "st2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
-      "from": "s3",
+      "id": "e-s0-st0",
+      "from": "s0",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s1-st1",
+      "from": "s1",
+      "to": "st1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-st0-q",
+      "from": "st0",
       "to": "q",
-      "fromSide": "right",
-      "toSide": "right"
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "e-q-c0",
@@ -276,6 +276,23 @@
       "to": "c1",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e-s3-q",
+      "from": "s3",
+      "to": "q",
+      "fromSide": "left",
+      "toSide": "left",
+      "via": [
+        [
+          20,
+          501
+        ],
+        [
+          20,
+          891
+        ]
+      ]
     }
   ]
 }

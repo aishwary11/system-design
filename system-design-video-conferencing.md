@@ -255,6 +255,23 @@ LTRIM room:123:chat 0 99
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single signaling server and one SFU with basic chat, media relayed through the server, recordings to local disk or S3. | ~$300 |
+| **1,001 – 100,000 req/s** | Signaling fleet, regional SFUs, TURN/STUN service, recording workers to S3, chat service, quality telemetry. | ~$10K |
+| **100,001 – 1,000,000 req/s** | Geo-routed SFUs, simulcast/adaptive tracks, recording pipeline, media relays, room sharding, network quality metrics. | ~$80K |
+| **1,000,000+ req/s** | Multi-region SFU mesh, edge TURN, per-participant forwarding, live transcription service, encrypted recording archive. | ~$450K |
+
+### Optimize Further
+
+- Route each room to the nearest SFU and keep media off the API path.
+- Use simulcast and pause unused video tracks.
+- Record selectively and store recordings in object storage.
+
 ## Key Design Decisions
 
 ### 1. SFU vs MCU

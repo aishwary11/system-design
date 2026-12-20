@@ -45,7 +45,7 @@ A quick-reference catalog of the DevOps toolchain behind every design in this re
 13. [The Golden Pipeline (Reference Flow)](#13-the-golden-pipeline-reference-flow)
 14. [DevOps in This Repo's Designs](#14-devops-in-this-repos-designs)
 15. [Key Takeaways](#15-key-takeaways)
-16. [Version Matrix (verified 9 November 2026)](#16-version-matrix-verified-9-november-2026)
+16. [Version Matrix (verified 20 December 2026)](#16-version-matrix-verified-20-december-2026)
 17. [Hidden Tips & Tricks](#17-hidden-tips--tricks)
 18. [Do's & Don'ts](#18-dos--donts)
 
@@ -119,7 +119,7 @@ spec:
 
 The mental model: a **pod** is the unit of scheduling (containers sharing localhost), a **Deployment** keeps N replicas alive and rolls them forward revision by revision, and a **Service** is the stable virtual IP fronting the ever-changing pod set. `kubectl rollout undo deployment/api` is your panic button — revisions are kept for exactly this.
 
-> **Latest stable (verified 9 Nov 2026): Kubernetes 1.37.2.** The 1.37 release stabilizes resilient watch-cache initialization, reducing API-server load spikes during startup and recovery. The upstream release-history page lagged the [1.37.2 release tag](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.2); managed-cluster availability and supported upgrade paths vary by provider, so verify them before rollout. ([Kubernetes releases](https://github.com/kubernetes/kubernetes/releases) · [1.37 release notes](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/))
+> **Latest stable (verified 20 Dec 2026): Kubernetes 1.38.0** (16 Dec). Kubernetes 1.38 graduates pod-level resource requests and limits, including in-place resizing, and DRA partitionable devices to Stable. Managed-cluster availability and supported upgrade paths vary by provider, so verify them before rollout. ([Kubernetes releases](https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0) · [1.38 release notes](https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/))
 
 ## 3. Scheduling & Scaling — Requests, Limits, HPA
 
@@ -388,30 +388,30 @@ Every gate answers one question: *what is the cheapest place this defect could h
 - **Observability is a design input, not an afterthought**: metrics/logs/traces designed in from day one (§38 tracing, §45 SLOs).
 
 
-## 16. Version Matrix (verified 9 November 2026)
+## 16. Version Matrix (verified 20 December 2026)
 
 Pin your mental model to current releases — "which version?" is a real interview question, and stale versions in a design doc are a red flag. This is an upstream snapshot, not a blanket upgrade recommendation; verify provider channels and compatibility before quoting.
 
-| Tool | Latest stable (Nov 2026) | What changed recently |
+| Tool | Latest stable (Dec 2026) | What changed recently |
 | :--- | :--- | :--- |
-| Kubernetes | [**1.37.2**](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.2) (28 Oct) | 1.37 stabilizes resilient watch-cache initialization; release-history docs lagged this patch tag |
-| Docker Engine | [**29.9.3**](https://docs.docker.com/engine/release-notes/29/) (3 Nov) | Security fixes across Engine, SwarmKit and BuildKit; do not confuse Engine with Docker Desktop versioning |
-| Redis | [**8.10.3**](https://github.com/redis/redis/releases/tag/8.10.3) (26 Oct) | Security patch fixes a >4GB `PUBLISH`/`SPUBLISH` cluster-bus heap overflow; update exposed clusters promptly |
-| Apache Kafka | [**4.4.0**](https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/) (22 Oct) | Share-group DLQs, Kafka Streams transactional state stores, optional async bootstrap DNS resolution |
-| PostgreSQL | [**18.6**](https://www.postgresql.org/support/versioning/) (13 Aug); **19 RC 1** (15 Oct) is pre-release; GA planned 19 Nov | 18's async I/O, UUIDv7 and OAuth 2.0 are major-version features; 18.6 is a maintenance release. Use the current 18.x minor in production |
-| MongoDB | [**9.0.4**](https://www.mongodb.com/docs/manual/release-notes/9.0/) (13 Oct) | 9.0 adds per-operation memory bounds and limits concurrently open multi-document transactions |
-| Elasticsearch | [**9.5.6**](https://www.elastic.co/docs/release-notes/elasticsearch) | Patch release includes security fixes; 9.5-series features have distinct maturity levels |
-| RabbitMQ | [**4.4.0**](https://www.rabbitmq.com/docs/download) (20 Oct) | Quorum queues add delayed/deferred messages and AZ-aware placement; see [4.4 highlights](https://www.rabbitmq.com/blog/2026/10/20/rabbitmq-4.4-release) |
-| Argo CD | **3.6.1 stable** ([release](https://github.com/argoproj/argo-cd/releases/tag/v3.6.1)) | Read the upgrade notes before minor/major changes; do not install prereleases as stable |
-| Terraform | [**1.17.1**](https://github.com/hashicorp/terraform/releases/tag/v1.17.1) (28 Oct) | 1.17.0 added variables/locals in provider requirements, `-minimal-refresh` and Terraform Policy GA; 1.17.1 is the current patch |
-| Prometheus | [**3.16.0**](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) (4 Nov) | Current stable line; 3.13.5 is maintained LTS |
-| Grafana | [**13.3.0**](https://github.com/grafana/grafana/releases) (27 Oct) | Latest release includes alerting/config API work and security fixes |
-| Grafana Loki | [**3.7.9**](https://github.com/grafana/loki/releases) (20 Oct) | Patch includes WAL ordering and request-size/security fixes |
-| OpenTelemetry Collector | [**0.165.0**](https://github.com/open-telemetry/opentelemetry-collector-releases/releases) | 0.164.0 added filelog, resource detection and transform components to core; Collector version is not the SDK version |
-| Trivy | [**0.76.2**](https://github.com/aquasecurity/trivy/releases) | Security fixes in the bundled Alpine image and Go dependencies; redeploy images to apply them |
-| SonarQube Community Build | [**26.10.0.133078**](https://community.sonarsource.com/t/sonarqube-community-build-26-10-0-133078-released/189838) (14 Oct) | Adds core/extended/comprehensive quality profiles; Server LTA is a separate release channel |
+| Kubernetes | [**1.38.0**](https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0) (16 Dec) | Pod-level resource requests/limits (with in-place resize) and DRA partitionable devices graduate to Stable; see [1.38 release notes](https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/) |
+| Docker Engine | [**29.10.2**](https://docs.docker.com/engine/release-notes/29/) (10 Dec) | Fixes Windows junction handling; hybrid post-quantum TLS key exchange is on by default for CLI connections |
+| Redis | [**8.12.2**](https://github.com/redis/redis/releases/tag/8.12.2) (8 Dec) | Security fixes for Sentinel configuration injection and a Lua debugger issue; 8.12 adds compressed bitmaps, set-member expiry, `BLESS`, SQ8 HNSW vectors |
+| Apache Kafka | [**4.4.0**](https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/) (22 Oct) | Still current: share-group DLQs, Kafka Streams transactional state stores, optional async bootstrap DNS resolution |
+| PostgreSQL | [**19.0**](https://www.postgresql.org/docs/release/19.0/) (19 Nov) | `REPACK (CONCURRENTLY)`, `pg_plan_advice`, read-your-writes on standbys (`WAIT FOR LSN`), logical replication start without restart; latest 18.x minor is 18.7 (12 Nov) |
+| MongoDB | [**9.0.9**](https://www.mongodb.com/docs/manual/release-notes/9.0/) (8 Dec) | Security/reliability fixes; 9.0 adds per-operation memory bounds, a multi-document transaction cap, and prefix/suffix/substring Queryable Encryption |
+| Elasticsearch | [**9.6.0**](https://www.elastic.co/docs/release-notes/elasticsearch#elasticsearch-9.6.0-release-notes) (7 Dec) | ES\|QL `FIELD_EXTRACT`/`HIGHLIGHT`/`LIMIT BY` GA, S3 data federation (technical preview), kNN post-filtering; 9.5.8 patch also out (15 Dec) |
+| RabbitMQ | [**4.4.2**](https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.2) (7 Dec per official release info) | Fixes stale metadata after concurrent auto-delete exchange/binding; 4.4 adds delayed/deferred quorum-queue messages, AZ-aware placement, native STOMP |
+| Argo CD | [**3.6.7**](https://github.com/argoproj/argo-cd/releases/tag/v3.6.7) (15 Dec) | Fixes forwarding of client-supplied Argo CD headers and a `PodLogs` stack overflow on cyclic parent references |
+| Terraform | [**1.17.3**](https://github.com/hashicorp/terraform/releases/tag/v1.17.3) (2 Dec) | 1.17 line added provider-requirement variables/locals, `-minimal-refresh` and Terraform Policy GA; current patch updates dependencies and Go |
+| Prometheus | [**3.17.0**](https://github.com/prometheus/prometheus/releases/tag/v3.17.0) (10 Dec) | Fixes an open redirect in the `/graph` compatibility redirect and updates dependencies for security fixes; 3.13.x is maintained LTS |
+| Grafana | [**13.4.0**](https://github.com/grafana/grafana/releases/tag/v13.4.0) (8 Dec) | Alerting threshold-expression fingerprint handling and a CVE-2026-88965 fix; see release notes for details |
+| Grafana Loki | [**3.7.11**](https://github.com/grafana/loki/releases/tag/v3.7.11) (27 Nov) | Fixes a file-descriptor leak after partial compaction failure and frontend stream handling |
+| OpenTelemetry Collector | [**0.167.0**](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.167.0) (9 Dec) | Adds an optional zPages support-bundle endpoint and HTTP client response-body size limits; Collector version is not the SDK version |
+| Trivy | [**0.77.0**](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) (1 Dec) | Fixes Alpine fuzzy-version dependency preservation and adds Bun workspace dependency edges |
+| SonarQube Community Build | [**26.12.0.136340**](https://community.sonarsource.com/t/sonarqube-community-build-26-12-0-136340-released/192653) (8 Dec) | Scanner CLI auto-configuration for Python, JS/TS, Maven and Gradle; `NOSONAR` in Dockerfiles and Terraform heredocs |
 
-*Version snapshot checked 9 Nov 2026 against linked official release/download pages. “Latest” is not a compatibility recommendation: pin exact versions in production, follow each project’s support policy, validate plugins/operators/managed-service channels, and stage upgrades with rollback and schema compatibility in mind. GitHub Actions examples pin the verified releases `actions/checkout@v7.0.1` and `actions/setup-node@v7.1.0`; see [checkout releases](https://github.com/actions/checkout/releases) and [setup-node releases](https://github.com/actions/setup-node/releases) before updating.*
+*Version snapshot checked 20 Dec 2026 against linked official release/download pages. “Latest” is not a compatibility recommendation: pin exact versions in production, follow each project’s support policy, validate plugins/operators/managed-service channels, and stage upgrades with rollback and schema compatibility in mind. GitHub Actions examples pin the verified releases `actions/checkout@v7.0.1` and `actions/setup-node@v7.2.0`; see [checkout releases](https://github.com/actions/checkout/releases) and [setup-node releases](https://github.com/actions/setup-node/releases) before updating.*
 
 ## Related System Design Documents
 

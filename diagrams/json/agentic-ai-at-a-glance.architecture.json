@@ -31,7 +31,7 @@
       "label": "Agent Runtime",
       "sublabel": "ReAct · tool calls · budgets",
       "pos": [
-        86,
+        85,
         322
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "MCP Host",
       "sublabel": "tools/list · auth · gateway",
       "pos": [
-        684,
+        686,
         322
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "LLM APIs",
       "sublabel": "multi-provider",
       "pos": [
-        86,
+        85,
         626
       ],
       "size": [
@@ -102,7 +102,7 @@
       "label": "MCP Tool Servers",
       "sublabel": "DB · files · APIs",
       "pos": [
-        684,
+        686,
         626
       ],
       "size": [
@@ -131,7 +131,7 @@
       "label": "A2A Peer Agents",
       "sublabel": "delegate via cards",
       "pos": [
-        86,
+        91,
         1158
       ],
       "size": [
@@ -159,7 +159,7 @@
       "label": "Evals / Judge",
       "sublabel": "golden set CI",
       "pos": [
-        696,
+        692,
         1158
       ],
       "size": [
@@ -173,7 +173,7 @@
       "label": "Agent Frameworks",
       "sublabel": "LangGraph · ADK · chains",
       "pos": [
-        86,
+        85,
         190
       ],
       "size": [

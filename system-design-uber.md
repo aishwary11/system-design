@@ -113,7 +113,7 @@ A ride-hailing platform supporting real-time location tracking, driver matching,
 
 ### Data Flow
 
-1. Rider enters pickup + destination, requests ride
+1. Rider enters pickup + destination through the API Gateway, requests ride
 2. Matching Service finds nearest drivers via Redis GEORADIUS (5km)
 3. Fare Service calculates ETA + surge multiplier
 4. Driver accepts - Trip state machine: requested -> in_progress
@@ -280,6 +280,23 @@ CREATE TABLE payments (
 | **ML** | Surge pricing model |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL trips and Redis GEO, simple matching poll, fixed surge, one payment worker. | ~$300 |
+| **1,001 – 100,000 req/s** | Split trip, matching, fare, payment, location, ETA and notification. Kafka GPS events, Redis GEO, trip state machine, surge cache. | ~$10K |
+| **100,001 – 1,000,000 req/s** | Geo-cell dispatch shards, Redis GEO per city, trip state in PostgreSQL, async payment outbox, ETA ML service, driver location stream. | ~$90K |
+| **1,000,000+ req/s** | City cells with local dispatch, cross-region trip failover, real-time ETA models, driver supply models, edge pricing. | ~$500K |
+
+### Optimize Further
+
+- Shard driver locations by geohash cell and match only within nearby cells.
+- Keep trip state in PostgreSQL with idempotent transitions.
+- Cache surge multipliers per cell.
 
 ## Key Design Decisions
 

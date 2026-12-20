@@ -114,7 +114,7 @@ Handles 500M+ monthly views, 10M+ pastes/day, write-heavy workload.
 
 ### Data Flow
 
-1. User creates paste - Paste Service generates unique short URL
+1. User creates paste through the API Gateway - Paste Service generates unique short URL
 2. URL from pre-generated Base62 pool (Distributed ID Generator)
 3. Paste content stored in S3, metadata in PostgreSQL + Redis
 4. User visits short URL - URL Service redirects (301/302)
@@ -171,6 +171,23 @@ How the architecture grows from MVP to global scale:
 | 1M-10M+ | 10M+ | 20+ app + DynamoDB On-Demand + S3 + ES | $50,000 |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single app with PostgreSQL and local/S3 blob storage, Base62 ID counter, simple TTL cleanup job. | ~$80 |
+| **1,001 – 100,000 req/s** | Split paste, URL, storage and expiration services. S3 content, PostgreSQL metadata, Redis cache, Kafka clicks, cleanup workers. | ~$2.5K |
+| **100,001 – 1,000,000 req/s** | Sharded metadata by paste id, CDN cache for popular pastes, object lifecycle expiration, rate limiting, analytics. | ~$25K |
+| **1,000,000+ req/s** | Multi-region object storage, edge paste serving, signed URLs, abuse detection, cold archive tier. | ~$150K |
+
+### Optimize Further
+
+- Store raw pastes in object storage and keep only metadata in the database.
+- Serve hot pastes from the CDN.
+- Delete expired pastes with object lifecycle rules instead of a scan.
 
 ## Key Techniques & Patterns
 

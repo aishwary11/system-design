@@ -234,6 +234,24 @@ CREATE TABLE refunds (
 | **Queue** | Kafka (15+ brokers) |
 | **Fraud** | Real-time ML pipeline |
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single payment API with PostgreSQL ledger and one PSP integration, synchronous idempotency table. | ~$300 |
+| **1,001 – 100,000 req/s** | Idempotent payment service, fraud scoring, gateway router, double-entry ledger, Redis idempotency keys, Kafka events, reconciliation. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Sharded ledger by merchant and currency, multi-PSP routing, outbox events, fraud model service, settlement reconciliation, audit store. | ~$70K |
+| **1,000,000+ req/s** | Regional payment cells with ledger replication, deterministic retries, multi-provider failover, real-time risk, immutable audit archive. | ~$400K |
+
+### Optimize Further
+
+- Keep idempotency keys in Redis but enforce a unique constraint in the database.
+- Batch settlement reconciliation jobs per PSP.
+- Route by PSP health and cost, and retry with the same key.
+
 ## Key Design Decisions
 
 ### 1. Why Idempotency Keys?

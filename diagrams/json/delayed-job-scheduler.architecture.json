@@ -56,7 +56,7 @@
     {
       "id": "s1",
       "type": "backend",
-      "label": "Poller",
+      "label": "Queue Manager",
       "sublabel": "ZRANGEBYSCORE",
       "pos": [
         280,
@@ -169,11 +169,18 @@
       "toSide": "top"
     },
     {
+      "id": "e-s0-s1",
+      "from": "s0",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
       "id": "e-s-q",
       "from": "s1",
       "to": "q",
-      "fromSide": "right",
-      "toSide": "right"
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "e-q-c0",
@@ -183,11 +190,11 @@
       "toSide": "top"
     },
     {
-      "id": "e-q-c1",
-      "from": "q",
+      "id": "e-c0-c1",
+      "from": "c0",
       "to": "c1",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     }
   ]
 }

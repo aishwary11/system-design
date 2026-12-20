@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "viewBox": [
       1060,
-      1170
+      700
     ]
   },
   "components": [
@@ -31,8 +31,8 @@
       "label": "Rate Limiter",
       "sublabel": "sliding window",
       "pos": [
-        40,
-        470
+        400,
+        270
       ],
       "size": [
         200,
@@ -45,7 +45,7 @@
       "label": "Config Service",
       "sublabel": "tiers",
       "pos": [
-        280,
+        80,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Backend",
       "sublabel": "protected",
       "pos": [
-        520,
+        400,
         470
       ],
       "size": [
@@ -73,8 +73,8 @@
       "label": "Redis",
       "sublabel": "counters",
       "pos": [
-        40,
-        660
+        720,
+        470
       ],
       "size": [
         200,
@@ -103,11 +103,26 @@
       "toSide": "top"
     },
     {
-      "id": "e-st0",
+      "id": "e-s0-s2",
       "from": "s0",
-      "to": "st0",
+      "to": "s2",
       "fromSide": "bottom",
       "toSide": "top"
+    },
+    {
+      "id": "e-s0-st0",
+      "from": "s0",
+      "to": "st0",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s1-s0",
+      "from": "s1",
+      "to": "s0",
+      "fromSide": "top",
+      "toSide": "left",
+      "variant": "dashed"
     }
   ]
 }

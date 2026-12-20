@@ -168,6 +168,23 @@ CREATE TABLE counter_rollups (
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single Redis ZSET plus API, synchronous score updates, simple top-K page. | ~$120 |
+| **1,001 – 100,000 req/s** | Kafka score stream, aggregator consumers, Redis ZSET shards, top-K merge service, PostgreSQL for counters. | ~$3.5K |
+| **100,001 – 1,000,000 req/s** | Score-band sharding, Redis Cluster, local top-K caches, periodic flush to PostgreSQL, hourly rank workers. | ~$35K |
+| **1,000,000+ req/s** | Regional rank cells with event-driven increments, hot counter sharding, approximate rank cache, historical boards in ClickHouse. | ~$180K |
+
+### Optimize Further
+
+- Increment counters in Redis and merge only the per-shard top-K lists.
+- Cache top-N pages with a short TTL.
+- Batch Kafka updates per user.
+
 ## Key Techniques & Patterns
 
 - **Top-K heap merge**: local top-K per shard, global merge in O(K log S)

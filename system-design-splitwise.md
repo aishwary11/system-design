@@ -15,7 +15,7 @@
 
 ## Start here (plain English)
 
-**What it does.** Records shared expenses, keeps a net balance for every person in every group, and suggests the smallest set of payments that settles all debts.
+**What it does.** Records shared expenses, keeps a net balance for every person in every group, and suggests a small set of payments that settles all debts.
 
 **Think of it like.** A shared notebook for a trip: each line says who paid and who shared it. At the end, instead of everyone paying everyone back, you cross off matching debts until only the minimum transfers remain.
 
@@ -268,6 +268,23 @@ Keys are `balance:group:<id>` (hash of `user:<id>` -> minor units, signed), with
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single API with PostgreSQL and Redis balance cache, one service, synchronous push/email notifications. | ~$200 |
+| **1,001 – 100,000 req/s** | Split group, expense, balance and settlement services. PostgreSQL outbox, Kafka events, Redis group balances, notification workers. | ~$3K |
+| **100,001 – 1,000,000 req/s** | Shard ledgers by group id, outbox relay per shard, balance cache replicas, multi-currency handling, offline sync, async notifications. | ~$30K |
+| **1,000,000+ req/s** | Regional group cells, global user identity, conflict-free offline expenses, event-sourced ledger archive, multi-currency settlement. | ~$180K |
+
+### Optimize Further
+
+- Cache per-group net balances and recompute from the ledger only on a miss.
+- Write expense and outbox row in one transaction.
+- Batch settle-up reminders into scheduled jobs.
+
 ## Key Techniques & Patterns
 
 | Technique | Description | Used In |
@@ -278,7 +295,7 @@ Keys are `balance:group:<id>` (hash of `user:<id>` -> minor units, signed), with
 | Optimistic concurrency | `version` column; conflicting edits return 409 and require a reload | Expense edit/delete |
 | Cache-aside for balances | Redis holds net balances with TTL; rebuild from ledger on miss | Balance Service |
 | Deterministic split rounding | Distribute leftover cents by a stable rule (user id order) | Split calculation |
-| Greedy debt simplification | Match largest debtor to largest creditor to minimize transfers | Settle-up suggestions |
+| Greedy debt simplification | Match largest debtor to largest creditor to reduce transfers (heuristic, not always the exact minimum); simplify within each currency separately | Settle-up suggestions |
 | Event partitioning by group | Kafka key = `group_id` keeps a group's events ordered | Kafka topics |
 
 ---
@@ -379,7 +396,7 @@ A: A running balance is easy to drift under concurrent writes and retries. Deriv
 A: The client generates an idempotency key per expense. The unique constraint on `(group_id, idempotency_key)` makes the second request return the original row.
 
 **Q: How does greedy debt simplification work?**
-A: Compute net balances, then repeatedly match the largest debtor with the largest creditor and transfer the smaller amount. Each step settles at least one person, so a group of n people needs at most n-1 transfers.
+A: Compute net balances, then repeatedly match the largest debtor with the largest creditor and transfer the smaller amount. Each step settles at least one person, so a group of n people needs at most n-1 transfers. The exact minimum number of transfers is NP-hard, so this greedy pass is a fast heuristic. Splitwise also simplifies within each currency separately and keeps each person's net total unchanged.
 
 **Q: Is the simplified transfer list unique?**
 A: No. Different creditor/debtor pairings can all be optimal. The list is an advisory suggestion; only recorded settlements change balances.

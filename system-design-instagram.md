@@ -113,7 +113,7 @@ A photo/video sharing social platform supporting content upload, following, pers
 
 ### Data Flow
 
-1. User posts photo - Media Service uploads to S3, transcodes
+1. User posts photo through the API Gateway - Media Service uploads to S3, transcodes
 2. Fan-out pushes to all followers feeds (write-heavy)
 3. Feed Service reads from Redis cache (< 50ms latency)
 4. Stories: ephemeral content with 24h TTL in Redis
@@ -292,6 +292,23 @@ SETEX post:{post_id} 3600 {json}
 | **ML** | SageMaker (feed ranking) |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL and S3 media, feed assembled from the database on request, Redis cache, one upload service. | ~$400 |
+| **1,001 – 100,000 req/s** | Split media, feed, stories, search and notifications. Redis feed cache, Cassandra posts, Kafka events, CDN media. | ~$12K |
+| **100,001 – 1,000,000 req/s** | Sharded feed by user, fan-out workers, media transcoding pipeline, story TTL cache, explore ranking, CDN edge delivery. | ~$110K |
+| **1,000,000+ req/s** | Cell-based feeds, hierarchical fan-out, regional media pipelines, ML ranking service, cold archive for expired stories. | ~$550K |
+
+### Optimize Further
+
+- Fan out on write only for active users; pull for high-follower accounts.
+- Serve media through CDN with signed URLs and cache hot posts.
+- Precompute ranking features offline and cache feed pages briefly.
 
 ## Key Design Decisions
 

@@ -7,7 +7,7 @@
     "quality_profile": "showcase",
     "viewBox": [
       1060,
-      1170
+      520
     ]
   },
   "components": [
@@ -15,9 +15,9 @@
       "id": "a0",
       "type": "external",
       "label": "Callers",
-      "sublabel": "inline ID",
+      "sublabel": "mint inline",
       "pos": [
-        400,
+        405,
         70
       ],
       "size": [
@@ -26,12 +26,12 @@
       ]
     },
     {
-      "id": "gw",
+      "id": "s0",
       "type": "backend",
-      "label": "Coordinator",
-      "sublabel": "machine_id allocation",
+      "label": "ID Node",
+      "sublabel": "timestamp · machine · seq",
       "pos": [
-        390,
+        395,
         270
       ],
       "size": [
@@ -40,13 +40,13 @@
       ]
     },
     {
-      "id": "s0",
+      "id": "gw",
       "type": "backend",
-      "label": "ID Node",
-      "sublabel": "timestamp + machine",
+      "label": "Coordinator",
+      "sublabel": "machine_id lease",
       "pos": [
-        40,
-        470
+        80,
+        270
       ],
       "size": [
         200,
@@ -57,7 +57,7 @@
   "boundaries": [
     {
       "kind": "region",
-      "label": "Unique ID Generator",
+      "label": "ID Generator",
       "wraps": [
         "gw",
         "s0"
@@ -66,9 +66,9 @@
   ],
   "connections": [
     {
-      "id": "e-a0-gw",
+      "id": "e-a0-s0",
       "from": "a0",
-      "to": "gw",
+      "to": "s0",
       "fromSide": "bottom",
       "toSide": "top"
     },
@@ -76,8 +76,9 @@
       "id": "e-gw-s0",
       "from": "gw",
       "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left",
+      "variant": "dashed"
     }
   ]
 }

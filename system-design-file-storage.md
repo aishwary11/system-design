@@ -112,7 +112,7 @@ A cloud file storage system supporting file upload/download, sync, sharing, and 
 
 ### Data Flow
 
-1. User uploads file - Upload Service uses S3 multipart upload
+1. User uploads file through the API Gateway - Upload Service uses S3 multipart upload
 2. File split into 5MB chunks - parallel upload to S3
 3. On complete - metadata stored in PostgreSQL + Redis cache
 4. Sync Service: WebSocket notifies all connected devices
@@ -230,6 +230,23 @@ CREATE TABLE file_shares (
 | **Sync** | CRDT-based conflict resolution |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single file API with S3 and PostgreSQL metadata, direct uploads, local checksum dedupe. | ~$250 |
+| **1,001 – 100,000 req/s** | Chunked multipart upload service, metadata and sync services, Redis sync queue, CDN downloads, Kafka events, version records. | ~$6K |
+| **100,001 – 1,000,000 req/s** | Sharded metadata by user hash, regional buckets with replication, block-level dedupe, delta sync, signed URLs. | ~$60K |
+| **1,000,000+ req/s** | Cell-based storage clusters, global object namespace, edge upload acceleration, offline sync protocol, cold storage tiering. | ~$350K |
+
+### Optimize Further
+
+- Use multipart uploads and deduplicate chunks by hash.
+- Serve downloads through CDN with signed URLs.
+- Sync file deltas instead of re-sending whole files.
 
 ## Key Design Decisions
 

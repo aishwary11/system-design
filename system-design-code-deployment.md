@@ -167,6 +167,23 @@ CREATE TABLE approvals (
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single CI runner triggered by a Git webhook, one deploy script, manifests in Git, manual approval before rollout. | ~$100 |
+| **1,001 – 100,000 req/s** | CI orchestrator fleet, artifact registry, deploy controller, rollout workers per host, health evaluator reading metrics. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Multi-region runners, content-addressed registry, canary controller with SLO gates, leased agent pools, audit event stream. | ~$40K |
+| **1,000,000+ req/s** | Cell-based deploy control, regional registries, progressive delivery across clusters, automatic rollback from traces and SLOs. | ~$180K |
+
+### Optimize Further
+
+- Cache build layers and reuse artifacts by content hash.
+- Run only test shards affected by the changed packages.
+- Keep rollout state in PostgreSQL and stream audit events instead of polling agents.
+
 ## Key Techniques & Patterns
 
 - **Rollout state machine**: explicit states & transitions; every deploy is a resumable state, not a script run

@@ -17,7 +17,7 @@
       "label": "Mail Clients",
       "sublabel": "web · mobile · SMTP",
       "pos": [
-        480,
+        477,
         60
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "Mail Gateway",
       "sublabel": "SMTP · HTTPS · auth",
       "pos": [
-        470,
+        477,
         250
       ],
       "size": [
@@ -45,7 +45,7 @@
       "label": "Spam & Auth",
       "sublabel": "SPF · DKIM · DMARC",
       "pos": [
-        40,
+        35,
         450
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Redis",
       "sublabel": "rate · reputation",
       "pos": [
-        40,
+        45,
         660
       ],
       "size": [
@@ -157,7 +157,7 @@
       "label": "Kafka",
       "sublabel": "outbox events",
       "pos": [
-        490,
+        487,
         880
       ],
       "size": [

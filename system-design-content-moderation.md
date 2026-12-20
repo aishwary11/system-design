@@ -299,6 +299,23 @@ A decision must be judged against the policy that was in force when it was made.
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single Moderation API + hash index + one text/image classifier. Manual review list and PostgreSQL audit table. | ~$200 |
+| **1,001 – 100,000 req/s** | Classifier cascade service, PDQ/TMK hash index, review queue, policy engine, Kafka event log, appeal workflow. | ~$5K |
+| **100,001 – 1,000,000 req/s** | GPU classifier pool with priority queues, sharded hash index, tiered human review, training feedback loop, object-store evidence. | ~$55K |
+| **1,000,000+ req/s** | Regional moderation cells with edge pre-checks, hash blocklists pushed to CDNs, active learning pipeline, legal evidence archive. | ~$300K |
+
+### Optimize Further
+
+- Short-circuit known illegal hashes before calling any model.
+- Run the cheapest text/spam model first and escalate only uncertain items.
+- Sample low-risk traffic for audit instead of human review of every item.
+
 ## Key Design Decisions
 
 ### 1. Pre-publish vs post-publish

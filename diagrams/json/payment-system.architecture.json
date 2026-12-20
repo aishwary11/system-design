@@ -17,7 +17,7 @@
       "label": "Merchant / User",
       "sublabel": "API clients",
       "pos": [
-        400,
+        393,
         70
       ],
       "size": [
@@ -31,7 +31,7 @@
       "label": "Payment API",
       "sublabel": "TLS · auth · idempotency",
       "pos": [
-        390,
+        383,
         270
       ],
       "size": [
@@ -45,7 +45,7 @@
       "label": "Fraud Detection Service",
       "sublabel": "< 100ms",
       "pos": [
-        40,
+        280,
         470
       ],
       "size": [
@@ -59,7 +59,7 @@
       "label": "Gateway Router",
       "sublabel": "Stripe · Adyen · PayPal",
       "pos": [
-        280,
+        520,
         470
       ],
       "size": [
@@ -73,7 +73,7 @@
       "label": "Payment Service",
       "sublabel": "validate · route",
       "pos": [
-        520,
+        40,
         470
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Gateway Settlements",
       "sublabel": "payout files",
       "pos": [
-        280,
+        520,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Redis",
       "sublabel": "idempotency keys",
       "pos": [
-        520,
+        40,
         660
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Kafka",
       "sublabel": "success · failure · refund",
       "pos": [
-        380,
+        393,
         860
       ],
       "size": [
@@ -193,20 +193,6 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s0",
-      "from": "gw",
-      "to": "s0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-gw-s1",
-      "from": "gw",
-      "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
       "id": "e-gw-s2",
       "from": "gw",
       "to": "s2",
@@ -214,35 +200,49 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s3",
-      "from": "gw",
-      "to": "s3",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st0",
-      "from": "s1",
-      "to": "st0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st1",
+      "id": "e-s2-st1",
       "from": "s2",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-st2",
+      "id": "e-s2-s0",
+      "from": "s2",
+      "to": "s0",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s0-s1",
+      "from": "s0",
+      "to": "s1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-st0",
+      "from": "s1",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s1-s3",
+      "from": "s1",
+      "to": "s3",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s3-st2",
       "from": "s3",
       "to": "st2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
+      "id": "e-s3-q",
       "from": "s3",
       "to": "q",
       "fromSide": "right",

@@ -385,6 +385,23 @@ SETEX  train:live:{train_number} 60 {json_status}
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL and one counter, row-level seat locking, simple train search. | ~$300 |
+| **1,001 – 100,000 req/s** | Split train search, inventory, booking and payment. Redis seat holds with TTL, Kafka events, read replicas, waitlist queue. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Shard inventory by train and date, atomic Tatkal counter, row lock only for the final write, payment saga, notifications, analytics. | ~$70K |
+| **1,000,000+ req/s** | Regional booking cells, inventory replicated by train-day hash, queue admission during Tatkal, deterministic allocation, settlement. | ~$350K |
+
+### Optimize Further
+
+- Keep seat availability in Redis and confirm with one conditional database write.
+- Queue booking requests during heavy peaks.
+- Serve train schedules from read-only replicas.
+
 ## Key Design Decisions
 
 ### 1. Why Redis Atomic Counters for Tatkal?

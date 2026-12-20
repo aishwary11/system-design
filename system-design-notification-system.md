@@ -110,7 +110,7 @@ A multi-channel notification system supporting push, email, SMS, and in-app noti
 
 ### Data Flow
 
-1. Service publishes event to Kafka notification topic
+1. A client or internal service sends a notification request through the API Gateway to the Notification API; the Notification API validates it and publishes an event to the Kafka notification topic
 2. Notification Service consumes event, checks user preferences
 3. Template Service renders notification content (per channel)
 4. Priority routing: critical -> immediate, bulk -> batched
@@ -249,6 +249,23 @@ CREATE TABLE in_app_notifications (
 | **SMS** | Multi-provider (Twilio + Nexmo) |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single notification API with a Kafka topic and email/push/SMS workers, PostgreSQL templates. | ~$150 |
+| **1,001 – 100,000 req/s** | Preference service, template service, priority queues, provider adapters (FCM/SendGrid/Twilio), delivery tracking, Redis cache. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Partitioned Kafka by user and channel, per-channel worker pools, quiet-hours scheduling, provider failover, rate-limit shards. | ~$40K |
+| **1,000,000+ req/s** | Regional notification cells, provider routing by cost and health, inbox event store, per-user dedupe, delivery analytics warehouse. | ~$220K |
+
+### Optimize Further
+
+- Deduplicate events by user, template and time window.
+- Batch push notifications per device.
+- Route non-urgent email/SMS to cheaper providers and retry later.
 
 ## Key Design Decisions
 

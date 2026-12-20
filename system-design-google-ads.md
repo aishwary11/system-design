@@ -111,7 +111,7 @@ Search ads work like this: query arrives → retrieve eligible ads → evaluate 
 
 ### Data Flow
 
-1. Query → Ad Retrieval: keyword match (inverted index over ads, not docs — reuse of search-engine principles), geo/language filters
+1. Query enters through the Ad Server API → Ad Retrieval: keyword match (inverted index over ads, not docs — reuse of search-engine principles), geo/language filters
 2. Scoring: illustrative Ad Rank combines bid with quality, auction-time context, expected impact of assets, and applicable thresholds
 3. **Auction Svc** retrieves and orders eligible ads and computes a price under the selected auction policy; do not present a fixed runner-up-price equation as Google's full production formula
 4. Pacer: per-campaign token bucket (spend rate) — campaigns near budget bid less aggressively late in day
@@ -170,6 +170,23 @@ geo:{region}:topads   -> precomputed candidates for hot queries
 | 1M-10M+ | 10M+ | Multi-region auction + 100+ retrieval shards + ClickHouse + ML CTR farm | $500,000 |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single ad server with in-memory inverted index and PostgreSQL ledger, simple budget pacing inside the process. | ~$300 |
+| **1,001 – 100,000 req/s** | Retrieval service, auction service, pacer, Kafka click stream, billing ledger, fraud scoring, ClickHouse analytics. | ~$9K |
+| **100,001 – 1,000,000 req/s** | Sharded retrieval by keyword, replicated auction cache, pacing shards, deduplicated click pipeline, partitioned ledger, fraud models. | ~$90K |
+| **1,000,000+ req/s** | Geo-sharded ad cells, real-time pacing with per-campaign token buckets, streaming billing, auction QA, cold analytics lake. | ~$450K |
+
+### Optimize Further
+
+- Cache eligible ads per query pattern and cap the candidate set.
+- Pace budgets with local token buckets flushed asynchronously.
+- Pre-aggregate click metrics instead of scanning raw events.
 
 ## Key Techniques & Patterns
 

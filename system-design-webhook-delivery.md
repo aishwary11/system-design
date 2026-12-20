@@ -228,6 +228,24 @@ CREATE TABLE events (
 | **Isolation** | Dedicated worker pools for the largest tenants + strict priority lanes |
 | **Retention** | 90-day payload archive in cold storage, self-service replay UI |
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single ingest API, PostgreSQL subscription table and delivery worker, in-process retries, basic HMAC signing. | ~$150 |
+| **1,001 – 100,000 req/s** | Ingest API, subscription registry, delivery router, Kafka delivery intents, delivery workers, retry scheduler, DLQ, replay service. | ~$5K |
+| **100,001 – 1,000,000 req/s** | Per-endpoint partitions, Kafka retry-ladder topics, Redis circuit breakers, signing key cache, partitioned delivery log, quota shards. | ~$45K |
+| **1,000,000+ req/s** | Regional egress cells with dedicated IP pools, tenant-isolated queues, self-service replay, delivery analytics, KMS key rotation. | ~$250K |
+
+### Optimize Further
+
+- Publish intents to Kafka and never sleep for retries.
+- Keep per-endpoint concurrency caps and circuit breakers.
+- Cache signing keys briefly instead of calling KMS per attempt.
+
 ## Key Techniques & Patterns
 
 | Technique | Description | Used In |

@@ -240,6 +240,23 @@ CREATE TABLE stations (
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL and Redis QR token cache, gates call the API synchronously, simple fare table. | ~$150 |
+| **1,001 – 100,000 req/s** | Split ticket, fare, gate scanner and settlement. Kafka gate events, Redis wallet cache, reconciliation jobs, read replicas. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Sharded tickets by metro and line, offline gate validation with sync, fare rule cache, settlement saga, analytics. | ~$35K |
+| **1,000,000+ req/s** | Station-cell validation, regional wallet shards, dynamic pricing engine, cross-operator settlement, real-time passenger analytics. | ~$180K |
+
+### Optimize Further
+
+- Validate gates offline against signed QR/NFC tokens and sync later.
+- Cache fare tables per station.
+- Batch settlement by operator shift.
+
 ## Key Design Decisions
 
 ### 1. Why Redis for Gate Validation?

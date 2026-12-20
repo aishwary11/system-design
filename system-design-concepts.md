@@ -746,7 +746,7 @@ while (true) {
 | -------- | ------ | ----- | ------- |
 | **Single-leader** | all to the leader, followers replicate | followers (may lag) | PostgreSQL streaming, MySQL |
 | **Multi-leader** | any leader (conflicts!) | any node | cross-region, collaborative editing |
-| **Leaderless** | quorum `W + R > N` | any node | Cassandra, DynamoDB |
+| **Leaderless** | quorum `W + R > N` | any node | Cassandra, Riak |
 
 ```text
 Single-leader:
@@ -885,7 +885,7 @@ function dominates(x, y) {
 }
 ```
 
-Resolution strategies: last-writer-wins (LWW — simple but can lose data), merge (CRDTs, e.g. set union), or ask the user ("this document was edited in two places — keep both"). DynamoDB/Cassandra use vector clocks internally with LWW or merge on top.
+Resolution strategies: last-writer-wins (LWW — simple but can lose data), merge (CRDTs, e.g. set union), or ask the user ("this document was edited in two places — keep both"). Dynamo (2007) and Riak use vector clocks with LWW or merge on top; [Cassandra](https://cassandra.apache.org/doc/latest/architecture/dynamo.html) resolves with per-mutation timestamps (LWW), and DynamoDB uses a leader per partition with LWW.
 
 ---
 
@@ -1162,7 +1162,7 @@ Replication lag (§15) is where these break: without read-your-writes a user see
 
 | System | During partition (P) | Otherwise (E) |
 | ------ | -------------------- | ------------- |
-| Cassandra (default quorum) | Availability | Latency (async reads) |
+| Cassandra (default ONE/LOCAL_ONE) | Availability | Latency (async reads) |
 | Cassandra (serial / LWT) | Consistency | Consistency |
 | DynamoDB (default) | Availability | Latency |
 | DynamoDB (strongly consistent reads) | Availability | Consistency |
@@ -1454,7 +1454,7 @@ two nodes with no communication: both at L=1 — same timestamp, no causality �
 | ----- | ------------------ | -------------------- | ------- |
 | Wall clock (NTP) | none under skew | no | logs only |
 | Lamport | causal order | no | distributed algorithms |
-| Vector clocks (§19) | causal order | **yes** | DynamoDB, Cassandra |
+| Vector clocks (§19) | causal order | **yes** | Dynamo (2007), Riak |
 | HLC (hybrid) | causal + near-wall-clock | no | CockroachDB, MongoDB |
 
 **HLC** = physical ms + a logical counter: timestamps that *look* like wall clock (good for UX, logs) but stay safe under skew. For conflict *detection* (two replicas wrote the same key), only vector clocks suffice — see §19.
@@ -1862,7 +1862,7 @@ Powers of two & decimal
 
 Latency numbers every programmer should know (2026 hardware)
   L1 cache      0.5ns      |  SSD random read  100µs (16µs NVMe)
-  Branch mispredict 3ns    |  1Gbps network     10ms/10GB
+  Branch mispredict 3ns    |  1Gbps network     ~8ms/MB
   L2 cache      7ns        |  HDD seek          10ms
   Mutex lock    25ns       |  CA→NL RTT         ~70ms
   Main memory   100ns      |  TLS handshake     ~50ms (0 with resumption)
@@ -1963,7 +1963,7 @@ The implementation rules: bind the credential to the **RP ID**, validate the **o
 
 ### OAuth 2.1, DPoP and SCIM
 
-- **OAuth 2.1 is not an RFC yet.** It is [`draft-ietf-oauth-v2-1-17`](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1) (30 October 2026). Do not call a deployment "OAuth 2.1 certified." The current normative baseline is [**RFC 9700**](https://www.rfc-editor.org/rfc/rfc9700.html) (OAuth 2.0 Security Best Current Practice, BCP 240) plus [**RFC 10017**](https://www.rfc-editor.org/rfc/rfc10017.html) (browser-based applications, BCP 212). The draft consolidates PKCE for every client, removes implicit and resource-owner-password flows, forbids bearer tokens in query strings, and prohibits `PKCE plain`.
+- **OAuth 2.1 is not an RFC yet.** It is [`draft-ietf-oauth-v2-1-18`](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1) (11 December 2026). Do not call a deployment "OAuth 2.1 certified." The current normative baseline is [**RFC 9700**](https://www.rfc-editor.org/rfc/rfc9700.html) (OAuth 2.0 Security Best Current Practice, BCP 240) plus [**RFC 10017**](https://www.rfc-editor.org/rfc/rfc10017.html) (browser-based applications, BCP 212). The draft consolidates PKCE for every client, removes implicit and resource-owner-password flows, forbids bearer tokens in query strings, and prohibits `PKCE plain`.
 - **DPoP** ([RFC 9449](https://datatracker.ietf.org/doc/html/rfc9449)) makes an access token sender-constrained: the client proves possession of a private key on every request, so a stolen bearer token is not enough. Use it for public clients and high-value APIs where token replay is a real threat.
 - **Token exchange** (RFC 8693) lets a gateway or service exchange one audience-scoped token for another instead of forwarding a god-token across every hop.
 - **SCIM 2.0** ([RFC 7643/7644](https://scim.cloud/specs/), updated by RFC 9865, 9944 and 9967) is the enterprise provisioning protocol: create, update, deactivate, and group users from Okta/Entra ID. It complements OIDC/SAML — those authenticate a login; SCIM manages the account lifecycle.

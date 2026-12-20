@@ -371,6 +371,24 @@ CREATE TABLE broker_breaks (
 - Reconciliation becomes a streaming join (broker feed ↔ our exec reports) with a break queue and an owner per break class
 - Surveillance, TCA and regulatory reporting are separate consumers with their own SLAs — they must never sit on the order path
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | One strategy process, in-memory order book state, a single venue session and a flat-file tick log with manual limits. | ~$1K |
+| **1,001 – 100,000 req/s** | Colocated feed handlers, in-memory tick store, pre-trade risk gate, order router, Kafka audit trail, PostgreSQL positions. | ~$12K |
+| **100,001 – 1,000,000 req/s** | Multi-venue feed handlers with redundant sessions, kernel-bypass NICs, replicated risk state, ClickHouse TCA, hot standby. | ~$80K |
+| **1,000,000+ req/s** | Exchange-colocated cells, hardware-assisted feed handlers, per-venue failover, deterministic replay, dedicated risk admin plane. | ~$350K |
+
+### Optimize Further
+
+- Keep the order path in memory and write audit records asynchronously.
+- Pre-allocate order and tick buffers to remove allocation jitter.
+- Prefer venue-native binary feeds over slower protocol conversions on the hot path.
+
 ## Key Techniques & Patterns
 
 - **Idempotency keys end to end**: `client_order_id` generated once by the strategy, carried through OMS, router, venue session and reconciliation; every hop dedupes on it

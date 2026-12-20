@@ -31,8 +31,8 @@
 7. [Splitwise](#7-splitwise)
 8. [Coverage Map: The Rest of the Classic Set](#8-coverage-map-the-rest-of-the-classic-set)
 9. [Design Pattern Cheat Sheet](#9-design-pattern-cheat-sheet)
-10. [Hidden Tips & Tricks](#hidden-tips--tricks)
-11. [Do's & Don'ts](#dos--donts)
+10. [Hidden Tips & Tricks](#10-hidden-tips--tricks)
+11. [Do's & Don'ts](#11-dos--donts)
 
 </details>
 

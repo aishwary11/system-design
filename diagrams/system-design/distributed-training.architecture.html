@@ -223,11 +223,11 @@
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Training Platform" x="300" y="292" width="221" height="1372" rx="12" class="c-region" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="region" data-composition-frame-id="0" data-composition-frame-label="Training Platform" x="301" y="292" width="221" height="1372" rx="12" class="c-region" stroke-width="1"/>
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="data" data-edge-to="rendezvous" data-edge-key="0" data-edge-id="e1-data-rendezvous" data-composition-points="411,132;411,156;427,156;427,298;410.5,298;410.5,322" d="M 411 132 L 411 148 Q 411 156 419 156 L 419 156 Q 427 156 427 164 L 427 290 Q 427 298 419 298 L 418.5 298 Q 410.5 298 410.5 306 L 410.5 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="rendezvous" data-edge-to="trainers" data-edge-key="1" data-edge-id="e2-rendezvous-trainers" data-composition-points="410.5,384;410.5,408;427,408;427,550;411,550;411,574" d="M 410.5 384 L 410.5 400 Q 410.5 408 418.5 408 L 419 408 Q 427 408 427 416 L 427 542 Q 427 550 419 550 L 419 550 Q 411 550 411 558 L 411 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="data" data-edge-to="rendezvous" data-edge-key="0" data-edge-id="e1-data-rendezvous" data-composition-points="411,132;411,156;427.5,156;427.5,298;411.5,298;411.5,322" d="M 411 132 L 411 148 Q 411 156 419 156 L 419.5 156 Q 427.5 156 427.5 164 L 427.5 290 Q 427.5 298 419.5 298 L 419.5 298 Q 411.5 298 411.5 306 L 411.5 322" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="rendezvous" data-edge-to="trainers" data-edge-key="1" data-edge-id="e2-rendezvous-trainers" data-composition-points="411.5,384;411.5,408;427.5,408;427.5,550;411,550;411,574" d="M 411.5 384 L 411.5 400 Q 411.5 408 419.5 408 L 419.5 408 Q 427.5 408 427.5 416 L 427.5 542 Q 427.5 550 419.5 550 L 419 550 Q 411 550 411 558 L 411 574" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="trainers" data-edge-to="writer" data-edge-key="2" data-edge-id="e3-trainers-writer" data-composition-points="411,636;411,826" d="M 411 636 L 411 826" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="writer" data-edge-to="store" data-edge-key="3" data-edge-id="e4-writer-store" data-composition-points="411,888;411,1078" d="M 411 888 L 411 1078" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         <path data-edge-from="store" data-edge-to="objects" data-edge-key="4" data-edge-id="e5-store-objects" data-composition-points="411,1140;411,1330" d="M 411 1140 L 411 1330" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
@@ -248,13 +248,13 @@
 
         <g id="node-rendezvous" data-node-id="rendezvous" data-node-label="Rendezvous" tabindex="0" role="button" aria-label="Focus Rendezvous, torchrun · elastic ranks, Training Platform" aria-pressed="false" data-node-kind="backend" data-node-sublabel="torchrun · elastic ranks" data-node-context="Training Platform">
           <title>Rendezvous · torchrun · elastic ranks · Training Platform</title>
-          <rect x="330" y="322" width="161" height="62" rx="6" class="c-mask"/>
-          <rect x="330" y="322" width="161" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(336 328) scale(0.6875)">
+          <rect x="331" y="322" width="161" height="62" rx="6" class="c-mask"/>
+          <rect x="331" y="322" width="161" height="62" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(337 328) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="410.5" y="351" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Rendezvous</text>
-        <text data-detail="context" x="410.5" y="367" class="t-muted" font-size="9" text-anchor="middle">torchrun · elastic ranks</text>
+          <text data-node-label="" data-detail-anchor="" x="411.5" y="351" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Rendezvous</text>
+        <text data-detail="context" x="411.5" y="367" class="t-muted" font-size="9" text-anchor="middle">torchrun · elastic ranks</text>
         </g>
 
         <g id="node-trainers" data-node-id="trainers" data-node-label="Trainer Fleet" tabindex="0" role="button" aria-label="Focus Trainer Fleet, DP · TP · PP · NVLink, Training Platform" aria-pressed="false" data-node-kind="backend" data-node-sublabel="DP · TP · PP · NVLink" data-node-context="Training Platform">
@@ -327,8 +327,8 @@
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
         <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="region" data-composition-frame-label="Training Platform">
-          <rect data-graph-role="structural-frame-label-mask" x="304" y="302" width="101.8" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="308" y="315" class="t-cloud" font-size="9" font-weight="600">Training Platform</text>
+          <rect data-graph-role="structural-frame-label-mask" x="305" y="302" width="101.8" height="16" rx="3" class="c-mask"/>
+          <text data-boundary-label="" x="309" y="315" class="t-cloud" font-size="9" font-weight="600">Training Platform</text>
         </g>
 
         <!-- Legend -->

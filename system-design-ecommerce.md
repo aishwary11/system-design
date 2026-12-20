@@ -113,7 +113,7 @@ An e-commerce platform supporting product search, shopping cart, inventory manag
 
 ### Data Flow
 
-1. User browses products - Product Service reads from Redis cache
+1. User browses products through the API Gateway - Product Service reads from Redis cache
 2. Add to cart - Cart Service stores in Redis (TTL = 7 days)
 3. Checkout - Order Service creates order (ACID transaction)
 4. Payment Service processes via Stripe/Razorpay with idempotency
@@ -302,6 +302,23 @@ ZADD trending {score} {product_id}
 | **Inventory** | Event-sourced inventory |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Modular service with PostgreSQL and a Redis cart, database search, synchronous payment call, basic order table. | ~$400 |
+| **1,001 – 100,000 req/s** | Split Product, Search, Cart, Inventory, Order, Payment, Shipping, Notification. Elasticsearch, read replicas, Kafka, outbox. | ~$10K |
+| **100,001 – 1,000,000 req/s** | Shard order and inventory by SKU or region, reservation saga, Redis Cluster carts, CDN media, event-driven fulfillment. | ~$100K |
+| **1,000,000+ req/s** | Cell-based regional shards, inventory reservation leases, read-local catalog, multi-payment routing, warehouse analytics, fraud scoring. | ~$550K |
+
+### Optimize Further
+
+- Cache catalog and search pages at the edge for browse traffic.
+- Reserve inventory with conditional updates instead of long locks.
+- Publish order events through a transactional outbox to keep stock consistent.
 
 ## Key Design Decisions
 

@@ -17,7 +17,7 @@
       "label": "Users",
       "sublabel": "submissions",
       "pos": [
-        400,
+        407,
         70
       ],
       "size": [
@@ -28,10 +28,10 @@
     {
       "id": "gw",
       "type": "backend",
-      "label": "API",
-      "sublabel": "validate",
+      "label": "Submission API",
+      "sublabel": "validate · enqueue",
       "pos": [
-        390,
+        397,
         270
       ],
       "size": [
@@ -42,8 +42,8 @@
     {
       "id": "s0",
       "type": "backend",
-      "label": "Compiler",
-      "sublabel": "build",
+      "label": "Queue Service",
+      "sublabel": "per-language queues",
       "pos": [
         40,
         470
@@ -56,8 +56,8 @@
     {
       "id": "s1",
       "type": "backend",
-      "label": "Sandbox Worker",
-      "sublabel": "microVM + limits",
+      "label": "Judge Workers",
+      "sublabel": "sandbox per run",
       "pos": [
         280,
         470
@@ -69,11 +69,11 @@
     },
     {
       "id": "s2",
-      "type": "backend",
-      "label": "Submission Store",
-      "sublabel": "enqueue",
+      "type": "database",
+      "label": "Test Case Store",
+      "sublabel": "S3 · PostgreSQL",
       "pos": [
-        520,
+        550,
         470
       ],
       "size": [
@@ -87,7 +87,7 @@
       "label": "PostgreSQL",
       "sublabel": "submissions",
       "pos": [
-        40,
+        280,
         660
       ],
       "size": [
@@ -101,7 +101,7 @@
       "label": "Redis",
       "sublabel": "leaderboard",
       "pos": [
-        280,
+        40,
         660
       ],
       "size": [
@@ -115,7 +115,7 @@
       "label": "Kafka",
       "sublabel": "analytics · plagiarism",
       "pos": [
-        380,
+        407,
         860
       ],
       "size": [
@@ -143,7 +143,7 @@
       "label": "Plagiarism",
       "sublabel": "detector",
       "pos": [
-        540,
+        550,
         1060
       ],
       "size": [
@@ -185,39 +185,39 @@
       "toSide": "top"
     },
     {
-      "id": "e-gw-s1",
-      "from": "gw",
+      "id": "e-s0-s1",
+      "from": "s0",
       "to": "s1",
-      "fromSide": "bottom",
-      "toSide": "top"
+      "fromSide": "right",
+      "toSide": "left"
     },
     {
-      "id": "e-gw-s2",
-      "from": "gw",
-      "to": "s2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st0",
-      "from": "s2",
-      "to": "st0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e-st1",
-      "from": "s2",
+      "id": "e-s0-st1",
+      "from": "s0",
       "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e-s-q",
-      "from": "s2",
+      "id": "e-s1-s2",
+      "from": "s1",
+      "to": "s2",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-s1-st0",
+      "from": "s1",
+      "to": "st0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s1-q",
+      "from": "s1",
       "to": "q",
       "fromSide": "right",
-      "toSide": "right"
+      "toSide": "top"
     },
     {
       "id": "e-q-c0",
@@ -230,6 +230,13 @@
       "id": "e-q-c1",
       "from": "q",
       "to": "c1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-s1-st1",
+      "from": "s1",
+      "to": "st1",
       "fromSide": "bottom",
       "toSide": "top"
     }

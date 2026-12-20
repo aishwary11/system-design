@@ -113,7 +113,7 @@ A video-sharing and streaming platform supporting video upload, transcoding, str
 
 ### Data Flow
 
-1. User uploads video - Video Service stores in Cloud Storage
+1. User uploads video through the API Gateway - Video Service stores in Cloud Storage
 2. Transcoding pipeline: encode to multiple resolutions (360p to 4K)
 3. Search Service indexes metadata + auto-generated transcripts
 4. Recommendation ML model personalizes homepage + sidebar
@@ -309,6 +309,23 @@ SETEX video:{video_id} 3600 {json}
 | **ML** | SageMaker (recommendations) |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL metadata, single object store and CDN, one upload/transcode path, basic search. | ~$600 |
+| **1,001 – 100,000 req/s** | Split upload, transcoding, streaming, metadata, search and recommendation. Cloud Storage, CDN, Elasticsearch, Kafka events. | ~$25K |
+| **100,001 – 1,000,000 req/s** | Per-resolution transcoding pipeline, adaptive bitrate delivery, CDN edge caches, recommendation ML, analytics lake, monetization. | ~$220K |
+| **1,000,000+ req/s** | Global video cells with multi-CDN steering, GPU transcoding, real-time recommendation, tiered storage, live streaming pipeline. | ~$1.4M |
+
+### Optimize Further
+
+- Transcode only popular resolutions and publish a low-resolution preview first.
+- Pre-position hot videos at CDN edges.
+- Cache recommendations per cohort.
 
 ## Key Design Decisions
 

@@ -28,7 +28,7 @@
 <rect x="40" y="473" width="168" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="40" y="470" width="168" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="43" y="473" width="162" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="124" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Product Svc</text>
+<text x="124" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Product Service</text>
 <rect x="244" y="473" width="168" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="244" y="470" width="168" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="247" y="473" width="162" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
@@ -36,11 +36,11 @@
 <rect x="448" y="473" width="168" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="448" y="470" width="168" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="451" y="473" width="162" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="532" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Payment Svc</text>
+<text x="532" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Payment Service</text>
 <rect x="652" y="473" width="168" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="652" y="470" width="168" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="655" y="473" width="162" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="736" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Inventory Svc</text>
+<text x="736" y="506" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Inventory Service</text>
 <rect x="856" y="473" width="168" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="856" y="470" width="168" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="859" y="473" width="162" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>

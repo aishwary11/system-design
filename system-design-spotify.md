@@ -115,7 +115,7 @@ Music streaming service with personalized playlists, podcast hosting, social fea
 
 ### Data Flow
 
-1. User searches - Catalog Service queries Elasticsearch
+1. User searches through the API Gateway - Catalog Service queries Elasticsearch
 2. Recommendation ML builds personalized Discover Weekly
 3. User plays track - Player Service streams from CDN
 4. Offline mode: DRM-encrypted tracks downloaded locally
@@ -183,6 +183,23 @@ CREATE TABLE user_library (
 - Multi-region CDN, ML recommendation pipeline
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL and a single CDN, fixed bitrate tracks, search through database queries, one playlist table. | ~$400 |
+| **1,001 – 100,000 req/s** | Split catalog, playlist, player and recommendation. Elasticsearch, Redis cache, CDN audio, Kafka play events, encoding workers. | ~$12K |
+| **100,001 – 1,000,000 req/s** | Per-title audio ladders, CDN edge steering, playlist shards, collaborative playlists via CDC, ML recommendations, offline downloads. | ~$100K |
+| **1,000,000+ req/s** | Regional catalog cells, multi-CDN delivery, edge audio caching, real-time session state, recommendation GPU pools, DRM. | ~$500K |
+
+### Optimize Further
+
+- Encode adaptive bitrates and cache popular tracks at CDN edges.
+- Store playlist edges in a wide-column store.
+- Batch play telemetry instead of sending one event per skip.
 
 ## Key Techniques & Patterns
 The recurring techniques and patterns this design applies, mapped to where they are used:

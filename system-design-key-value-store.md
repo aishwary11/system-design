@@ -184,6 +184,23 @@ CREATE TABLE key_ranges (
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single-node store with local LSM/WAL and a simple API, no replication, manual backup. | ~$100 |
+| **1,001 – 100,000 req/s** | Three-node replication ring, consistent hashing, hinted handoff, vector clocks, tunable quorum reads/writes, anti-entropy. | ~$3K |
+| **100,001 – 1,000,000 req/s** | Multi-region rings, Merkle-tree repair, sloppy quorum, compaction tuning, gossip membership, per-node disk isolation. | ~$35K |
+| **1,000,000+ req/s** | Cell-based rings with tunable consistency, cross-region replication, local read caches, automated rebalancing and restore. | ~$200K |
+
+### Optimize Further
+
+- Keep hinted handoff brief and repair lazily on read.
+- Bound per-node compaction concurrency and use local SSD for WAL.
+- Tune replication factor and quorum per tenant instead of globally.
+
 ## Key Design Decisions
 The choices that shape this architecture, and why each was made:
 

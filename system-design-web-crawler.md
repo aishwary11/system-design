@@ -223,6 +223,23 @@ SET domain:{domain}:last_fetch {timestamp}
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single crawler process with an in-memory queue and local storage, simple robots.txt handling, basic dedupe set. | ~$100 |
+| **1,001 – 100,000 req/s** | URL frontier Redis priority queues, fetch workers per domain, parser service, URL dedupe with Bloom filter, Elasticsearch index, Kafka stats. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Sharded frontier by domain hash, distributed fetch workers with politeness, content dedupe, batch indexing, analytics pipeline. | ~$45K |
+| **1,000,000+ req/s** | Multi-region crawler cells, per-domain rate limiters, incremental recrawl scheduling, CDN/edge fetch, cold raw archive. | ~$250K |
+
+### Optimize Further
+
+- Prioritize URLs by importance and recrawl frequency.
+- Dedupe before fetch using Bloom filters.
+- Cap per-domain concurrency to stay polite.
+
 ## Key Design Decisions
 
 ### 1. Why BFS over DFS for Crawling?

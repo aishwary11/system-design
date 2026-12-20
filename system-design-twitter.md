@@ -113,7 +113,7 @@ A social media platform supporting tweet posting, following, personalized timeli
 
 ### Data Flow
 
-1. User posts tweet - Tweet Service stores in PostgreSQL
+1. User posts tweet through the API Gateway - Tweet Service stores in PostgreSQL
 2. Fan-out pushes tweet to all followers timelines (Redis)
 3. Celebrity fan-out: pull-based (read from DB on timeline load)
 4. Search Service indexes tweet in Elasticsearch (async via Kafka)
@@ -309,6 +309,23 @@ SADD following:{user_id} {followee_id}
 | **Trending** | Custom sliding window counters |
 
 ---
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL tweets and Redis timeline cache, simple fan-out on write, database search. | ~$300 |
+| **1,001 – 100,000 req/s** | Split tweet, timeline, fan-out, search, trending and notification. Redis timelines, Kafka events, async Elasticsearch indexing. | ~$10K |
+| **100,001 – 1,000,000 req/s** | Hybrid fan-out with pull for celebrity accounts, sharded timelines by user id, trending aggregation, search shards, notification fan-out. | ~$95K |
+| **1,000,000+ req/s** | Regional timeline cells, hierarchical fan-out, streaming trend compute, edge timeline cache, cold tweet archive. | ~$500K |
+
+### Optimize Further
+
+- Fan out on write for normal users and pull for high-follower accounts.
+- Cache recent timelines in Redis.
+- Index search asynchronously through Kafka.
 
 ## Key Design Decisions
 

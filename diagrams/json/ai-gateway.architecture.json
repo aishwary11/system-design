@@ -6,8 +6,8 @@
     "output": "ai-gateway.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
-      960,
-      2020
+      1300,
+      1500
     ]
   },
   "components": [
@@ -17,7 +17,7 @@
       "label": "Apps & Agents",
       "sublabel": "Chat · RAG · Copilots",
       "pos": [
-        338,
+        486,
         70
       ],
       "size": [
@@ -31,8 +31,8 @@
       "label": "Gateway API",
       "sublabel": "Auth · Quota · Prompt Guard",
       "pos": [
-        332,
-        322
+        480,
+        290
       ],
       "size": [
         161,
@@ -44,8 +44,8 @@
       "type": "backend",
       "label": "Model Router",
       "pos": [
-        330,
-        574
+        478,
+        720
       ],
       "size": [
         165,
@@ -58,8 +58,8 @@
       "label": "Quota & Cost",
       "tag": "→ Redis · → Ledger",
       "pos": [
-        80,
-        826
+        110,
+        500
       ],
       "size": [
         148,
@@ -72,8 +72,8 @@
       "label": "Model Registry",
       "tag": "→ Postgres",
       "pos": [
-        338,
-        826
+        910,
+        720
       ],
       "size": [
         148,
@@ -86,8 +86,8 @@
       "label": "Semantic Cache",
       "tag": "→ Redis",
       "pos": [
-        596,
-        826
+        110,
+        940
       ],
       "size": [
         148,
@@ -100,8 +100,8 @@
       "label": "PostgreSQL",
       "tag": "config + cost ledger",
       "pos": [
-        80,
-        1078
+        905,
+        1380
       ],
       "size": [
         158,
@@ -114,8 +114,8 @@
       "label": "Redis",
       "tag": "quota + embedding cache",
       "pos": [
-        338,
-        1078
+        105,
+        720
       ],
       "size": [
         158,
@@ -128,8 +128,8 @@
       "label": "KMS / Vault",
       "tag": "provider API keys",
       "pos": [
-        596,
-        1078
+        910,
+        500
       ],
       "size": [
         148,
@@ -142,8 +142,8 @@
       "label": "Kafka",
       "tag": "→ usage · health telemetry",
       "pos": [
-        338,
-        1330
+        486,
+        1160
       ],
       "size": [
         148,
@@ -155,8 +155,8 @@
       "type": "backend",
       "label": "Usage Ledger Writer",
       "pos": [
-        80,
-        1582
+        486,
+        1380
       ],
       "size": [
         148,
@@ -168,8 +168,8 @@
       "type": "backend",
       "label": "Cache Warmer",
       "pos": [
-        338,
-        1582
+        110,
+        1160
       ],
       "size": [
         148,
@@ -181,8 +181,8 @@
       "type": "backend",
       "label": "Fallback & Health",
       "pos": [
-        596,
-        1582
+        486,
+        940
       ],
       "size": [
         148,
@@ -195,11 +195,25 @@
       "label": "Provider Endpoints",
       "sublabel": "OpenAI · Anthropic · Gemini",
       "pos": [
-        318,
-        1834
+        890,
+        940
       ],
       "size": [
         188,
+        62
+      ]
+    },
+    {
+      "id": "guard",
+      "label": "Prompt Guard",
+      "sublabel": "PII · injection",
+      "pos": [
+        486,
+        500
+      ],
+      "type": "backend",
+      "size": [
+        148,
         62
       ]
     }
@@ -220,132 +234,136 @@
         "stream",
         "worker0",
         "worker1",
-        "worker2"
+        "worker2",
+        "guard"
       ]
     }
   ],
   "connections": [
     {
-      "id": "e1-clients-edge",
+      "id": "e-clients-edge",
       "from": "clients",
       "to": "edge",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e2-edge-lb",
+      "id": "e-edge-svc0",
       "from": "edge",
-      "to": "lb",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e3-lb-svc0",
-      "from": "lb",
       "to": "svc0",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e4-lb-svc1",
-      "from": "lb",
-      "to": "svc1",
+      "id": "e-edge-guard",
+      "from": "edge",
+      "to": "guard",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e5-lb-svc2",
+      "id": "e-edge-store2",
+      "from": "edge",
+      "to": "store2",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "dashed"
+    },
+    {
+      "id": "e-svc0-store1",
+      "from": "svc0",
+      "to": "store1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-guard-lb",
+      "from": "guard",
+      "to": "lb",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e-lb-svc1",
+      "from": "lb",
+      "to": "svc1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-lb-svc2",
       "from": "lb",
       "to": "svc2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e6-svc0-store0",
-      "from": "svc0",
-      "to": "store0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e7-svc1-store1",
-      "from": "svc1",
-      "to": "store1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e8-svc2-store2",
-      "from": "svc2",
-      "to": "store2",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e9-store0-stream",
-      "from": "store0",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e10-store1-stream",
-      "from": "store1",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e11-store2-stream",
-      "from": "store2",
-      "to": "stream",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e12-stream-worker0",
-      "from": "stream",
-      "to": "worker0",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e13-stream-worker1",
-      "from": "stream",
-      "to": "worker1",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "e14-stream-worker2",
-      "from": "stream",
+      "id": "e-lb-worker2",
+      "from": "lb",
       "to": "worker2",
       "fromSide": "bottom",
       "toSide": "top"
     },
     {
-      "id": "e15-worker1-providers",
-      "from": "worker1",
+      "id": "e-lb-providers",
+      "from": "lb",
       "to": "providers",
       "fromSide": "bottom",
       "toSide": "top",
       "variant": "emphasis"
     },
     {
-      "id": "e16-worker0-providers",
-      "from": "worker0",
+      "id": "e-worker2-providers",
+      "from": "worker2",
       "to": "providers",
-      "fromSide": "bottom",
-      "toSide": "top",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e-edge-stream",
+      "from": "edge",
+      "to": "stream",
+      "fromSide": "right",
+      "toSide": "right",
+      "via": [
+        [
+          1240,
+          321
+        ],
+        [
+          1240,
+          1191
+        ]
+      ]
+    },
+    {
+      "id": "e-stream-worker1",
+      "from": "stream",
+      "to": "worker1",
+      "fromSide": "left",
+      "toSide": "right",
       "variant": "dashed"
     },
     {
-      "id": "e17-worker2-providers",
-      "from": "worker2",
-      "to": "providers",
+      "id": "e-worker1-svc2",
+      "from": "worker1",
+      "to": "svc2",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "e-stream-worker0",
+      "from": "stream",
+      "to": "worker0",
       "fromSide": "bottom",
-      "toSide": "top",
-      "variant": "dashed"
+      "toSide": "top"
+    },
+    {
+      "id": "e-worker0-store0",
+      "from": "worker0",
+      "to": "store0",
+      "fromSide": "right",
+      "toSide": "left"
     }
   ]
 }

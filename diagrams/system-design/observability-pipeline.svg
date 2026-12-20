@@ -1,81 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 2020" width="900" role="img" aria-label="Observability Pipeline — System Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1950" width="900" role="img" aria-label="Observability Pipeline — System Architecture">
 <title>Observability Pipeline — System Architecture</title>
-<rect x="0.5" y="0.5" width="959" height="2019" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="62" y="288" width="700" height="1374" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="7 5"/>
-<rect x="74" y="296" width="178.4" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-<text x="163.2" y="310" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">Observability Pipeline</text>
-<path d="M412 132 L412 322" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrEm-observability-pipeline)"/>
-<path d="M412 384 L412 408 L429 408 L429 550 L413 550 L413 574" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M393 636 L393 731 L154 731 L154 826" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M413 636 L413 826" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M433 636 L433 731 L670 731 L670 826" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M154 888 L154 912 L175 912 L175 1054 L159 1054 L159 1078" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M412 888 L412 912 L433 912 L433 1054 L417 1054 L417 1078" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M670 888 L670 1078" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M159 1140 L159 1235 L392 1235 L392 1330" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M412 1140 L412 1330" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M670 1140 L670 1235 L432 1235 L432 1330" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M392 1392 L392 1487 L154 1487 L154 1582" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M412 1392 L412 1582" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M432 1392 L432 1487 L670 1487 L670 1582" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
-<path d="M154 1644 L154 1739 L392 1739 L392 1834" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrEm-observability-pipeline)"/>
-<path d="M412 1644 L412 1834" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)" stroke-dasharray="5 4"/>
-<path d="M670 1644 L670 1739 L432 1739 L432 1834" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)" stroke-dasharray="5 4"/>
-<rect x="318" y="73" width="188" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="318" y="70" width="188" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
-<rect x="321" y="73" width="182" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412" y="106" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#064e3b">Instrumented Services</text>
-<rect x="314" y="325" width="196" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="314" y="322" width="196" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="317" y="325" width="190" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412" y="358" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">OTel Collector Gateway</text>
-<rect x="330" y="577" width="165" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="330" y="574" width="165" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="333" y="577" width="159" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412.5" y="610" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Signal Router</text>
-<rect x="80" y="829" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="80" y="826" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="83" y="829" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="154" y="862" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Metrics Ingest</text>
-<rect x="338" y="829" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="338" y="826" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="341" y="829" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412" y="862" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Log Index</text>
-<rect x="596" y="829" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="596" y="826" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="599" y="829" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="670" y="862" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Trace Sampler</text>
-<rect x="80" y="1081" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="80" y="1078" width="158" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
-<rect x="83" y="1081" width="152" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="159" y="1114" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">TSDB Blocks</text>
-<rect x="338" y="1081" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="338" y="1078" width="158" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
-<rect x="341" y="1081" width="152" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="417" y="1114" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
-<rect x="596" y="1081" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="596" y="1078" width="148" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
-<rect x="599" y="1081" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="670" y="1114" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
-<rect x="338" y="1333" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="338" y="1330" width="148" height="62" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
-<rect x="341" y="1333" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412" y="1366" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#7c2d12">Kafka</text>
-<rect x="80" y="1585" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="80" y="1582" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="83" y="1585" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="154" y="1618" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Rollup &amp; Downsample</text>
-<rect x="338" y="1585" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="338" y="1582" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="341" y="1585" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412" y="1618" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Log Fingerprint</text>
-<rect x="596" y="1585" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="596" y="1582" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="599" y="1585" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="670" y="1618" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Trace Compactor</text>
-<rect x="318" y="1837" width="188" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="318" y="1834" width="188" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
-<rect x="321" y="1837" width="182" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="412" y="1870" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#064e3b">Grafana + Alertmanager</text>
+<rect x="0.5" y="0.5" width="1199" height="1949" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="103" y="256" width="989" height="1434" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="7 5"/>
+<rect x="115" y="264" width="178.4" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="204.2" y="278" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">Observability Pipeline</text>
+<path d="M600 132 L600 290" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrEm-observability-pipeline)"/>
+<path d="M600 352 L600 376 L617 376 L617 486 L601 486 L601 510" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M581 572 L581 651 L200 651 L200 730" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M601 572 L601 730" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M621 572 L621 651 L1000 651 L1000 730" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M200 792 L200 950" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M600 792 L600 950" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M1000 792 L1000 950" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M200 1012 L200 1091 L580 1091 L580 1170" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M600 1012 L600 1170" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M1000 1012 L1000 1091 L620 1091 L620 1170" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M580 1232 L580 1311 L200 1311 L200 1390" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M600 1232 L600 1390" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M620 1232 L620 1311 L1000 1311 L1000 1390" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M126 1421 L60 1421 L60 981 L121 981" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M200 1452 L200 1610" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M1074 1421 L1120 1421 L1120 981 L1074 981" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)" stroke-dasharray="5 4"/>
+<path d="M274 1641 L526 1641" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M600 1672 L600 1830" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<path d="M200 1672 L200 1861 L506 1861" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-observability-pipeline)"/>
+<rect x="506" y="73" width="188" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="506" y="70" width="188" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+<rect x="509" y="73" width="182" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="106" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#064e3b">Instrumented Services</text>
+<rect x="502" y="293" width="196" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="502" y="290" width="196" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="505" y="293" width="190" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="326" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">OTel Collector Gateway</text>
+<rect x="518" y="513" width="165" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="518" y="510" width="165" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="521" y="513" width="159" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600.5" y="546" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Signal Router</text>
+<rect x="126" y="733" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="126" y="730" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="129" y="733" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="200" y="766" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Metrics Ingest</text>
+<rect x="526" y="733" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="526" y="730" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="529" y="733" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="766" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Log Index</text>
+<rect x="926" y="733" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="926" y="730" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="929" y="733" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="1000" y="766" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Trace Sampler</text>
+<rect x="121" y="953" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="121" y="950" width="158" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="124" y="953" width="152" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="200" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">TSDB Blocks</text>
+<rect x="521" y="953" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="521" y="950" width="158" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="524" y="953" width="152" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
+<rect x="926" y="953" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="926" y="950" width="148" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<rect x="929" y="953" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="1000" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
+<rect x="526" y="1173" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="526" y="1170" width="148" height="62" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
+<rect x="529" y="1173" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="1206" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#7c2d12">Kafka</text>
+<rect x="126" y="1393" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="126" y="1390" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="129" y="1393" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="200" y="1426" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Rollup &amp; Downsample</text>
+<rect x="526" y="1393" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="526" y="1390" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="529" y="1393" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="1426" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Log Fingerprint</text>
+<rect x="926" y="1393" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="926" y="1390" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="929" y="1393" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="1000" y="1426" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Trace Compactor</text>
+<rect x="506" y="1833" width="188" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="506" y="1830" width="188" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+<rect x="509" y="1833" width="182" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="1866" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#064e3b">Grafana + Alertmanager</text>
+<rect x="126" y="1613" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="126" y="1610" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="129" y="1613" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="200" y="1646" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Query Frontend</text>
+<rect x="526" y="1613" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="526" y="1610" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="529" y="1613" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<text x="600" y="1646" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Alert Evaluator</text>
 <defs><marker id="arr-observability-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker><marker id="arrEm-observability-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#10b981"/></marker></defs>
 </svg>

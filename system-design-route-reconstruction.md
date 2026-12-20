@@ -176,6 +176,23 @@ trip:{trip_id}:live        -> last N pings for online deviation scoring
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Batch script loading trip pings from files, simple cleaning and threshold map matching, no consensus learning. | ~$250 |
+| **1,001 – 100,000 req/s** | Kafka ping ingest, Spark cleaning, OSRM pool map match, confidence gating, H3 consensus dataset, deviation scorer. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Streaming cleaning for live trips, sharded OSRM pools, H3 HMM training pipeline, Redis consensus cache, Delta Lake storage. | ~$60K |
+| **1,000,000+ req/s** | Regional map-match cells, incremental HMM updates, GPU batch inference, live anomaly alerts, multi-region object store. | ~$300K |
+
+### Optimize Further
+
+- Downsample pings before OSRM matching and reuse cached matches for repeated OD pairs.
+- Run heavy consensus training offline.
+- Cache hot OD pairs in Redis.
+
 ## Key Techniques & Patterns
 
 - **Joint anomaly scoring**: weighted combination of kinematic + spatial features per ping — no single rule suffices

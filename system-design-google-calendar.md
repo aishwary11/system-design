@@ -176,6 +176,23 @@ CREATE INDEX idx_busy ON events (calendar_id, start_utc, end_utc)
 
 ---
 
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Calendar API with PostgreSQL events and a reminders table, single process, recurrence expanded in memory. | ~$150 |
+| **1,001 – 100,000 req/s** | Split invite, free/busy, reminders, event store. Read replicas, Kafka reminders, notification service. | ~$4K |
+| **100,001 – 1,000,000 req/s** | Shard calendars by owner, cache free/busy windows in Redis, timezone-aware reminder scheduler, sync tokens. | ~$45K |
+| **1,000,000+ req/s** | Regional cells with geo-replicated event logs, operation-log sync, sharded free/busy, edge reminder timers. | ~$250K |
+
+### Optimize Further
+
+- Cache free/busy intervals per calendar and query only affected ranges.
+- Expand recurring events lazily and cache the expanded window.
+- Batch reminders by minute bucket instead of one timer per event.
+
 ## Key Techniques & Patterns
 
 - **RRULE expansion on demand**: never materialize infinite recurrences; expand a window (e.g., 90 days) and cache

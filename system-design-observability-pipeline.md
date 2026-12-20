@@ -384,6 +384,24 @@ A telemetry store is the most sensitive database in most companies: logs contain
 | **Alerting** | Global rule evaluation with per-region burn windows and blast-radius limits |
 | **Governance** | Chargeback per team, anomaly detection on ingest, automatic cardinality quarantine |
 
+
+### Request-Rate Tiers (req/s)
+
+Rough monthly cost for the whole service at each request rate (on-demand list prices, no reserved discounts):
+
+| Load | What changes | Monthly cost (est.) |
+| :--- | :--- | :--- |
+| **1 – 1,000 req/s** | Single collector with Prometheus/Loki/Jaeger-style stores on one VM, static retention, basic dashboards. | ~$200 |
+| **1,001 – 100,000 req/s** | OTel collector gateway, signal router, metrics/log/trace ingest services, object-store backends, Kafka buffer, rollup workers. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Sharded TSDB ingesters, tail sampling, log fingerprinting, object-store compaction, query frontends, retention tiers. | ~$80K |
+| **1,000,000+ req/s** | Cell-based collectors per region, cross-region object stores, cardinality governors, sampled traces, federated queries. | ~$450K |
+
+### Optimize Further
+
+- Filter and sample at the collector before sending over the network.
+- Store log bodies in object storage and index only low-cardinality fields.
+- Downsample metrics aggressively to keep long retention cheap.
+
 ## Key Techniques & Patterns
 
 | Technique | Description | Used In |
