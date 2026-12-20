@@ -4,7 +4,11 @@
   "meta": {
     "title": "Redis as AI Infrastructure: The Real-Time Context Layer",
     "output": "redis-ai-context-layer.architecture.html",
-    "quality_profile": "showcase"
+    "quality_profile": "showcase",
+    "viewBox": [
+      1010,
+      720
+    ]
   },
   "components": [
     {

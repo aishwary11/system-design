@@ -72,11 +72,11 @@
       "label": "Experiment Registry",
       "tag": "→ Postgres",
       "pos": [
-        70,
+        62,
         760
       ],
       "size": [
-        148,
+        164,
         62
       ]
     },
@@ -182,11 +182,11 @@
       "type": "backend",
       "label": "SRM & Guardrail Monitor",
       "pos": [
-        970,
+        946,
         990
       ],
       "size": [
-        148,
+        196,
         62
       ]
     },
@@ -301,11 +301,11 @@
           900
         ],
         [
-          940,
+          900,
           900
         ],
         [
-          940,
+          900,
           1021
         ]
       ]

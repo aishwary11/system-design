@@ -58,11 +58,11 @@
       "label": "Subscription Registry",
       "tag": "→ Secrets · → Metrics",
       "pos": [
-        66,
+        50,
         720
       ],
       "size": [
-        148,
+        180,
         62
       ]
     },
@@ -86,11 +86,11 @@
       "label": "Quota & Circuit Svc",
       "tag": "→ Metrics",
       "pos": [
-        66,
+        58,
         1160
       ],
       "size": [
-        148,
+        164,
         62
       ]
     },
@@ -182,11 +182,11 @@
       "type": "backend",
       "label": "Replay / DLQ Workers",
       "pos": [
-        786,
+        774,
         720
       ],
       "size": [
-        148,
+        172,
         62
       ]
     },

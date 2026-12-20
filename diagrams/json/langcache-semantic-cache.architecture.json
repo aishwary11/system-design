@@ -4,7 +4,11 @@
   "meta": {
     "title": "LangCache: Semantic Cache Request Flow",
     "output": "langcache-semantic-cache.architecture.html",
-    "quality_profile": "showcase"
+    "quality_profile": "showcase",
+    "viewBox": [
+      648,
+      1160
+    ]
   },
   "components": [
     {

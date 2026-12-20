@@ -155,11 +155,11 @@
       "type": "backend",
       "label": "Usage Ledger Writer",
       "pos": [
-        486,
+        478,
         1380
       ],
       "size": [
-        148,
+        164,
         62
       ]
     },

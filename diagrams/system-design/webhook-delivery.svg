@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 1500" width="900" role="img" aria-label="Webhook Delivery — System Architecture">
 <title>Webhook Delivery — System Architecture</title>
 <rect x="0.5" y="0.5" width="1339" height="1499" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="43" y="256" width="1274" height="1204" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="7 5"/>
-<rect x="55" y="264" width="200" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-<text x="155" y="278" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">Webhook Delivery Platform</text>
+<rect x="32" y="256" width="1285" height="1204" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="7 5"/>
+<rect x="44" y="264" width="200" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="144" y="278" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#475569">Webhook Delivery Platform</text>
 <path d="M500 132 L500 156 L517 156 L517 266 L501 266 L501 290" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
 <path d="M501 352 L501 500" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
 <path d="M491 562 L491 641 L140 641 L140 720" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
@@ -13,7 +13,7 @@
 <path d="M426 971 L219 971" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
 <path d="M574 981 L786 981" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
 <path d="M860 940 L860 782" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
-<path d="M786 741 L574 741" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrEm-webhook-delivery)"/>
+<path d="M774 741 L574 741" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrEm-webhook-delivery)"/>
 <path d="M500 1002 L500 1160" fill="none" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrEm-webhook-delivery)"/>
 <path d="M480 1002 L480 1081 L140 1081 L140 1160" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
 <path d="M520 1002 L520 1081 L1220 1081 L1220 1160" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-webhook-delivery)"/>
@@ -32,17 +32,17 @@
 <rect x="418" y="500" width="165" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="421" y="503" width="159" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
 <text x="500.5" y="536" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Delivery Router</text>
-<rect x="66" y="723" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="66" y="720" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="69" y="723" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<rect x="50" y="723" width="180" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="50" y="720" width="180" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="53" y="723" width="174" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
 <text x="140" y="756" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Subscription Registry</text>
 <rect x="1146" y="1163" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="1146" y="1160" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="1149" y="1163" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
 <text x="1220" y="1196" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Signing Service</text>
-<rect x="66" y="1163" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="66" y="1160" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="69" y="1163" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<rect x="58" y="1163" width="164" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="58" y="1160" width="164" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="61" y="1163" width="158" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
 <text x="140" y="1196" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Quota &amp; Circuit Svc</text>
 <rect x="61" y="943" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="61" y="940" width="158" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
@@ -68,9 +68,9 @@
 <rect x="786" y="940" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
 <rect x="789" y="943" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
 <text x="860" y="976" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Retry Scheduler</text>
-<rect x="786" y="723" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
-<rect x="786" y="720" width="148" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-<rect x="789" y="723" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
+<rect x="774" y="723" width="172" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
+<rect x="774" y="720" width="172" height="62" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<rect x="777" y="723" width="166" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
 <text x="860" y="756" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#312e81">Replay / DLQ Workers</text>
 <rect x="416" y="1163" width="168" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="416" y="1160" width="168" height="62" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
