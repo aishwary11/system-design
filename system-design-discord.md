@@ -111,7 +111,7 @@ Unlike WhatsApp (1:1 and small groups), Discord rooms (channels in servers) rout
 ### Data Flow
 
 1. Client connects to the **Gateway** (WebSocket) — session state in Redis (session id, subscriptions, cursor)
-2. Message sent → Message Service → Cassandra (partitioned by channel_id + time bucket) → Kafka
+2. Message sent → Message Service → ScyllaDB (partitioned by channel_id + time bucket) → Kafka
 3. Gateway fan-out workers consume Kafka; each worker holds only the sockets on its node
 4. **Hierarchical fan-out**: room → subscribed gateway nodes → local sockets (not member-by-member)
 5. Typing/presence events are **lossy**: dropped under load, no persistence, batched per room
@@ -122,7 +122,7 @@ Unlike WhatsApp (1:1 and small groups), Discord rooms (channels in servers) rout
 | Service | Tech Stack | Database | Pattern |
 | --------- | ------------ | ---------- | ---------- |
 | Gateway | Elixir | Redis (sessions) | WS connection hub |
-| Message Service | Rust/Go | Cassandra | Log storage |
+| Message Service | Rust/Go | ScyllaDB | Log storage |
 | Presence Service | Go | Redis (bitmap sets) | Lossy broadcast |
 | Voice Service (SFU) | C++/Go | none (stateless media) | UDP relay |
 | Permission Service | Go | PostgreSQL | Role evaluation |
@@ -131,7 +131,7 @@ Unlike WhatsApp (1:1 and small groups), Discord rooms (channels in servers) rout
 
 ## Database Design
 
-### Cassandra
+### ScyllaDB
 
 ```
 messages:      PK (channel_id, bucket, message_id) bucket by day
@@ -139,7 +139,7 @@ user_channels: PK (user_id, channel_id)  -> last_read_message_id, settings
 guild_members: PK (guild_id, user_id)    -> roles, joined_at
 ```
 
-**Dated design note.** Discord's 2023 engineering post describes hot partitions in this Cassandra-era schema, a Rust data-service layer that coalesces concurrent reads, and a migration toward ScyllaDB; its 2025 post describes a later cell-based Elasticsearch search index. Label the model above as the Cassandra-era design, not today's full production topology.
+**Dated design note.** Discord migrated message storage from Apache Cassandra to ScyllaDB in 2022 and described the work in its 2023 engineering post: a Rust data-service layer coalesces concurrent reads, and the schema stays Cassandra-compatible. Its 2025 post describes a later cell-based Elasticsearch search index. Treat node counts and latency figures here as illustrative, not today's full production topology.
 
 ### Redis
 
@@ -156,8 +156,8 @@ channel:{channel_id}:typing -> SET with 8s TTLs (lossy, no persistence)
 | Tier | Users | Infrastructure | Monthly Cost |
 | ------ | ------- | -------------- | ------------- |
 | 1K-10K | 10K | 2 gateway + PostgreSQL + Redis | $400 |
-| 10K-1M | 1M | 8 gateway + Cassandra 3 + Redis + Kafka + SFU pool | $8,000 |
-| 1M-10M+ | 10M+ | 60 gateway + Cassandra 12 + Redis cluster + Kafka + 100 SFU | $120,000 |
+| 10K-1M | 1M | 8 gateway + ScyllaDB 3 + Redis + Kafka + SFU pool | $8,000 |
+| 1M-10M+ | 10M+ | 60 gateway + ScyllaDB 12 + Redis cluster + Kafka + 100 SFU | $120,000 |
 
 ---
 
@@ -168,8 +168,8 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 | Load | What changes | Monthly cost (est.) |
 | :--- | :--- | :--- |
 | **1 – 1,000 req/s** | Single WebSocket gateway and node process with PostgreSQL; direct fan-out to local sockets; files in S3. | ~$300 |
-| **1,001 – 100,000 req/s** | Stateless WebSocket gateways, Redis sessions, Cassandra messages, Kafka fan-out, push workers, single-region voice SFU. | ~$8K |
-| **100,001 – 1,000,000 req/s** | Hierarchical gateway fan-out by room, Cassandra time buckets, regional voice SFUs, batched presence, media CDN. | ~$80K |
+| **1,001 – 100,000 req/s** | Stateless WebSocket gateways, Redis sessions, ScyllaDB messages, Kafka fan-out, push workers, single-region voice SFU. | ~$8K |
+| **100,001 – 1,000,000 req/s** | Hierarchical gateway fan-out by room, ScyllaDB time buckets, regional voice SFUs, batched presence, media CDN. | ~$80K |
 | **1,000,000+ req/s** | Cell-based gateways by guild/region, local socket registries, cross-region voice failover, event-sourced permissions, cold archive. | ~$450K |
 
 ### Optimize Further
@@ -195,7 +195,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 
 1. **Stateful gateway over stateless LB**: sticky WS sessions with session store; resumable, cheaper than re-handshake storms
 2. **Separate voice plane**: UDP media never touches chat infra (different failure domains, latency budgets)
-3. **Cassandra bucketed by time**: message history reads are range scans; writes append
+3. **ScyllaDB bucketed by time**: message history reads are range scans; writes append
 4. **Elixir/BEAM for gateway**: millions of cheap lightweight processes per node
 5. **Presence as bitmaps, batched**: presence for a 1M-member server must cost ~nothing when idle
 
@@ -218,7 +218,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 | Component | Configuration | Monthly Cost |
 | ----------- | -------------- | ------------- |
 | Gateway (12) | c7g.4xlarge | $4,500 |
-| Cassandra (6) | i4i.2xlarge | $3,000 |
+| ScyllaDB (6) | i4i.2xlarge | $3,000 |
 | Kafka (3) | m7g.large | $900 |
 | Redis cluster | cache.r7g.large ×6 | $1,200 |
 | SFU pool (20) | c7g.2xlarge | $1,600 |

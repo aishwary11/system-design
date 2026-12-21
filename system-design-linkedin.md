@@ -103,7 +103,7 @@ Professional networking platform with job matching, feed, messaging, learning, a
 
 ### Architecture Diagram
 
-![Linkedin — System Architecture](diagrams/system-design/linkedin.svg)
+![LinkedIn — System Architecture](diagrams/system-design/linkedin.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/linkedin.architecture.html) · pan/zoom · search · dark/light · export
 
@@ -113,7 +113,7 @@ Professional networking platform with job matching, feed, messaging, learning, a
 ### Data Flow
 
 1. User posts update through the API Gateway - Feed Service fans out to connections feeds
-2. Connection suggestions: Neo4j graph traversal (2nd-degree)
+2. Connection suggestions: LIquid graph traversal (2nd-degree)
 3. Job matching: ML model matches profile to job postings
 4. Feed ranking: ML sorts by relevance, recency, engagement
 5. InMail: messaging via WebSocket (read receipts, typing)
@@ -126,7 +126,7 @@ How the system is decomposed into independently deployed services:
 | Service | Tech Stack | Database | Pattern |
 | --------- | ------------ | ---------- | ---------- |
 | Feed Service | Node.js | Redis + Cassandra | Fan-out on Read |
-| Connection Service | Go | Neo4j | Graph Traversal |
+| Connection Service | Go | LIquid | Graph Traversal |
 | Job Service | Java Spring Boot | PostgreSQL + ES | Saga + CQRS |
 | Messaging Service | Elixir/Phoenix | Cassandra | WebSocket |
 | Search Service | Go | Elasticsearch | BM25 + ML |
@@ -230,7 +230,7 @@ How the architecture grows from MVP to global scale:
 | ------ | ------- | --------------- | ------------- |
 | 1K-10K | 10K | 2 Node.js + PG + Redis | $300 |
 | 10K-1M | 1M | 10 app + PG cluster + Redis + ES | $15,000 |
-| 1M-10M+ | 10M+ | 50+ app + sharded PG + Cassandra + Neo4j | $500,000 |
+| 1M-10M+ | 10M+ | 50+ app + sharded PG + Cassandra + LIquid | $500,000 |
 
 ---
 
@@ -240,7 +240,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 
 | Load | What changes | Monthly cost (est.) |
 | :--- | :--- | :--- |
-| **1 – 1,000 req/s** | Monolith with PostgreSQL, Neo4j for the graph, feed assembled on read, job search through database queries. | ~$400 |
+| **1 – 1,000 req/s** | Monolith with PostgreSQL, LIquid for the graph, feed assembled on read, job search through database queries. | ~$400 |
 | **1,001 – 100,000 req/s** | Split feed, graph, job, messaging, search and profile. Kafka events, Elasticsearch, Redis feed cache, read replicas. | ~$12K |
 | **100,001 – 1,000,000 req/s** | Feed ranking service, graph shards, batch job matching, InMail over WebSocket, notification fan-out, data lake. | ~$110K |
 | **1,000,000+ req/s** | Cell-based member shards, distributed graph queries, real-time feature store, ML ranking, multi-region feed caches. | ~$600K |
@@ -258,7 +258,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 - **Redis Caching**: Hot profiles cached, LRU eviction
 - **SOLID Principles**: Each microservice owns its domain
 - **CAP Theorem**: CP for connections, AP for feed
-- **Graph Database (Neo4j)**: 2nd-degree connections
+- **Graph Database (LIquid)**: 2nd-degree connections (LIquid is LinkedIn's in-memory graph database; Neo4j is a common open-source alternative)
 - **Event-Driven Architecture**: Kafka events for feed updates
 - **CQRS**: Separate read/write paths
 
@@ -269,7 +269,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 ## Key Design Decisions
 
 1. **Fan-out on Read vs Write**: Read for regular users, Write for influencers
-2. **Neo4j vs PostgreSQL**: Neo4j for complex graph traversals
+2. **LIquid vs PostgreSQL**: LIquid for complex graph traversals
 3. **Cassandra for Messages**: Write-heavy, time-series pattern
 4. **Elasticsearch for Jobs**: Full-text search with faceted filtering
 
@@ -281,7 +281,7 @@ What can go wrong in production, and how the system detects and recovers:
 | Failure | Impact | Mitigation |
 | --------- | -------- | ----------- |
 | Redis Cache Failure | Feed slow | Read replica + failover |
-| Neo4j Crash | No graph traversal | Replicated cluster |
+| LIquid Crash | No graph traversal | Replicated cluster |
 | Kafka Broker Down | Events delayed | Multi-broker + RF=3 |
 | ES Cluster Split | Search degraded | Multi-node + replicas |
 | Fan-out Storm | Spike after viral post | Rate limit + async queue |
@@ -297,7 +297,7 @@ Rough monthly cost of running this design for one million users:
 | PostgreSQL | r5.xlarge | $2,000 |
 | Cassandra (6 nodes) | i3.xlarge | $4,300 |
 | Redis (6 nodes) | r5.xlarge | $3,200 |
-| Neo4j (3 nodes) | r5.2xlarge | $3,600 |
+| LIquid cluster (3 nodes) | r5.2xlarge | $3,600 |
 | Elasticsearch (6) | r5.xlarge | $4,300 |
 | Kafka (6 brokers) | m5.xlarge | $2,500 |
 | CDN + LB | CloudFront + ALB | $800 |
@@ -311,7 +311,7 @@ The alternatives considered, and which one won and why:
 | Decision | Option A | Option B | Choice | Why |
 | ---------- | ---------- | ---------- | -------- | ----- |
 | Feed Model | Fan-out on write | Fan-out on read | Hybrid | Write for <1K followers |
-| Graph DB | Neo4j | PostgreSQL | Neo4j | Complex traversals |
+| Graph DB | LIquid | PostgreSQL | LIquid | Complex traversals |
 | Messages | PostgreSQL | Cassandra | Cassandra | Write-heavy, TTL |
 | Search | PG FTS | Elasticsearch | ES | Faceted search + ML |
 | Real-time | Polling | WebSocket | WebSocket | Low latency |

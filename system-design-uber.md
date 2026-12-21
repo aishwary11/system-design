@@ -114,7 +114,7 @@ A ride-hailing platform supporting real-time location tracking, driver matching,
 ### Data Flow
 
 1. Rider enters pickup + destination through the API Gateway, requests ride
-2. Matching Service finds nearest drivers via Redis GEORADIUS (5km)
+2. Matching Service finds nearest drivers via Redis GEOSEARCH (5km)
 3. Fare Service calculates ETA + surge multiplier
 4. Driver accepts - Trip state machine: requested -> in_progress
 5. Location Service ingests GPS from driver every 4s via Kafka
@@ -191,7 +191,7 @@ Matching starts from the pickup cell and expands through `k`-rings until enough 
 GEOADD drivers:locations {lon} {lat} {driver_id}
 
 # Find nearest 5 drivers within 5km
-GEORADIUS drivers:locations {lon} {lat} 5 km ASC COUNT 5 WITHDIST
+GEOSEARCH drivers:locations FROMLONLAT {lon} {lat} BYRADIUS 5 km ASC COUNT 5 WITHDIST
 
 # Driver status
 HSET driver:{driver_id} status "available" car_type "sedan" rating 4.8
@@ -309,7 +309,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 
 ### 2. Driver Matching Algorithm
 
-- Find N nearest available drivers (Redis GEORADIUS)
+- Find N nearest available drivers (Redis GEOSEARCH)
 - Send ride request to nearest driver first
 - If declined/timeout (30s), send to next nearest
 - First driver to accept wins (distributed lock)
@@ -450,9 +450,11 @@ class RideService {
 
   async requestRide(riderId, pickup, dropoff) {
     // Find nearest available drivers within 5km
-    const nearby = await this.r.georadius(
-      'driver:locations', pickup.lon, pickup.lat, 5, 'km', 'WITHDIST', 'ASC'
-    );
+    const nearby = await this.r.sendCommand([
+      'GEOSEARCH', 'driver:locations',
+      'FROMLONLAT', String(pickup.lon), String(pickup.lat),
+      'BYRADIUS', '5', 'km', 'WITHDIST', 'ASC', 'COUNT', '5'
+    ]);
 
     const candidates = [];
     for (const [driverId, dist] of nearby) {

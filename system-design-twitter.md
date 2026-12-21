@@ -104,7 +104,7 @@ A social media platform supporting tweet posting, following, personalized timeli
 
 ### Architecture Diagram
 
-![Twitter — System Architecture](diagrams/system-design/twitter.svg)
+![Twitter / X — System Architecture](diagrams/system-design/twitter.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/twitter.architecture.html) · pan/zoom · search · dark/light · export
 

@@ -57,7 +57,7 @@
       "id": "s1",
       "type": "backend",
       "label": "Message Service",
-      "sublabel": "Cassandra + Kafka",
+      "sublabel": "ScyllaDB + Kafka",
       "pos": [
         40,
         470
@@ -84,7 +84,7 @@
     {
       "id": "st1",
       "type": "database",
-      "label": "Cassandra",
+      "label": "ScyllaDB",
       "sublabel": "messages",
       "pos": [
         40,

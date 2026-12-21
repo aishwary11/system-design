@@ -57,7 +57,7 @@
       "id": "s1",
       "type": "backend",
       "label": "Matching Service",
-      "sublabel": "Redis GEORADIUS",
+      "sublabel": "Redis GEOSEARCH",
       "pos": [
         244,
         470

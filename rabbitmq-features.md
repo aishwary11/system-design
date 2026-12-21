@@ -197,19 +197,28 @@ Quorum queues trade throughput for safety (majority fsync per op) — right defa
 
 ## 8. Delayed Messages & Scheduled Jobs
 
-Two native mechanisms (the delayed-job-scheduler doc's patterns, in RabbitMQ dialect):
+RabbitMQ 4.4+ supports delayed messages natively in quorum queues; TTL+DLX still works for older brokers or fixed retry waits.
 
-```bash
-# 1) TTL + DLX = delayed queue (dead-letter on expiry = "fire now")
-rabbitmqadmin declare queue name=retry.30s arguments='{"x-message-ttl":30000,"x-dead-letter-exchange":"orders","x-dead-letter-routing-key":"order.eu.created"}'
-
-# 2) rabbitmq_delayed_message_exchange plugin: delay at exchange level
-rabbitmqadmin declare exchange name=delayed type=x-delayed-message \
-  arguments='{"x-delayed-type":"direct"}'
-# publish with header x-delay=30000; exchange holds and releases after 30s
+```python
+# 1) Native delay (RabbitMQ 4.4+): set an absolute delivery time in Unix ms
+import time, pika
+channel.basic_publish(
+    exchange="", routing_key="reminders", body=b"check order",
+    properties=pika.BasicProperties(
+        delivery_mode=2,
+        headers={"x-opt-delivery-time": int((time.time() + 30) * 1000)},
+    ),
+)
 ```
 
-Caveats: TTL+DLX delays only work head-of-line (one TTL per queue) — use it for uniform retry waits; the plugin handles per-message delays up to ~2³²−1 ms. Reminder/notification systems (`system-design-notification-system.md`) use exactly this shape.
+AMQP 0-9-1 clients set `x-opt-delivery-time` as a `long` header. AMQP 1.0 clients set it as a timestamp annotation. The quorum queue routes and replicates the message at once, and consumers see it only at that time. No plugin or extra queue argument is needed.
+
+```bash
+# 2) TTL + DLX (any 4.x): delayed retry queue (dead-letter on expiry = "fire now")
+rabbitmqadmin declare queue name=retry.30s arguments='{"x-message-ttl":30000,"x-dead-letter-exchange":"orders","x-dead-letter-routing-key":"order.eu.created"}'
+```
+
+Caveats: TTL+DLX delays only work head-of-line (one TTL per queue) — use it for uniform retry waits. The old `rabbitmq_delayed_message_exchange` plugin (`x-delayed-message`) is no longer maintained and depends on Mnesia, which RabbitMQ 4.3 removed; do not use it for new designs. Delayed messages count toward quorum-queue length limits. Reminder/notification systems (`system-design-notification-system.md`) use this shape.
 
 ---
 

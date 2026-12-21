@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Linkedin — System Architecture",
+    "title": "LinkedIn — System Architecture",
     "output": "linkedin.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [
@@ -43,7 +43,7 @@
       "id": "s0",
       "type": "backend",
       "label": "Graph Service",
-      "sublabel": "Neo4j 2nd-degree",
+      "sublabel": "LIquid 2nd-degree",
       "pos": [
         40,
         470
@@ -98,7 +98,7 @@
     {
       "id": "st0",
       "type": "database",
-      "label": "Neo4j",
+      "label": "LIquid",
       "sublabel": "graph",
       "pos": [
         40,

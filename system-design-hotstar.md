@@ -4,14 +4,14 @@
 
 <sub>STREAMING & MEDIA</sub>
 
-# System Design: Hotstar (Live Streaming Platform)
+# System Design: JioHotstar (Live Streaming Platform)
 
 <sub>16 SECTIONS · 12 MIN READ · 1 DIAGRAM · 4 EXAMPLES</sub>
 
 </div>
 
 > [!TIP]
-> **THE PROBLEM** — Hotstar (now Disney+ Hotstar) is a large-scale video streaming platform supporting live sports (cricket, football), entertainment shows, and Video-on-Demand (VOD).
+> **THE PROBLEM** — JioHotstar (formerly Hotstar and Disney+ Hotstar) is a large-scale video streaming platform supporting live sports (cricket, football), entertainment shows, and Video-on-Demand (VOD).
 
 ## Start here (plain English)
 
@@ -65,7 +65,7 @@
 
 ## Overview
 
-Hotstar (now Disney+ Hotstar) is a large-scale video streaming platform supporting live sports (cricket, football), entertainment shows, and Video-on-Demand (VOD). It must handle massive concurrent live viewership (e.g., 25M+ for IPL matches), adaptive bitrate streaming, low-latency live delivery, and personalized content recommendations.
+JioHotstar (formerly Hotstar and Disney+ Hotstar) is a large-scale video streaming platform supporting live sports (cricket, football), entertainment shows, and Video-on-Demand (VOD). It must handle massive concurrent live viewership (e.g., 25M+ for IPL matches), adaptive bitrate streaming, low-latency live delivery, and personalized content recommendations.
 
 ### Key Numbers
 
@@ -104,7 +104,7 @@ Hotstar (now Disney+ Hotstar) is a large-scale video streaming platform supporti
 
 ### Architecture Diagram
 
-![Hotstar — System Architecture](diagrams/system-design/hotstar.svg)
+![JioHotstar — System Architecture](diagrams/system-design/hotstar.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/hotstar.architecture.html) · pan/zoom · search · dark/light · export
 

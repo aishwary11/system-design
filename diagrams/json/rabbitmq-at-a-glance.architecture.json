@@ -56,7 +56,7 @@
     {
       "id": "svc2",
       "type": "backend",
-      "label": "Delayed Exchange",
+      "label": "Delayed Messages",
       "pos": [
         686,
         322
@@ -65,7 +65,7 @@
         190,
         62
       ],
-      "sublabel": "x-delayed-message"
+      "sublabel": "x-opt-delivery-time"
     },
     {
       "id": "store0",

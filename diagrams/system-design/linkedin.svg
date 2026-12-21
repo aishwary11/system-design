@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1170" width="900" role="img" aria-label="Linkedin — System Architecture">
-<title>Linkedin — System Architecture</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1170" width="900" role="img" aria-label="LinkedIn — System Architecture">
+<title>LinkedIn — System Architecture</title>
 <rect x="0.5" y="0.5" width="1059" height="1169" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 <rect x="22" y="236" width="956" height="904" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="7 5"/>
 <rect x="34" y="244" width="77.6" height="20" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
@@ -41,7 +41,7 @@
 <rect x="40" y="663" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="40" y="660" width="200" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
 <rect x="43" y="663" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="140" y="696" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Neo4j</text>
+<text x="140" y="696" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">LIquid</text>
 <rect x="280" y="663" width="200" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="280" y="660" width="200" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
 <rect x="283" y="663" width="194" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
