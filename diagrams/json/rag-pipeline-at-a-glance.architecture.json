@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "RAG Pipeline at a Glance",
+    "output": "rag-pipeline-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "inputs",
+      "type": "external",
+      "label": "Sources + Question",
+      "sublabel": "docs · tables · query",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "parse",
+      "type": "backend",
+      "label": "Load + Parse",
+      "sublabel": "PDF · HTML · OCR",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "rewrite",
+      "type": "backend",
+      "label": "Query Rewrite",
+      "sublabel": "expand · HyDE",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "label": "Context Pack",
+      "sublabel": "top 4 to 8 + IDs",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "chunk",
+      "type": "backend",
+      "label": "Chunk + Clean",
+      "sublabel": "300 to 1000 tokens",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "retrieve",
+      "type": "database",
+      "label": "Hybrid Retrieve",
+      "sublabel": "vector + BM25",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "generate",
+      "type": "backend",
+      "label": "LLM Generate",
+      "sublabel": "answer from context",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Embed + Index",
+      "sublabel": "vectors + keyword",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "rerank",
+      "type": "backend",
+      "label": "Cross-Encoder",
+      "sublabel": "rerank shortlist",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "citations",
+      "type": "backend",
+      "label": "Citations",
+      "sublabel": "chunk IDs · pages",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "answer",
+      "type": "backend",
+      "label": "Grounded Answer",
+      "sublabel": "or not found",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "RAG Pipeline",
+      "wraps": [
+        "parse",
+        "rewrite",
+        "context",
+        "chunk",
+        "retrieve",
+        "generate",
+        "index",
+        "rerank",
+        "citations",
+        "answer"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "inputs",
+      "to": "parse",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "inputs",
+      "to": "rewrite",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "inputs",
+      "to": "context",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "parse",
+      "to": "chunk",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "rewrite",
+      "to": "retrieve",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "context",
+      "to": "generate",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "chunk",
+      "to": "index",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "retrieve",
+      "to": "rerank",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "generate",
+      "to": "citations",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "index",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "rerank",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "citations",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Agent Loop and Types at a Glance",
+    "output": "agent-types-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "goal",
+      "type": "external",
+      "label": "User Goal",
+      "sublabel": "chat · task · event",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "harness",
+      "type": "backend",
+      "label": "Harness",
+      "sublabel": "prompt · tools · policy",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "loop",
+      "type": "backend",
+      "label": "Model Loop",
+      "sublabel": "plan → act → observe",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "executor",
+      "type": "backend",
+      "label": "Tool Executor",
+      "sublabel": "API · code · search",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "label": "Context Builder",
+      "sublabel": "history · memory · RAG",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "guardrails",
+      "type": "backend",
+      "label": "Guardrails",
+      "sublabel": "schema · budget · policy",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "approval",
+      "type": "backend",
+      "label": "Approval Gate",
+      "sublabel": "human-in-the-loop",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "coding",
+      "type": "backend",
+      "label": "Coding Agent",
+      "sublabel": "repo · tests · diff",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "computer",
+      "type": "backend",
+      "label": "Computer-Use Agent",
+      "sublabel": "screen · click · type",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "research",
+      "type": "backend",
+      "label": "Research · Voice",
+      "sublabel": "search · cite · speech",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "result",
+      "type": "backend",
+      "label": "Verified Action",
+      "sublabel": "trace · cost · result",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Agent Harness and Types",
+      "wraps": [
+        "harness",
+        "loop",
+        "executor",
+        "context",
+        "guardrails",
+        "approval",
+        "coding",
+        "computer",
+        "research",
+        "result"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "goal",
+      "to": "harness",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "goal",
+      "to": "loop",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "goal",
+      "to": "executor",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "harness",
+      "to": "context",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "loop",
+      "to": "guardrails",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "executor",
+      "to": "approval",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "context",
+      "to": "coding",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "guardrails",
+      "to": "computer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "approval",
+      "to": "research",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "coding",
+      "to": "result",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "computer",
+      "to": "result",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "research",
+      "to": "result",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

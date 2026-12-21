@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Types of Eval at a Glance",
+    "output": "eval-types-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "cases",
+      "type": "external",
+      "label": "Eval Cases",
+      "sublabel": "golden set · traces",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "code",
+      "type": "backend",
+      "label": "Code Checks",
+      "sublabel": "schema · exact · tools",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "judge",
+      "type": "backend",
+      "label": "LLM-as-Judge",
+      "sublabel": "rubric · pairwise",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "human",
+      "type": "backend",
+      "label": "Human Review",
+      "sublabel": "ground truth · appeals",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "ret",
+      "type": "database",
+      "label": "Retrieval Metrics",
+      "sublabel": "recall@k · nDCG",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "ans",
+      "type": "database",
+      "label": "Answer Metrics",
+      "sublabel": "faithful · relevant",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "database",
+      "label": "Agent Metrics",
+      "sublabel": "tool use · steps",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "messagebus",
+      "label": "Eval Gate",
+      "sublabel": "CI + production",
+      "pos": [
+        395,
+        902
+      ],
+      "size": [
+        170,
+        62
+      ]
+    },
+    {
+      "id": "reg",
+      "type": "backend",
+      "label": "Regression CI",
+      "sublabel": "golden set suite",
+      "pos": [
+        85,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "mon",
+      "type": "backend",
+      "label": "Prod Monitors",
+      "sublabel": "drift · feedback",
+      "pos": [
+        385,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "red",
+      "type": "backend",
+      "label": "Red Team",
+      "sublabel": "injection · jailbreak",
+      "pos": [
+        686,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Evaluation Stack",
+      "wraps": [
+        "code",
+        "judge",
+        "human",
+        "ret",
+        "ans",
+        "agent",
+        "gate",
+        "reg",
+        "mon",
+        "red"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "cases",
+      "to": "code",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "cases",
+      "to": "judge",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "cases",
+      "to": "human",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "code",
+      "to": "ret",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "judge",
+      "to": "ans",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "human",
+      "to": "agent",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "ret",
+      "to": "gate",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "ans",
+      "to": "gate",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "agent",
+      "to": "gate",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "gate",
+      "to": "reg",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "gate",
+      "to": "mon",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "gate",
+      "to": "red",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

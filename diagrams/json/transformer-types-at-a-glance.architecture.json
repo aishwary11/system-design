@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Transformer Types at a Glance",
+    "output": "transformer-types-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1594
+    ]
+  },
+  "components": [
+    {
+      "id": "task",
+      "type": "external",
+      "label": "Task + Data",
+      "sublabel": "text · code · audio",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "enc",
+      "type": "backend",
+      "label": "Encoder-only",
+      "sublabel": "bidirectional · MLM",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "dec",
+      "type": "backend",
+      "label": "Decoder-only",
+      "sublabel": "causal · next token",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "ed",
+      "type": "backend",
+      "label": "Encoder-Decoder",
+      "sublabel": "cross-attention",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "bert",
+      "type": "database",
+      "label": "BERT · RoBERTa",
+      "sublabel": "classify · rerank",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "gpt",
+      "type": "database",
+      "label": "GPT · Llama",
+      "sublabel": "chat · tools · code",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "t5",
+      "type": "database",
+      "label": "T5 · Whisper",
+      "sublabel": "translate · speech",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "bi",
+      "type": "backend",
+      "label": "Bidirectional",
+      "sublabel": "sees all tokens",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "mask",
+      "type": "backend",
+      "label": "Causal Mask",
+      "sublabel": "sees past only",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "cross",
+      "type": "backend",
+      "label": "Cross-Attention",
+      "sublabel": "reads encoder output",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "embed",
+      "type": "backend",
+      "label": "Embedding Models",
+      "sublabel": "E5 · BGE · Cohere",
+      "pos": [
+        85,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "Agent LLMs",
+      "sublabel": "reason · tools",
+      "pos": [
+        385,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "seq2seq",
+      "type": "backend",
+      "label": "Seq2Seq Tasks",
+      "sublabel": "summary · speech",
+      "pos": [
+        686,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "blocks",
+      "type": "backend",
+      "label": "Shared Blocks",
+      "sublabel": "attention · RoPE · FFN",
+      "pos": [
+        391,
+        1414
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Transformer Families",
+      "wraps": [
+        "enc",
+        "dec",
+        "ed",
+        "bert",
+        "gpt",
+        "t5",
+        "bi",
+        "mask",
+        "cross",
+        "embed",
+        "agent",
+        "seq2seq",
+        "blocks"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "task",
+      "to": "enc",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "task",
+      "to": "dec",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "task",
+      "to": "ed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "enc",
+      "to": "bert",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "dec",
+      "to": "gpt",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "ed",
+      "to": "t5",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "bert",
+      "to": "bi",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "gpt",
+      "to": "mask",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "t5",
+      "to": "cross",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "bi",
+      "to": "embed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "mask",
+      "to": "agent",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "cross",
+      "to": "seq2seq",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e13",
+      "from": "embed",
+      "to": "blocks",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e14",
+      "from": "agent",
+      "to": "blocks",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e15",
+      "from": "seq2seq",
+      "to": "blocks",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tokenization at a Glance",
+    "output": "tokenization-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "text",
+      "type": "external",
+      "label": "Text Input",
+      "sublabel": "prompt · chat · code",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "bpe",
+      "type": "backend",
+      "label": "Byte-level BPE",
+      "sublabel": "GPT · Llama 3 · Qwen",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "wordpiece",
+      "type": "backend",
+      "label": "WordPiece",
+      "sublabel": "BERT · DistilBERT",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "unigram",
+      "type": "backend",
+      "label": "Unigram · SP",
+      "sublabel": "T5 · multilingual",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "vocab",
+      "type": "database",
+      "label": "Vocabulary",
+      "sublabel": "size 30K to 256K",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "ids",
+      "type": "database",
+      "label": "Token IDs",
+      "sublabel": "one integer each",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "template",
+      "type": "database",
+      "label": "Chat Template",
+      "sublabel": "special tokens",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "label": "Context Window",
+      "sublabel": "input + output",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "merges",
+      "type": "backend",
+      "label": "BPE Merges",
+      "sublabel": "learned pairs",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "decode",
+      "type": "backend",
+      "label": "Decoding",
+      "sublabel": "IDs to text",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "embed",
+      "type": "backend",
+      "label": "Embedding Layer",
+      "sublabel": "token ID to vector",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Tokenization Stack",
+      "wraps": [
+        "bpe",
+        "wordpiece",
+        "unigram",
+        "vocab",
+        "ids",
+        "template",
+        "context",
+        "merges",
+        "decode",
+        "embed"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "text",
+      "to": "bpe",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "text",
+      "to": "wordpiece",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "text",
+      "to": "unigram",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "bpe",
+      "to": "vocab",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "wordpiece",
+      "to": "ids",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "unigram",
+      "to": "template",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "vocab",
+      "to": "context",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "ids",
+      "to": "merges",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "template",
+      "to": "decode",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "context",
+      "to": "embed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "merges",
+      "to": "embed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "decode",
+      "to": "embed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

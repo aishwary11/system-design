@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI, LLM and Agents at a Glance",
+    "output": "ai-all-in-one-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1594
+    ]
+  },
+  "components": [
+    {
+      "id": "clients",
+      "type": "external",
+      "label": "User / App",
+      "sublabel": "chat · batch · jobs",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "lc",
+      "type": "cloud",
+      "label": "LangChain Core",
+      "sublabel": "create_agent · middleware",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "lg",
+      "type": "cloud",
+      "label": "LangGraph Runtime",
+      "sublabel": "state · checkpoints",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "da",
+      "type": "cloud",
+      "label": "Deep Agents",
+      "sublabel": "plan · files · subagents",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "loop",
+      "type": "backend",
+      "label": "Agent Loop",
+      "sublabel": "ReAct · tool calls",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "backend",
+      "label": "Guardrails",
+      "sublabel": "input · tool · output",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "mcp",
+      "type": "backend",
+      "label": "MCP / A2A",
+      "sublabel": "tools · peer agents",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "token",
+      "type": "backend",
+      "label": "Tokenization",
+      "sublabel": "BPE · WordPiece · IDs",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "transformer",
+      "type": "backend",
+      "label": "Transformer LLM",
+      "sublabel": "encoder · decoder · MoE",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "data",
+      "type": "database",
+      "label": "Tools + Data",
+      "sublabel": "DB · files · APIs",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "database",
+      "label": "LLM APIs",
+      "sublabel": "hosted · self-hosted",
+      "pos": [
+        85,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "trace",
+      "type": "messagebus",
+      "label": "Trace Events",
+      "sublabel": "OTel GenAI",
+      "pos": [
+        395,
+        1158
+      ],
+      "size": [
+        170,
+        62
+      ]
+    },
+    {
+      "id": "rag",
+      "type": "database",
+      "label": "RAG Pipeline",
+      "sublabel": "parse · retrieve · rerank",
+      "pos": [
+        686,
+        1158
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "backend",
+      "label": "Evals / Judge",
+      "sublabel": "golden set · CI",
+      "pos": [
+        85,
+        1414
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "obs",
+      "type": "backend",
+      "label": "LangSmith / Langfuse",
+      "sublabel": "traces · scores",
+      "pos": [
+        385,
+        1414
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "hitl",
+      "type": "backend",
+      "label": "Human-in-the-Loop",
+      "sublabel": "approve · edit · resume",
+      "pos": [
+        686,
+        1414
+      ],
+      "size": [
+        190,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "AI, LLM and Agent Stack",
+      "wraps": [
+        "lc",
+        "lg",
+        "da",
+        "loop",
+        "guard",
+        "mcp",
+        "token",
+        "transformer",
+        "data",
+        "llm",
+        "trace",
+        "rag",
+        "eval",
+        "obs",
+        "hitl"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "clients",
+      "to": "lc",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "clients",
+      "to": "lg",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "clients",
+      "to": "da",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "lc",
+      "to": "loop",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "lg",
+      "to": "guard",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "da",
+      "to": "mcp",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "loop",
+      "to": "token",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "guard",
+      "to": "transformer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "mcp",
+      "to": "data",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "token",
+      "to": "transformer",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e11",
+      "from": "transformer",
+      "to": "llm",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "data",
+      "to": "rag",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e13",
+      "from": "llm",
+      "to": "trace",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e14",
+      "from": "rag",
+      "to": "trace",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "e15",
+      "from": "trace",
+      "to": "eval",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e16",
+      "from": "trace",
+      "to": "obs",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e17",
+      "from": "trace",
+      "to": "hitl",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Fine-Tuning and Alignment at a Glance",
+    "output": "fine-tuning-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "base",
+      "type": "external",
+      "label": "Base Model + Data",
+      "sublabel": "pairs · preferences",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "sft",
+      "type": "backend",
+      "label": "SFT",
+      "sublabel": "instruction to answer",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "rlhf",
+      "type": "backend",
+      "label": "RLHF",
+      "sublabel": "human preferences",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "dpo",
+      "type": "backend",
+      "label": "DPO · ORPO",
+      "sublabel": "preference pairs",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "lora",
+      "type": "backend",
+      "label": "LoRA · QLoRA",
+      "sublabel": "train small adapters",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "reward",
+      "type": "backend",
+      "label": "Reward Model",
+      "sublabel": "score answers",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "rlvr",
+      "type": "backend",
+      "label": "RLVR · GRPO",
+      "sublabel": "verifiable rewards",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "serve",
+      "type": "backend",
+      "label": "Merge · Serve",
+      "sublabel": "adapter or weights",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "ppo",
+      "type": "backend",
+      "label": "PPO + KL",
+      "sublabel": "optimize the policy",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "backend",
+      "label": "Eval vs Base",
+      "sublabel": "task + safety suite",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Aligned Small Model",
+      "sublabel": "eval before release",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Fine-Tuning and Alignment Stack",
+      "wraps": [
+        "sft",
+        "rlhf",
+        "dpo",
+        "lora",
+        "reward",
+        "rlvr",
+        "serve",
+        "ppo",
+        "eval",
+        "model"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "base",
+      "to": "sft",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "base",
+      "to": "rlhf",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "base",
+      "to": "dpo",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "sft",
+      "to": "lora",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "rlhf",
+      "to": "reward",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "dpo",
+      "to": "rlvr",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "lora",
+      "to": "serve",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "reward",
+      "to": "ppo",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "rlvr",
+      "to": "eval",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "serve",
+      "to": "model",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "ppo",
+      "to": "model",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "eval",
+      "to": "model",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 # System Design & Technology Guides
 
-<sub>60 SYSTEM DESIGNS · 19 GUIDES · 96 DIAGRAMS (91 INTERACTIVE) · 60 ALGORITHMS · 30-DAY ROADMAP</sub>
+<sub>60 SYSTEM DESIGNS · 20 GUIDES · 108 DIAGRAMS (103 INTERACTIVE) · 60 ALGORITHMS · 30-DAY ROADMAP</sub>
 
 </div>
 
@@ -56,9 +56,9 @@ The industry concept map — the named technique behind each design (Uber's H3, 
 | Surface | What you get | Start |
 | :--- | :--- | :--- |
 | **60 system designs** | Streaming, social, commerce, transport, infrastructure, trust & safety, AI infrastructure and more | [Browse by topic](#system-designs) |
-| **19 guides** | PostgreSQL, Redis, Kafka, MongoDB, Elasticsearch, RabbitMQ, cloud, agentic AI, agent frameworks, concepts, LLD, classic LLD problems, tools, networking, operating systems and more | [Jump to guides](#feature-guides) |
+| **20 guides** | PostgreSQL, Redis, Kafka, MongoDB, Elasticsearch, RabbitMQ, cloud, agentic AI, agent frameworks, the AI all-in-one guide, concepts, LLD, classic LLD problems, tools, networking, operating systems and more | [Jump to guides](#feature-guides) |
 | **Plain-English on-ramp** | Every design opens with a Start-here card; the glossary defines every term | [Learning paths](LEARNING-PATHS.md) |
-| **96 diagrams** | One architecture map per design, plus sequence, lifecycle and anatomy figures where prose alone was doing the work | [Diagram style](#diagrams-archify) |
+| **108 diagrams** | One architecture map per design, plus sequence, lifecycle and anatomy figures where prose alone was doing the work | [Diagram style](#diagrams-archify) |
 | **60 algorithms** | Executable JavaScript — LRU/LFU, consistent hashing, Dijkstra, cuckoo filter, BM25, PageRank, Aho-Corasick and more | [Algorithm library](#algorithms-library) |
 | **41 patterns** | Consistent hashing, virtual shards, CQRS, saga, outbox, circuit breaker, MCP, guardrails, passkeys, cell-based isolation and more | [Techniques](#techniques--patterns) |
 
@@ -291,6 +291,7 @@ The guides cover the technology stack behind the design documents, each with run
 | 17 | <a id="lld-problems-guide"></a> **Classic LLD Problems** | Parking lot, elevator, vending machine, library, ATM and Splitwise — scope, entities, runnable class models, invariants, extension points and failure modes; plus a coverage map for chess, call center, deck, movie booking, ride matching and more | [View](lld-problems.md) |
 | 18 | <a id="tools-guide"></a> **Tools & Technology Selection** | Edge (DNS/CDN/LB/Nginx/HAProxy/Envoy/API gateway/WAF), compute/Kubernetes/serverless, data stores (Postgres/MySQL/Mongo/Cassandra/Dynamo/Redis/ClickHouse/Snowflake/BigQuery/Elastic/Neo4j/vector/S3), caching, Kafka/Rabbit/SQS/SNS/Pulsar/NATS/Temporal, Spark/Flink/Airflow/dbt/Debezium, Prometheus/Grafana/Loki/Jaeger/Tempo/OTel plus profiles/eBPF, Gateway API/IDP, SBOM/SLSA, CI/CD/IaC, AI serving, and a which-tool-when decision table | [View](tools.md) |
 | 19 | <a id="agent-frameworks-guide"></a> **AI Agent Frameworks** | LangChain (runnables & the widest integration catalog), LangGraph (state graphs, checkpointers, interrupts, time travel), Google ADK (sequence/parallel/loop workflow agents, sessions, callbacks, `adk eval`, deploy to Agent Engine), OpenAI Agents SDK (handoffs, input/output guardrails, tracing), CrewAI/AutoGen, LlamaIndex Workflows, Semantic Kernel, MCP adapters per framework, guardrail hooks, durable execution, and the AI tooling map — Langfuse/LangSmith/Phoenix tracing, eval gates (promptfoo, Ragas, DeepEval), gateways (LiteLLM, Portkey), serving (vLLM, SGLang, TGI, Ray Serve/KServe), vector stores, workflow engines, and a canary/auto-rollback deployment pipeline | [View](ai-agent-frameworks.md) |
+| 20 | <a id="ai-all-in-one-guide"></a> **AI, LLM, Gen AI & Agents — All in One** | One path from zero to production: AI/ML/DL/Gen AI/LLM/agent map, maths, classical ML, neural nets, generative models and RL, tokens and tokenization (BPE, WordPiece, Unigram/SentencePiece, byte-level BPE, special tokens, chat templates, context window), embeddings, **embedding models, vector indexes and rerankers** (HNSW, IVF, PQ, hybrid, cross-encoder), attention by hand, transformer block and types (encoder-only, decoder-only, encoder-decoder, MoE, GQA, RoPE and modern variants), KV cache, **LLM caching** (KV, prompt, semantic and response), pre-training and post-training (SFT/RLHF/DPO), **GPU compute, memory and distributed training** (DDP, ZeRO/FSDP, tensor and pipeline parallel), LoRA, QLoRA, quantization and alignment (ORPO, KTO, GRPO, RLVR), inference and reasoning models, multimodal, **types of agents** (tool, coding, computer-use, browser, voice, deep research, multi-agent), **types of search** (keyword/BM25, semantic/vector + ANN, hybrid, rerank, filtered, graph, agentic, fuzzy and multimodal), **types of eval** (code checks, LLM-as-judge, human review, retrieval/answer/trajectory/outcome metrics, CI gates, online monitors, red team), tool calling and ReAct, workflows, memory, RAG, **the RAG pipeline** (parsing, chunking, hybrid retrieval, rerank, context contract), **types of RAG** (naive, advanced, modular, hybrid, RAG-Fusion, HyDE, parent-child, conversational, multi-hop, GraphRAG, RAPTOR, adaptive, corrective, Self-RAG, speculative, multimodal, text-to-SQL, federated, agentic), **beyond RAG** (CAG cache-augmented generation, KAG knowledge-augmented generation, OKF Open Knowledge Format, OAG ontology-augmented generation, PageIndex vectorless RAG), MCP/A2A, guardrails, LangChain `create_agent` + middleware, LangGraph state graphs + checkpointers + interrupts, Deep Agents harness, LangSmith and Langfuse, the wider ecosystem, build order, **model routing and LLM gateways**, serving capacity, monitoring and LLMOps — with 12 diagrams | [View](ai-all-in-one.md) |
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
@@ -352,7 +353,7 @@ Three diagram types are authored, chosen by what the concept needs:
 | :--- | :--- |
 | `diagrams/system-design/` | One architecture diagram per design, plus mechanism figures for the flows prose explains badly |
 | `diagrams/concepts/` | Concept diagrams: sharding, replication, quorum, leftmost-prefix indexing, single-table design, strangler migration |
-| `diagrams/features/` | At-a-glance diagrams for PostgreSQL, Redis, Kafka, MongoDB, Elasticsearch, RabbitMQ, Cloud, Agentic AI, DevOps + the Redis AI-infrastructure set |
+| `diagrams/features/` | At-a-glance diagrams for PostgreSQL, Redis, Kafka, MongoDB, Elasticsearch, RabbitMQ, Cloud, Agentic AI, DevOps, the AI all-in-one stack, search types, eval types, RAG and knowledge delivery types, tokenization types, transformer types, embedding and vector search, LLM caching, fine-tuning and alignment, the RAG pipeline, agent loop and types, LLM gateway + the Redis AI-infrastructure set |
 | `diagrams/template.html` | Reference architecture template (below) |
 | `diagrams/json/` | Editable specs — the source of truth for regeneration |
 

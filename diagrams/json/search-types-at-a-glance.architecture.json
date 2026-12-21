@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Types of Search at a Glance",
+    "output": "search-types-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "query",
+      "type": "external",
+      "label": "User Query",
+      "sublabel": "question or filter",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "kw",
+      "type": "backend",
+      "label": "Keyword Search",
+      "sublabel": "BM25 · exact match",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "sem",
+      "type": "backend",
+      "label": "Semantic Search",
+      "sublabel": "embeddings · cosine",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "graph",
+      "type": "backend",
+      "label": "Graph + Agentic",
+      "sublabel": "relations · multi-hop",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "inv",
+      "type": "database",
+      "label": "Inverted Index",
+      "sublabel": "postings · metadata",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "vec",
+      "type": "database",
+      "label": "Vector Index",
+      "sublabel": "HNSW · IVF · pgvector",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "gstore",
+      "type": "database",
+      "label": "Graph Store",
+      "sublabel": "entities · edges",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "fusion",
+      "type": "messagebus",
+      "label": "Hybrid Fusion",
+      "sublabel": "RRF · cross-encoder",
+      "pos": [
+        395,
+        902
+      ],
+      "size": [
+        170,
+        62
+      ]
+    },
+    {
+      "id": "answer",
+      "type": "backend",
+      "label": "Answer + Sources",
+      "sublabel": "citations · fallback",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Search Stack",
+      "wraps": [
+        "kw",
+        "sem",
+        "graph",
+        "inv",
+        "vec",
+        "gstore",
+        "fusion",
+        "answer"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "query",
+      "to": "kw",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "query",
+      "to": "sem",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "query",
+      "to": "graph",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "kw",
+      "to": "inv",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "sem",
+      "to": "vec",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "graph",
+      "to": "gstore",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "inv",
+      "to": "fusion",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "vec",
+      "to": "fusion",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "gstore",
+      "to": "fusion",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "fusion",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

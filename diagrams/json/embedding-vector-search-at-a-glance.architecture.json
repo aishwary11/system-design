@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Embedding and Vector Search at a Glance",
+    "output": "embedding-vector-search-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "input",
+      "type": "external",
+      "label": "Query + Corpus",
+      "sublabel": "chunks · question",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Embedding Model",
+      "sublabel": "text to vector",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "ann",
+      "type": "database",
+      "label": "ANN Index",
+      "sublabel": "HNSW · IVF · PQ",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "hybrid",
+      "type": "backend",
+      "label": "Hybrid Fusion",
+      "sublabel": "BM25 + vectors · RRF",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "vector",
+      "type": "database",
+      "label": "Vector + Dims",
+      "sublabel": "384 · 768 · 1536",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "similarity",
+      "type": "backend",
+      "label": "Similarity",
+      "sublabel": "cosine · dot product",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "rerank",
+      "type": "backend",
+      "label": "Cross-Encoder",
+      "sublabel": "rerank shortlist",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Vector Store",
+      "sublabel": "pgvector · Qdrant",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "topk",
+      "type": "backend",
+      "label": "Top-k Shortlist",
+      "sublabel": "k = 20 to 50",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "label": "Context Pack",
+      "sublabel": "top 4 to 8 chunks",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "answer",
+      "type": "backend",
+      "label": "Grounded Answer",
+      "sublabel": "chunks + citations",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Embedding and Retrieval Stack",
+      "wraps": [
+        "model",
+        "ann",
+        "hybrid",
+        "vector",
+        "similarity",
+        "rerank",
+        "store",
+        "topk",
+        "context",
+        "answer"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "input",
+      "to": "model",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "input",
+      "to": "ann",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "input",
+      "to": "hybrid",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "model",
+      "to": "vector",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "ann",
+      "to": "similarity",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "hybrid",
+      "to": "rerank",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "vector",
+      "to": "store",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "similarity",
+      "to": "topk",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "rerank",
+      "to": "context",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "store",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "topk",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "context",
+      "to": "answer",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}
