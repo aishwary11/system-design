@@ -260,6 +260,7 @@ function renderPage(index) {
   #clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #8b949e; font-size: 1.1rem; cursor: pointer; }
   #clear:hover { color: #e6edf3; background: #21262d; }
   #clear[hidden] { display: none; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
   .chip { font: inherit; font-size: .85rem; color: #c9d1d9; background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .chip:hover { border-color: #58a6ff; }
@@ -305,22 +306,22 @@ function renderPage(index) {
     <p class="lede">One static index over <b>${fmt(index.docs)} docs</b> — every heading, every glossary term — and <b>${fmt(index.diagrams)} diagrams</b> — every title and label. <b>${fmt(total)}</b> entries, searched entirely in your browser.</p>
   </header>
 
-  <form id="search-form" role="search">
+  <search><form id="search-form">
     <div class="field">
       <input id="q" type="search" name="q" autocomplete="off" spellcheck="false"
              placeholder="Search a design, a section, a term, a service…" aria-label="Search the library">
       <button id="clear" type="button" title="Clear search (Esc)" aria-label="Clear search" hidden>×</button>
     </div>
-  </form>
+  </form></search>
 
-  <div class="chips" role="group" aria-label="Filter results">
+  <fieldset class="chips" aria-label="Filter results">
     <button class="chip" type="button" data-kind="all" aria-pressed="true">All <span class="n">${fmt(itemTotal)}</span></button>
     <button class="chip" type="button" data-kind="design" aria-pressed="false">Designs <span class="n">${fmt(index.designs)}</span></button>
     <button class="chip" type="button" data-kind="guide" aria-pressed="false">Guides <span class="n">${fmt(index.guides)}</span></button>
     <button class="chip" type="button" data-kind="diagram" aria-pressed="false">Diagrams <span class="n">${fmt(index.diagrams)}</span></button>
-  </div>
+  </fieldset>
 
-  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p class="status" id="status" aria-live="polite"></p>
 
   <section class="idle" id="idle">
     <p>Type a topic to jump to the section that covers it — <b>consistent hashing</b>, <b>outbox</b>, <b>Redis Iris</b>, <b>failure modes</b>, <b>idempotency</b>.</p>

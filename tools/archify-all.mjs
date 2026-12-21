@@ -22,6 +22,7 @@ import { join, dirname, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { hoistRuntime } from './hoist-runtime.mjs';
+import { normalizeA11y } from './normalize-a11y.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL = join(homedir(), '.agents', 'skills', 'archify');
@@ -86,10 +87,11 @@ for (const f of files) {
 if (mode === 'deliver' && pass > 0) {
   try {
     hoistRuntime({ selfContained: process.argv.includes('--self-contained') });
+    normalizeA11y();
   } catch (e) {
     fail++;
-    failures.push('hoist-runtime');
-    console.log('ERR   hoist-runtime :: ' + String(e.message).slice(0, 300));
+    failures.push('a11y-normalize');
+    console.log('ERR   a11y-normalize :: ' + String(e.message).slice(0, 300));
   }
 }
 

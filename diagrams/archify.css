@@ -4804,4 +4804,7 @@
       .source-evidence-beacon,
       svg [data-node-id], svg [data-edge-from], svg [data-detail], svg [data-detail-anchor], svg [data-legend-hit], svg { transition: none !important; }
     }
-  
+/* a11y-normalized */
+fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+dialog { margin: 0; padding: 0; inset: auto; }
+dialog.diagram-guide, dialog.semantic-lens { display: block; }
