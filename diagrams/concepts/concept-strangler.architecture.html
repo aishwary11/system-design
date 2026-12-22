@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 2.17.0-dev.1">
-  <title>Strangler Pattern — Incremental Monolith → Microservices Migration Diagram</title>
+  <title>Strangler Pattern — Monolith to Microservices Migration Diagram</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -66,7 +66,7 @@
         <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
       </button>
       <div class="preset-menu" id="preset-menu" role="menu" aria-label="Visual style">
-        <div class="preset-menu-heading" role="presentation"><span>Visual identity</span><span>S cycles</span></div>
+        <div class="preset-menu-heading" role="none"><span>Visual identity</span><span>S cycles</span></div>
         <button class="preset-option" data-preset-value="classic" type="button" role="menuitemradio" aria-checked="false" tabindex="-1">
           <span class="preset-option-swatch classic" aria-hidden="true"></span>
           <span class="preset-option-copy"><strong>Classic</strong><small>Stable technical default</small></span>
@@ -113,11 +113,11 @@
         Export <span class="toolbar-icon toolbar-chevron" aria-hidden="true"></span>
       </button>
       <div class="export-menu" id="export-menu" role="menu" aria-label="Export">
-        <div class="export-menu-header" role="presentation">
+        <div class="export-menu-header" role="none">
           <div><strong>Export diagram</strong><span>Portable, clean outputs</span></div>
           <kbd>E</kbd>
         </div>
-        <fieldset class="export-menu-section" aria-label="Share">
+        <fieldset class="export-menu-section" aria-label="Share"><legend class="sr-only">Share</legend>
           <span class="export-menu-heading" aria-hidden="true">Share</span>
           <button data-format="share-card" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Share Card</strong><small class="hint">1200&times;630 PNG</small></span></button>
           <button data-action="route-share-card" type="button" role="menuitem" tabindex="-1" hidden disabled><span class="export-item-copy"><strong>Route Share Card</strong><small class="hint">1200&times;630 PNG</small></span></button>
@@ -125,13 +125,13 @@
           <button data-action="copy-share-card" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Copy Share Card</strong><small class="hint">PNG to clipboard</small></span></button>
           <button data-action="copy" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>Copy diagram</strong><small class="hint">PNG to clipboard</small></span></button>
         </fieldset>
-        <fieldset class="export-menu-section" aria-label="Raster images">
+        <fieldset class="export-menu-section" aria-label="Raster images"><legend class="sr-only">Raster images</legend>
           <span class="export-menu-heading" aria-hidden="true">Image</span>
           <button data-format="png" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>PNG</strong><small class="hint">Lossless image</small></span></button>
           <button data-format="jpeg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>JPEG</strong><small class="hint">Compact image</small></span></button>
           <button data-format="webp" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebP</strong><small class="hint">Modern image</small></span></button>
         </fieldset>
-        <fieldset class="export-menu-section" aria-label="Vector and motion">
+        <fieldset class="export-menu-section" aria-label="Vector and motion"><legend class="sr-only">Vector and motion</legend>
           <span class="export-menu-heading" aria-hidden="true">Vector &amp; motion</span>
           <button data-format="svg" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>SVG</strong><small class="hint">Editable vector</small></span></button>
           <button data-format="webm" type="button" role="menuitem" tabindex="-1"><span class="export-item-copy"><strong>WebM</strong><small class="hint">6s motion</small></span></button>
@@ -148,14 +148,14 @@
            data-preset-badge-blueprint="BLUEPRINT / REV 01"
            data-preset-badge-editorial="EDITORIAL / FIELD NOTE">
         <div class="pulse-dot"></div>
-        <h1>Strangler Pattern — Incremental Monolith → Microservices Migration</h1>
+        <h1>Strangler Pattern — Monolith to Microservices Migration</h1>
       </div>
     </div>
 
-    
 
-    
-    <div class="guided-views no-print" id="guided-views" hidden aria-label="Guided diagram views">
+
+
+    <section class="guided-views no-print" id="guided-views" hidden aria-label="Guided diagram views">
       <button id="guided-view-prev" type="button" aria-label="Previous guided view" title="Previous guided view ([)">&#8592;</button>
       <div class="guided-view-copy">
         <div class="guided-view-meta">
@@ -166,7 +166,7 @@
         </div>
         <strong id="guided-view-label">Explore this system</strong>
         <small id="guided-view-note" aria-live="polite" aria-atomic="true">Step through curated paths without changing the source diagram.</small>
-        <fieldset class="guided-view-trail" id="guided-view-trail" hidden aria-label="Story trail"></fieldset>
+        <fieldset class="guided-view-trail" id="guided-view-trail" hidden aria-label="Story trail"><legend class="sr-only">Story trail</legend></fieldset>
         <div class="guided-story-caption" id="guided-story-caption" hidden aria-live="polite" aria-atomic="true">
           <span class="guided-story-caption-index" id="guided-story-caption-index">Beat</span>
           <strong id="guided-story-caption-route"></strong>
@@ -192,13 +192,13 @@
       <nav class="guided-view-index" id="guided-view-index" aria-label="Story chapters">
         <ol class="guided-view-chapters" id="guided-view-chapters"></ol>
       </nav>
-    </div>
+    </section>
 
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / PLATE 04">
       <svg viewBox="0 0 1110 1258" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase">
-        <title id="archify-diagram-title">Strangler Pattern — Incremental Monolith → Microservices Migration</title>
+        <title id="archify-diagram-title">Strangler Pattern — Monolith to Microservices Migration</title>
         <desc id="archify-diagram-description">An architecture diagram generated by Archify.</desc>
         <!-- Definitions -->
         <defs>
@@ -406,7 +406,7 @@
           <button class="diagram-guide-close" id="diagram-guide-close" type="button" aria-label="Close diagram guide">&#215;</button>
         </div>
         <p class="diagram-guide-stats" id="diagram-guide-stats">Inspecting compiled semantics</p>
-        <fieldset class="diagram-guide-actions" id="diagram-guide-actions" aria-label="Diagram exploration actions">
+        <fieldset class="diagram-guide-actions" id="diagram-guide-actions" aria-label="Diagram exploration actions"><legend class="sr-only">Diagram exploration actions</legend>
           <button class="diagram-guide-action" type="button" data-guide-action="find" aria-label="Find any node">
             <span class="diagram-guide-index" aria-hidden="true">01</span>
             <span class="diagram-guide-action-copy"><strong>Find any node</strong><small>Search labels, responsibilities, kinds, and stable IDs.</small></span>
@@ -438,9 +438,9 @@
             <kbd aria-hidden="true">F</kbd>
           </button>
         </fieldset>
-        <div class="diagram-guide-shortcuts" aria-label="Additional keyboard shortcuts">
+        <section class="diagram-guide-shortcuts" aria-label="Additional keyboard shortcuts">
           <span><kbd>E</kbd> Export</span><span><kbd>T</kbd> Theme</span><span><kbd>S</kbd> Style</span><span><kbd>0</kbd> Reset</span><span><kbd>+</kbd> Zoom in</span><span><kbd>-</kbd> Zoom out</span><span><kbd>Esc</kbd> Close</span>
-        </div>
+        </section>
         <p class="diagram-guide-feedback" id="diagram-guide-feedback" aria-live="polite"></p>
       </dialog>
       <dialog class="node-finder no-print" id="node-finder" hidden aria-modal="false" aria-labelledby="node-finder-title">
@@ -453,7 +453,7 @@
           <input class="node-finder-input" id="node-finder-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search labels or IDs" aria-label="Search diagram nodes" aria-describedby="node-finder-status">
           <kbd aria-hidden="true">/</kbd>
         </div>
-        <fieldset class="node-finder-results" id="node-finder-results" aria-label="Diagram nodes"></fieldset>
+        <fieldset class="node-finder-results" id="node-finder-results" aria-label="Diagram nodes"><legend class="sr-only">Diagram nodes</legend></fieldset>
         <p class="node-finder-empty" id="node-finder-empty" hidden>No matching nodes</p>
         <p class="node-finder-status" id="node-finder-status" aria-live="polite"></p>
       </dialog>
@@ -461,26 +461,26 @@
         <div class="relationship-lens-head">
           <div class="relationship-lens-copy">
             <span class="relationship-lens-eyebrow">Semantic passport</span>
-            <strong class="relationship-lens-title" id="relationship-lens-title"><span id="focus-label"></span></strong>
+            <strong class="relationship-lens-title" id="relationship-lens-title"><span id="focus-label">Semantic passport</span></strong>
             <span class="semantic-passport-detail" id="focus-detail" hidden></span>
-            <div class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
+            <section class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
               <span id="focus-kind" data-passport="kind"></span>
               <span id="focus-context" data-passport="context" hidden></span>
               <span id="focus-tag" data-passport="tag" hidden></span>
               <span id="focus-brand" data-passport="brand" hidden></span>
               <code id="focus-id" data-passport="id"></code>
-            </div>
-            <div class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
+            </section>
+            <section class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
               <div class="semantic-passport-evidence-head">
                 <span class="semantic-passport-evidence-status">Verified source</span>
-                <a class="semantic-passport-repository" id="focus-repository" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a>
+                <a class="semantic-passport-repository" id="focus-repository" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a>
               </div>
               <div class="semantic-passport-evidence-links" id="focus-evidence-links"></div>
-            </div>
+            </section>
             <span class="relationship-lens-summary" id="focus-summary" aria-live="polite"></span>
             <div class="semantic-passport-reach" id="focus-reach" hidden>
               <span class="semantic-passport-reach-label">Authored reach</span>
-              <fieldset class="semantic-passport-reach-actions" aria-label="Trace authored reachability">
+              <fieldset class="semantic-passport-reach-actions" aria-label="Trace authored reachability"><legend class="sr-only">Trace authored reachability</legend>
                 <button id="btn-reach-upstream" type="button" aria-label="Trace upstream authored reachability" aria-pressed="false">
                   <span>Upstream</span><strong id="focus-reach-upstream-count">0</strong>
                 </button>
@@ -497,7 +497,7 @@
             <button id="btn-focus-relations" type="button" aria-label="Show connected relationships" aria-expanded="false" aria-controls="relationship-lens-list">Relations</button>
           </div>
         </div>
-        <div class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></div>
+        <section class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></section>
       </section>
       <section class="route-probe no-print" id="route-probe" hidden aria-labelledby="route-probe-title" data-state="idle">
         <div class="route-probe-head">
@@ -511,10 +511,10 @@
             <button id="route-probe-clear" type="button" aria-label="Clear route probe">Clear</button>
           </span>
         </div>
-        <div class="route-probe-path" id="route-probe-path" aria-label="Traced route">
+        <section class="route-probe-path" id="route-probe-path" aria-label="Traced route">
           <span class="route-probe-placeholder">Pick two semantic nodes on the diagram</span>
-        </div>
-        <fieldset class="route-journey-controls" id="route-journey-controls" hidden aria-label="Route journey controls" data-playing="false">
+        </section>
+        <fieldset class="route-journey-controls" id="route-journey-controls" hidden aria-label="Route journey controls" data-playing="false"><legend class="sr-only">Route journey controls</legend>
           <button id="route-journey-prev" type="button" aria-label="Previous route position" title="Previous route position">&#8592;</button>
           <button class="route-journey-play" id="route-journey-play" type="button" aria-label="Play route journey" aria-pressed="false" title="Play route journey">
             <span id="route-journey-play-icon" aria-hidden="true">&#9654;</span>
@@ -534,7 +534,7 @@
           <button class="semantic-lens-close" id="semantic-lens-close" type="button" aria-label="Close semantic lens">&#215;</button>
         </div>
         <p class="semantic-lens-instruction">Choose up to two semantic kinds. One reveals its real traffic; two compare only direct authored relationships.</p>
-        <fieldset class="semantic-lens-kinds" id="semantic-lens-kinds" aria-label="Semantic kinds"></fieldset>
+        <fieldset class="semantic-lens-kinds" id="semantic-lens-kinds" aria-label="Semantic kinds"><legend class="sr-only">Semantic kinds</legend></fieldset>
         <p class="semantic-lens-status" id="semantic-lens-status" aria-live="polite">Choose a kind to inspect its nodes and touching relationships.</p>
         <div class="semantic-lens-actions">
           <button id="semantic-lens-copy" type="button" aria-label="Copy link to semantic lens" hidden>Copy link</button>
@@ -551,7 +551,7 @@
           <button class="overview-map-expand" id="overview-map-expand" type="button" aria-label="Open full semantic radar">Open radar</button>
           <button class="overview-map-close" id="overview-map-close" type="button" aria-label="Close semantic radar">&#215;</button>
         </div>
-        <fieldset class="overview-map-surface" id="overview-map-surface" tabindex="0" aria-label="Diagram overview. Click a node to focus it, or use arrow keys to pan."></fieldset>
+        <fieldset class="overview-map-surface" id="overview-map-surface" tabindex="0" aria-label="Diagram overview. Click a node to focus it, or use arrow keys to pan."><legend class="sr-only">Diagram overview. Click a node to focus it, or use arrow keys to pan.</legend></fieldset>
         <div class="overview-map-hint" aria-hidden="true"><span>Click node</span><span>Drag to pan</span></div>
       </section>
       <p class="overview-map-feedback no-print" id="overview-map-feedback" aria-live="polite" hidden>Semantic radar needs more MAP space.</p>

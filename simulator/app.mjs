@@ -229,6 +229,11 @@ function renderFixed(container) {
 
 function renderInputs() {
   form.replaceChildren();
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.className = 'sr-only';
+  submit.textContent = 'Recalculate';
+  form.append(submit);
   const scenario = SCENARIOS.find((item) => item.id === state.scenario) || SCENARIOS[0];
   for (const groupName of scenario.groups) {
     if (groupName === 'fixed') continue;

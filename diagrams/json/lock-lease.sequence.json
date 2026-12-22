@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Lease-Based Lock with Fencing Tokens (Expiry, Stale Writer, Safe Reject)",
+    "title": "Lease-Based Lock with Fencing Tokens",
     "output": "lock-lease.sequence.html",
     "viewBox": [
       1040,

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Webhook Delivery — Signed POST, Exponential Backoff, DLQ, Replay",
+    "title": "Webhook Delivery — Signed POST, Retry, DLQ, Replay",
     "output": "webhook-retry.sequence.html",
     "viewBox": [
       1040,

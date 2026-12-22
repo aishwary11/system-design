@@ -131,7 +131,7 @@ With `N=3`, `W=2`, `R=2`, the acknowledged write set and read set intersect (`W 
 
 Dynamo-style quorums can let coordinators accept writes on both sides of a partition when configured to favor availability; concurrent versions then need reconciliation. With Raft, the minority cannot commit, so there is no conflicting committed log; the price is reduced write availability until a majority is reachable. Leader-election time depends on configured timeouts and failure detection, and log replication alone is not a storage-durability guarantee unless the implementation persists entries before acknowledging them.
 
-![Raft — Replicate, Commit on Quorum, Re-Elect, Repair a Divergent Log](diagrams/system-design/raft-replication.sequence.svg)
+![Raft — Replicate, Commit, Re-Elect, Repair Log](diagrams/system-design/raft-replication.sequence.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/raft-replication.sequence.html) · pan/zoom · search · dark/light · export
 

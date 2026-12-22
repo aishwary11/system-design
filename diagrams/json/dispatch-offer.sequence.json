@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Ride Dispatch — H3 Candidate Cells, ETA Ranking, Offer Timeout, Reassign",
+    "title": "Ride Dispatch — H3 Cells, ETA, Offer Timeout, Reassign",
     "output": "dispatch-offer.sequence.html",
     "viewBox": [
       1040,

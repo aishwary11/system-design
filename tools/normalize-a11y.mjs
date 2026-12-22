@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * normalize-a11y.mjs — replace generic ARIA role containers in generated
- * diagram pages with native HTML elements (SonarQube Web:S6819):
- *   div[role=group]  -> fieldset
+ * normalize-a11y.mjs — fix generated diagram page markup for accessibility
+ * and HTML validation:
+ *   div[role=group]  -> fieldset (with a legend)
  *   div[role=region] -> section
  *   div[role=dialog] -> dialog
+ *   div[aria-label] without a role -> section
  *   role=status      -> removed (the live region keeps aria-live="polite")
+ *   role=presentation -> role=none
  *
  * Idempotent. Called by tools/archify-all.mjs after `deliver` + hoistRuntime,
  * because the Archify skill regenerates pages from its own template.
@@ -27,10 +29,28 @@ const A11Y_CSS = `${CSS_MARKER}
 fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
 dialog { margin: 0; padding: 0; inset: auto; }
 dialog.diagram-guide, dialog.semantic-lens { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 `;
+const SR_ONLY_CSS = '.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }';
+
+function addFieldsetLegends(html) {
+  const re = /<fieldset\b[^>]*>/g;
+  let out = '';
+  let pos = 0;
+  let match;
+  while ((match = re.exec(html))) {
+    const end = re.lastIndex;
+    if (/^\s*<legend\b/.test(html.slice(end))) continue;
+    const label = match[0].match(/\baria-label="([^"]*)"/);
+    if (!label) continue;
+    out += html.slice(pos, end) + `<legend class="sr-only">${label[1]}</legend>`;
+    pos = end;
+  }
+  return out + html.slice(pos);
+}
 
 function convertContainer(html, role, newTag) {
-  const openRe = new RegExp(`<div\\b[^>]*\\brole="${role}"[^>]*>`, 'g');
+  const openRe = new RegExp('<div[^>]*role="' + role + '"[^>]*>', 'g');
   const edits = [];
   let match;
   while ((match = openRe.exec(html))) {
@@ -54,7 +74,7 @@ function convertContainer(html, role, newTag) {
     if (closeStart < 0) throw new Error(`unbalanced div[role=${role}] container`);
     const newOpen = match[0]
       .replace(/^<div\b/, `<${newTag}`)
-      .replace(new RegExp(`\\s+role="${role}"`), '');
+      .replace(' role="' + role + '"', '');
     edits.push({ start: openStart, end: openEnd, text: newOpen });
     edits.push({ start: closeStart, end: closeEnd, text: `</${newTag}>` });
     openRe.lastIndex = closeEnd;
@@ -77,10 +97,17 @@ export function normalizeA11y({ quiet = false } = {}) {
   for (const file of pages) {
     const before = readFileSync(file, 'utf8');
     let html = before;
+    // A div with only an accessible name needs an element that accepts it.
+    html = html.replace(/<div\b(?=[^>]*\baria-label=)(?![^>]*\brole=)([^>]*)>/g, '<div role="region"$1>');
     html = convertContainer(html, 'group', 'fieldset');
     html = convertContainer(html, 'region', 'section');
     html = convertContainer(html, 'dialog', 'dialog');
     html = html.replace(/ role="status"/g, '');
+    html = html.replace(/\brole="presentation"/g, 'role="none"');
+    html = html.replace(/<span id="focus-label"><\/span>/g, '<span id="focus-label">Semantic passport</span>');
+    html = html.replace(/<a class="semantic-passport-repository" id="focus-repository" target="_blank"/g, '<a class="semantic-passport-repository" id="focus-repository" href="#" target="_blank"');
+    html = addFieldsetLegends(html);
+    html = html.replace(/[ \t]+$/gm, '');
     if (html !== before) {
       writeFileSync(file, html);
       changed += 1;
@@ -90,6 +117,7 @@ export function normalizeA11y({ quiet = false } = {}) {
   if (existsSync(CSS_OUT)) {
     const css = readFileSync(CSS_OUT, 'utf8');
     if (!css.includes(CSS_MARKER)) writeFileSync(CSS_OUT, css.trimEnd() + '\n' + A11Y_CSS);
+    else if (!css.includes('.sr-only')) writeFileSync(CSS_OUT, css.trimEnd() + '\n' + SR_ONLY_CSS + '\n');
   }
 
   if (!quiet) console.log(`a11y: normalized ${changed}/${pages.length} diagram page(s)`);

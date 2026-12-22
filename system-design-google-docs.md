@@ -118,7 +118,7 @@ Real-time collaborative document editor with OT/CRDT conflict resolution.
 
 Both editors insert at index 5 against revision 41. In this illustrative server-authoritative OT protocol, the server orders operations, transforms a stale operation against intervening revisions, validates the base revision, and then commits/broadcasts it. Correct convergence depends on the transform functions and protocol invariants; a reconnecting client must resync if the required operation history has been compacted. A sequence CRDT can instead merge concurrent operations under its own identity/order rules, but convergence is not a guarantee that arbitrary edits are lossless or that every transport/protocol is correct. Google Docs' public API documents revision-aware batch updates; it does not establish which internal OT/CRDT algorithm its product currently uses. (See [Google Docs batchUpdate revisions](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/batchUpdate), [OT convergence conditions](https://arxiv.org/html/1007.5093v1), and [Yjs networking assumptions](https://docs.yjs.dev/).)
 
-![Concurrent Edits — Why Two Inserts at Index 5 Need Transformation](diagrams/system-design/doc-merge.sequence.svg)
+![Concurrent Edits — Two Inserts at Index 5](diagrams/system-design/doc-merge.sequence.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/doc-merge.sequence.html) · pan/zoom · search · dark/light · export
 

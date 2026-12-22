@@ -123,7 +123,7 @@ Services need to agree on "who is the leader," "who owns this shard," "is this c
 
 A lease alone cannot give mutual exclusion: writer 1 stops the world past its TTL, the lock service legitimately grants the lock to writer 2, and writer 1 wakes up believing it still holds it. The fencing token is what saves the system — every write carries the token, and the resource rejects any token lower than the highest it has seen. This is why the design pairs a **time-bounded lease** with a **monotonically increasing token** rather than trusting wall clocks.
 
-![Lease-Based Lock with Fencing Tokens (Expiry, Stale Writer, Safe Reject)](diagrams/system-design/lock-lease.sequence.svg)
+![Lease-Based Lock with Fencing Tokens](diagrams/system-design/lock-lease.sequence.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/lock-lease.sequence.html) · pan/zoom · search · dark/light · export
 

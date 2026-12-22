@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -66,6 +66,8 @@
   .scenario:hover { border-color: var(--blue); color: var(--text); }
   .scenario[aria-pressed="true"] { background: var(--blue-soft); border-color: var(--blue); color: var(--text); }
   .scenario-blurb { color: var(--muted); font-size: .9rem; min-height: 22px; margin: 4px 0 18px; }
+  .scenario-blurb.sensitivity-note { margin-bottom: 10px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 20px; align-items: start; }
   .inputs { display: grid; gap: 14px; }
   fieldset {
@@ -175,7 +177,9 @@
   <p id="scenario-blurb" class="scenario-blurb"></p>
 
   <div class="layout">
-    <form id="inputs" class="inputs" novalidate></form>
+    <form id="inputs" class="inputs" novalidate>
+      <button type="submit" class="sr-only">Recalculate</button>
+    </form>
 
     <aside class="summary" aria-live="polite">
       <div class="total-card">
@@ -204,7 +208,7 @@
 
   <section class="panel wide">
     <h2>Sensitivity</h2>
-    <p class="scenario-blurb" style="margin-bottom:10px">Each row changes one assumption by 20% and recomputes the same model.</p>
+    <p class="scenario-blurb sensitivity-note">Each row changes one assumption by 20% and recomputes the same model.</p>
     <div id="sensitivity"></div>
   </section>
 

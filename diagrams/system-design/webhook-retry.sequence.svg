@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 630" width="900" role="img">
 <rect x="0.5" y="0.5" width="1039" height="629" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-<title>Webhook Delivery — Signed POST, Exponential Backoff, DLQ, Replay</title>
+<title>Webhook Delivery — Signed POST, Retry, DLQ, Replay</title>
 <line x1="16" y1="124" x2="1024" y2="124" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>
 <text x="12" y="128" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8" text-anchor="start">FIRST ATTEMPT</text>
 <line x1="16" y1="300" x2="1024" y2="300" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>

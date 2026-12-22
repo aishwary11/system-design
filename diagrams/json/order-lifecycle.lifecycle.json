@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "lifecycle",
   "meta": {
-    "title": "Order Lifecycle — Stock Hold, Payment, Fulfilment, Compensation",
+    "title": "Order Lifecycle — Hold, Pay, Fulfil, Compensate",
     "output": "order-lifecycle.lifecycle.html",
     "viewBox": [
       1040,

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 468" width="900" role="img">
 <rect x="0.5" y="0.5" width="1039" height="467" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-<title>Order Lifecycle — Stock Hold, Payment, Fulfilment, Compensation</title>
+<title>Order Lifecycle — Hold, Pay, Fulfil, Compensate</title>
 <text x="16" y="12" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#94a3b8" text-anchor="start">ORDER RAIL</text>
 <line x1="18" y1="150" x2="1022" y2="150" stroke="#e2e8f0" stroke-width="1"/>
 <text x="16" y="162" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#94a3b8" text-anchor="start">FAILURES + RETRY</text>

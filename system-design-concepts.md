@@ -1828,7 +1828,7 @@ Phase 2:  [ facade ]──►[ orders-svc ] / [ inventory-svc ] / [ monolith ]
 Phase N:  monolith shrinks until only trivial routes remain (or dies)
 ```
 
-![Strangler Pattern — Incremental Monolith → Microservices Migration](diagrams/concepts/concept-strangler.svg)
+![Strangler Pattern — Monolith to Microservices Migration](diagrams/concepts/concept-strangler.svg)
 
 **Interactive:** [Open diagram](diagrams/concepts/concept-strangler.architecture.html) · pan/zoom · search · dark/light · export
 

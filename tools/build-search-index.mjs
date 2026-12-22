@@ -235,7 +235,7 @@ function renderPage(index) {
   const total = index.entries.length;
   const itemTotal = index.docs + index.diagrams;
   const fmt = (n) => n.toLocaleString('en-US');
-  return `<!doctype html>
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -261,6 +261,7 @@ function renderPage(index) {
   #clear:hover { color: #e6edf3; background: #21262d; }
   #clear[hidden] { display: none; }
   fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
   .chip { font: inherit; font-size: .85rem; color: #c9d1d9; background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
   .chip:hover { border-color: #58a6ff; }
@@ -312,9 +313,11 @@ function renderPage(index) {
              placeholder="Search a design, a section, a term, a service…" aria-label="Search the library">
       <button id="clear" type="button" title="Clear search (Esc)" aria-label="Clear search" hidden>×</button>
     </div>
+    <button type="submit" class="sr-only">Search</button>
   </form></search>
 
   <fieldset class="chips" aria-label="Filter results">
+    <legend class="sr-only">Filter results</legend>
     <button class="chip" type="button" data-kind="all" aria-pressed="true">All <span class="n">${fmt(itemTotal)}</span></button>
     <button class="chip" type="button" data-kind="design" aria-pressed="false">Designs <span class="n">${fmt(index.designs)}</span></button>
     <button class="chip" type="button" data-kind="guide" aria-pressed="false">Guides <span class="n">${fmt(index.guides)}</span></button>

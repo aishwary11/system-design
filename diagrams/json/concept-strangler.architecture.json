@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Strangler Pattern — Incremental Monolith → Microservices Migration",
+    "title": "Strangler Pattern — Monolith to Microservices Migration",
     "output": "concept-strangler.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [

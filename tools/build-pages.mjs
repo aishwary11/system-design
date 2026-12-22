@@ -126,7 +126,7 @@ ${body}
 
 const sections = CATEGORIES.map(sectionFor).join('\n');
 
-const html = `<!doctype html>
+const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">

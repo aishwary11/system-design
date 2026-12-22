@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 640" width="900" role="img">
 <rect x="0.5" y="0.5" width="1039" height="639" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-<title>CDN Request Path — Anycast Edge, Shield Cache, Origin, Revalidation</title>
+<title>CDN Request Path — Edge, Shield Cache, Origin, Revalidation</title>
 <line x1="16" y1="124" x2="1024" y2="124" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>
 <text x="12" y="128" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#94a3b8" text-anchor="start">MANIFEST (COLD)</text>
 <line x1="16" y1="310" x2="1024" y2="310" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5"/>

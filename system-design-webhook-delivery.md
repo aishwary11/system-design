@@ -127,7 +127,7 @@ Design the system that delivers **webhooks** (Stripe / GitHub / Shopify class): 
 
 Delivery is at-least-once, so the receiver — not the sender — owns deduplication, keyed on the event id that travels with every attempt. Retries use the same signed payload and the same id, with exponential backoff and jitter so a subscriber outage does not turn into a synchronized retry storm. Exhausting the ladder parks the event in the DLQ rather than dropping it, and replay re-enqueues it with its original id so consumers can still discard duplicates.
 
-![Webhook Delivery — Signed POST, Exponential Backoff, DLQ, Replay](diagrams/system-design/webhook-retry.sequence.svg)
+![Webhook Delivery — Signed POST, Retry, DLQ, Replay](diagrams/system-design/webhook-retry.sequence.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/webhook-retry.sequence.html) · pan/zoom · search · dark/light · export
 

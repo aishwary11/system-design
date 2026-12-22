@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Concurrent Edits — Why Two Inserts at Index 5 Need Transformation",
+    "title": "Concurrent Edits — Two Inserts at Index 5",
     "output": "doc-merge.sequence.html",
     "viewBox": [
       1040,
