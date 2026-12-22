@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Data for AI at a Glance",
+    "output": "data-for-ai-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "traces",
+      "type": "external",
+      "label": "Production Traces",
+      "sublabel": "logs · feedback · failures",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "curate",
+      "type": "backend",
+      "label": "Curate + Filter",
+      "sublabel": "quality · safety · PII",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "dedup",
+      "type": "backend",
+      "label": "Dedup + Rights",
+      "sublabel": "near-dup · licence",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "label",
+      "type": "backend",
+      "label": "Review + Label",
+      "sublabel": "rubric · agreement",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "gold",
+      "type": "database",
+      "label": "Gold Eval Set",
+      "sublabel": "held-out · versioned",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "synth",
+      "type": "database",
+      "label": "Synthetic Data",
+      "sublabel": "generated · verified",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "sft",
+      "type": "database",
+      "label": "SFT / Preference Data",
+      "sublabel": "demos · chosen/rejected",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "backend",
+      "label": "Eval Gate",
+      "sublabel": "quality · leakage",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "train",
+      "type": "backend",
+      "label": "Train + Adapt",
+      "sublabel": "SFT · LoRA · RLHF",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "distill",
+      "type": "backend",
+      "label": "Distill Student",
+      "sublabel": "teacher → small model",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "deploy",
+      "type": "backend",
+      "label": "Deploy + Trace",
+      "sublabel": "versioned · measured",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Data Curation, Labels and the Flywheel",
+      "wraps": [
+        "curate",
+        "dedup",
+        "label",
+        "gold",
+        "synth",
+        "sft",
+        "eval",
+        "train",
+        "distill",
+        "deploy"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "traces",
+      "to": "curate",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "traces",
+      "to": "dedup",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e3",
+      "from": "traces",
+      "to": "label",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "from": "curate",
+      "to": "gold",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "dedup",
+      "to": "synth",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e6",
+      "from": "label",
+      "to": "sft",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "gold",
+      "to": "eval",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e8",
+      "from": "synth",
+      "to": "train",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "sft",
+      "to": "distill",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "eval",
+      "to": "deploy",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "train",
+      "to": "deploy",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "from": "distill",
+      "to": "deploy",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

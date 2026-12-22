@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Realtime Voice Agent at a Glance",
+    "output": "voice-agent-at-a-glance.architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      996,
+      1338
+    ]
+  },
+  "components": [
+    {
+      "id": "caller",
+      "type": "external",
+      "label": "Caller Audio",
+      "sublabel": "phone · WebRTC · app",
+      "pos": [
+        396,
+        70
+      ],
+      "size": [
+        168,
+        62
+      ]
+    },
+    {
+      "id": "stream",
+      "type": "messagebus",
+      "label": "Audio Stream",
+      "sublabel": "Opus · jitter buffer",
+      "pos": [
+        85,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "vad",
+      "type": "backend",
+      "label": "VAD + Turn Detect",
+      "sublabel": "end of turn · barge-in",
+      "pos": [
+        385,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "asr",
+      "type": "cloud",
+      "label": "Streaming ASR",
+      "sublabel": "partial · final transcript",
+      "pos": [
+        686,
+        322
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "barge",
+      "type": "backend",
+      "label": "Barge-In Control",
+      "sublabel": "cancel TTS + LLM",
+      "pos": [
+        85,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "orch",
+      "type": "backend",
+      "label": "Agent Orchestrator",
+      "sublabel": "state · memory · policy",
+      "pos": [
+        385,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "Tools + Confirmation",
+      "sublabel": "read-back · approvals",
+      "pos": [
+        686,
+        626
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "tts",
+      "type": "cloud",
+      "label": "Streaming TTS",
+      "sublabel": "first audio < 300 ms",
+      "pos": [
+        85,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "LLM Gateway",
+      "sublabel": "route · budget · fallback",
+      "pos": [
+        385,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "trace",
+      "type": "database",
+      "label": "Trace + Redact",
+      "sublabel": "audio PII · latency",
+      "pos": [
+        686,
+        902
+      ],
+      "size": [
+        190,
+        62
+      ]
+    },
+    {
+      "id": "out",
+      "type": "backend",
+      "label": "Audio Out + Handoff",
+      "sublabel": "speech · DTMF · human",
+      "pos": [
+        391,
+        1158
+      ],
+      "size": [
+        178,
+        62
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Realtime Voice Agent",
+      "wraps": [
+        "stream",
+        "vad",
+        "asr",
+        "barge",
+        "orch",
+        "tools",
+        "tts",
+        "gateway",
+        "trace",
+        "out"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "from": "caller",
+      "to": "stream",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2",
+      "from": "stream",
+      "to": "vad",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e3",
+      "from": "vad",
+      "to": "asr",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e4",
+      "from": "asr",
+      "to": "orch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e5",
+      "from": "orch",
+      "to": "tools",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e6",
+      "from": "orch",
+      "to": "gateway",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e7",
+      "from": "gateway",
+      "to": "tts",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "e8",
+      "from": "tts",
+      "to": "out",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e9",
+      "from": "vad",
+      "to": "barge",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e10",
+      "from": "barge",
+      "to": "tts",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e11",
+      "from": "tools",
+      "to": "trace",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

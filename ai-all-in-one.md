@@ -6,7 +6,7 @@
 
 # AI, LLM, Gen AI and Agents — The All-in-One Guide
 
-<sub>FROM ZERO TO AGENTS · 54 SECTIONS · 12 DIAGRAMS · FOUNDATIONS → TRANSFORMERS → LLMs → AGENTS → TOOLING → PRODUCTION</sub>
+<sub>FROM ZERO TO AGENTS · 56 SECTIONS · 14 DIAGRAMS · FOUNDATIONS → TRANSFORMERS → LLMs → AGENTS → TOOLING → PRODUCTION</sub>
 
 </div>
 
@@ -22,7 +22,7 @@ This is the long path from zero to production agents. Every part builds on the p
 ## On this page
 
 <details open>
-<summary><b>54 sections</b></summary>
+<summary><b>56 sections</b></summary>
 
 1. [The AI Map — AI, ML, DL, Gen AI, LLM and Agents](#s1)
 2. [The Math You Need](#s2)
@@ -73,11 +73,13 @@ This is the long path from zero to production agents. Every part builds on the p
 47. [Cost, Latency, Reliability and Deployment](#s47)
 48. [Model Routing and LLM Gateways](#s48)
 49. [Responsible AI and What Comes Next](#s49)
-50. [Learning Roadmap — Beginner to Advanced](#s50)
-51. [Glossary Quick Reference](#s51)
-52. [Related Documents in This Library](#s52)
-53. [Hidden Tips & Tricks](#s53)
-54. [Do's & Don'ts](#s54)
+50. [Data for AI — Curation, Labeling, Synthetic Data and the Flywheel](#s50)
+51. [Realtime Voice and Speech Agents](#s51)
+52. [Learning Roadmap — Beginner to Advanced](#s52)
+53. [Glossary Quick Reference](#s53)
+54. [Related Documents in This Library](#s54)
+55. [Hidden Tips & Tricks](#s55)
+56. [Do's & Don'ts](#s56)
 
 </details>
 
@@ -2234,7 +2236,180 @@ Capability without responsibility is a liability.
 ---
 
 <a id="s50"></a>
-## 50. Learning Roadmap — Beginner to Advanced
+## 50. Data for AI — Curation, Labeling, Synthetic Data and the Flywheel
+
+![Data for AI at a Glance](diagrams/features/data-for-ai-at-a-glance.svg)
+
+**Interactive:** [Open diagram](diagrams/features/data-for-ai-at-a-glance.architecture.html) · pan/zoom · search · dark/light · export
+
+*Production traces and raw sources flow through curation, deduplication, labels and synthetic data into eval sets, fine-tuning, distillation and an eval gate. Each deployment sends new traces back into the loop.*
+
+Model quality starts with data quality. Prompts, LoRA adapters, RAG indexes and judge models improve only when the examples, labels and evaluation sets are clean, legal and representative.
+
+**1. Where data comes from**
+
+| Source | What it gives | Watch out for |
+| :--- | :--- | :--- |
+| **Production traces** | Real questions, failures, tool calls and user feedback | PII, secrets, stale traffic, feedback bias |
+| **Human demonstrations** | Gold answers and correct tool traces | Cost, slow review, labeler disagreement |
+| **Public or licensed corpora** | Broad world knowledge and domain text | Licence, copyright, test contamination, uneven quality |
+| **Synthetic data** | Cheap coverage for rare cases, tool calls, formats and attacks | Invented facts, teacher bias, loops, provenance |
+| **User feedback** | Thumbs, edits, appeals and support tickets | Sparse, biased to unhappy users; needs consent |
+
+**2. Curation is a pipeline, not one filter.** Run each batch through: normalize → language and quality filter → safety and PII scrub → exact and near deduplication → test-set decontamination → licence and provenance check → split.
+
+- **Quality.** Use simple rules (length, boilerplate, valid code) plus a classifier. Keep hard and rare examples; do not filter only for clean prose.
+- **Deduplication.** Exact hashes catch copies. MinHash, SimHash or embedding clusters catch near copies. Duplicates leak across train and test and inflate scores.
+- **Decontamination.** Remove eval and gold-test items from training and synthetic data. Check n-gram and embedding overlap.
+- **PII and consent.** Detect and redact personal data. Honour deletion, retention and data-residency rules. Record source, licence and collection date.
+- **Splits.** Split by user, entity or time. Never split random rows from one conversation or one document across train and test.
+
+```python
+import hashlib, re
+
+def norm(text):
+    return re.sub(r"\s+", " ", text.lower()).strip()
+
+def curate(rows):
+    seen, kept = set(), []
+    for row in rows:
+        if row.get("pii") or not row.get("license_ok"):
+            continue
+        key = hashlib.sha256(norm(row["text"]).encode()).hexdigest()
+        if key in seen:                  # exact duplicate
+            continue
+        seen.add(key)
+        kept.append(row)
+    return kept
+```
+
+Use MinHash or embedding near-duplicate checks after this exact pass; a one-character edit defeats a hash.
+
+**3. Labels and eval sets**
+
+| Label type | Best for | Quality gate |
+| :--- | :--- | :--- |
+| **Human labels** | Gold answers, retrieval relevance, safety and tone | Written rubric, calibration session, agreement score, adjudication |
+| **LLM judges** | Open-ended answers and pairwise ranking at scale | Calibrate on human labels; freeze judge prompt and model; spot-check weekly |
+| **Code and tests** | Format, schema, tool calls and verifiable results | Cover edge cases and negative cases; fail closed on errors |
+| **Rules and heuristics** | Cheap intent, language and PII filters | Measure false positives and false negatives on a labelled sample |
+
+Label schema first, then samples. Keep a locked held-out set for final checks. Measure inter-annotator agreement (for example Cohen's kappa) before trusting labels. Label rare and high-risk slices on purpose. Never train on the eval set, and version every label set with its rubric.
+
+**4. Synthetic data and distillation**
+
+Synthetic data is useful, but generation is not verification. Filter every batch with code checks, rule checks, a judge and a human sample. Store the teacher model, prompt version, licence and source so you can audit or remove a batch later.
+
+- **Good uses:** edge cases, tool-calling traces, structured output formats, red-team attacks, translations and data for small specialist models.
+- **Bad uses:** fast-changing facts, private data you do not own, or replacing real evaluation cases.
+- **Risks:** model collapse when a model trains mostly on its own output, bias amplification, hidden PII and licence limits. Mix synthetic data with fresh real data and keep evals anchored to real cases.
+
+**Distillation** trains a small student to copy a large teacher. Methods are response distillation (teacher outputs), logit distillation (teacher probabilities with temperature), and rationale or trace distillation (reasoning steps and tool traces). Distil for a narrow, high-volume job. Evaluate the student on its own errors and on safety cases; a student can copy confident mistakes.
+
+**5. The data flywheel**
+
+1. **Collect traces and failures** with consent and PII redaction.
+2. **Review a sample weekly.** Group failures by cause: missing data, bad retrieval, unclear tool, prompt fault, model limit or product bug.
+3. **Turn real failures into labelled eval cases** with the expected behaviour.
+4. **Fix one cause at a time** in data, retrieval, tool, prompt or model.
+5. **Run the eval gate** offline, then shadow or canary with rollback on quality, cost or latency.
+6. **Keep the fixed cases** and retire stale ones. Track failure recurrence and drift.
+
+| Metric | What it shows |
+| :--- | :--- |
+| Dedup and decontamination rate | Leakage risk in training and test data |
+| Label agreement | Whether the rubric is clear enough |
+| Synthetic acceptance rate | Share of generated rows that pass verification |
+| Eval coverage | Share of production failure modes covered by cases |
+| Failure recurrence | Whether fixes stay fixed |
+| Drift and label age | When to re-check data and judges |
+| Cost per 1,000 labels or traces | Whether the flywheel is sustainable |
+
+**Checklist:** source and licence recorded; PII removed; duplicates removed; test set decontaminated and locked; label rubric and agreement measured; synthetic data verified and mixed with real data; every production failure has a path back to the eval set.
+
+---
+
+<a id="s51"></a>
+## 51. Realtime Voice and Speech Agents
+
+![Realtime Voice Agent at a Glance](diagrams/features/voice-agent-at-a-glance.svg)
+
+**Interactive:** [Open diagram](diagrams/features/voice-agent-at-a-glance.architecture.html) · pan/zoom · search · dark/light · export
+
+*Caller audio streams through VAD, streaming ASR, agent orchestration, tools and streaming TTS. Barge-in cancels speech and generation; every call is traced with audio PII redacted.*
+
+Voice is a latency system, not a chat box with a microphone. Users expect a reply in about a second, natural turn taking and the ability to interrupt.
+
+**1. Pipeline**
+
+| Stage | Job | Practical notes |
+| :--- | :--- | :--- |
+| **Transport** | Carry live audio | WebRTC for browser and app calls gives echo cancellation, jitter buffer and packet loss handling; SIP or telephony trunk for phone calls; WebSocket is simpler but you must handle jitter and echo yourself |
+| **VAD and turn detection** | Find speech start, speech end and interruptions | Energy plus model VAD, or server turn detection; short end-of-turn time feels fast but cuts slow speakers off |
+| **Streaming ASR** | Turn speech into partial and final text | Show partial hypotheses early; use domain vocabulary for names, amounts and IDs; track word error rate on your own terms |
+| **Agent orchestrator** | Build state, choose tools and call the model | Keep the prompt short; route to a fast model first; avoid long agent chains; parallelize independent lookups |
+| **Tools and confirmation** | Read and write data safely | Read back amounts, dates and recipients; use DTMF fallback; require approval or a second factor for risky writes |
+| **Streaming TTS** | Turn text into speech early | Stream phrase by phrase; first audio under about 300 ms; cache fixed greetings; support immediate stop |
+| **Handoff** | Recover from noise, confusion or risk | Transfer to a human, send a callback link or fall back to keypad menus |
+| **Trace and redaction** | Audit quality and safety | Record consent, timings, transcripts and tool calls; redact PII and set a retention limit |
+
+**2. Latency budget**
+
+| Stage | Typical budget |
+| :--- | :--- |
+| Network and media | 100–150 ms |
+| VAD and end-of-turn detection | 250–500 ms |
+| Final ASR after speech ends | 150–300 ms |
+| LLM time to first token | 300–700 ms |
+| TTS time to first audio | 100–250 ms |
+
+Target about 1.0–1.5 s from end of caller speech to first agent audio, with p95 under about 2 s. Measure p95, not only the average.
+
+```python
+budget_ms = {
+    "network": 150,
+    "turn_detect": 300,
+    "asr_final": 200,
+    "llm_ttft": 350,
+    "tts_first": 200,
+}
+print(sum(budget_ms.values()), "ms to first audio")  # 1200 ms
+```
+
+**3. Interruptions and turn taking**
+
+- **Barge-in.** When the caller speaks while the agent talks, stop audio playback at once. Cancel the pending generation or tool call when safe. Keep what the agent already said in the history, then listen.
+- **False interruptions.** Noise, TV audio and backchannels such as "okay" can trigger barge-in. Require a short speech window plus a confident ASR partial; tune the threshold on real recordings.
+- **Confirm high-risk facts.** Read back the amount, date, account or recipient and wait for an explicit yes. For money or irreversible actions, add a keypad code, push approval or human handoff.
+- **Simple state machine.** `listening → thinking → speaking → interrupted or handing_off`. Put timeouts on every state and always offer a way back to a person.
+
+**4. Speech-to-speech versus pipeline**
+
+A speech-to-speech model takes audio in and returns audio out. It can sound more natural and cut latency, but it is harder to inspect, route and guard. An ASR → LLM → TTS pipeline is easier to test, log, redact and route to tools. Many products use a hybrid: pipeline for account actions and tools, speech-to-speech for open conversation.
+
+**Watch out for:** prompt injection through spoken words or background audio; caller identity checks before account actions; least-privilege tools; secret readback; multilingual names and numbers; consent to record; audio storage cost and local privacy rules. Price calls per audio minute and per token, and compare the cost with a human-handled call.
+
+**5. Metrics and test plan**
+
+| Metric | Why it matters |
+| :--- | :--- |
+| First-audio latency p50 and p95 | Perceived responsiveness |
+| End-of-turn detection delay | Feels slow if too long, cuts off if too short |
+| False barge-in and missed barge-in rate | Natural conversation quality |
+| ASR word error rate on domain names and numbers | Wrong IDs and amounts cause real damage |
+| Task success and containment rate | Whether the agent solves the job |
+| Transfer rate and repeat-call rate | Hints at confusion or failure |
+| Confirmation accuracy | Whether risky actions are read back correctly |
+| Cost per call or per minute | Unit economics against human agents |
+
+Test with real noisy recordings, accents, interruptions, speakerphone and background TV. Add scripted adversarial calls and replay production failures. Load-test concurrent calls and watch p95 latency, dropped calls and queue wait.
+
+**Checklist:** WebRTC or telephony echo handling; VAD threshold tuned on real audio; barge-in stops audio and generation; first audio under 1.5 s; confirm amounts and IDs; human handoff path; consent and redaction before storage; p95 latency and task success on dashboards.
+
+---
+
+<a id="s52"></a>
+## 52. Learning Roadmap — Beginner to Advanced
 
 | Stage | Goal | Learn | Practice |
 | :--- | :--- | :--- | :--- |
@@ -2246,8 +2421,8 @@ Capability without responsibility is a liability.
 
 ---
 
-<a id="s51"></a>
-## 51. Glossary Quick Reference
+<a id="s53"></a>
+## 53. Glossary Quick Reference
 
 | Term | Plain meaning |
 | :--- | :--- |
@@ -2263,6 +2438,9 @@ Capability without responsibility is a liability.
 | **Computer-use agent** | Agent that reads screenshots and clicks or types in desktop apps |
 | **Context engineering** | Deciding what enters the context window, in what order and when |
 | **Cross-encoder** | Reranker that scores query and document together for precision |
+| **Data flywheel** | Loop that turns production traces and failures into eval cases and model improvements |
+| **Barge-in** | Caller interrupts the agent; playback and generation stop at once |
+| **Synthetic data** | Generated examples used for training or eval after verification |
 | **Decoder-only** | Causal transformer that predicts the next token; used by most chat LLMs |
 | **Distillation** | Train a small student model to imitate a large teacher model |
 | **DPO** | Direct preference optimization: train on chosen and rejected answers without a reward model |
@@ -2310,14 +2488,15 @@ Capability without responsibility is a liability.
 | **Transformer** | Attention plus feed-forward blocks; the base of modern LLMs |
 | **TTFT** | Time to first token, including queue wait and prefill |
 | **Vector database** | Store and index for embeddings with metadata and nearest-neighbour search |
+| **VAD** | Voice activity detection: finds speech start, speech end and interruptions |
 | **Voice agent** | Speech-to-text, model and text-to-speech loop with turn detection |
 
 The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
-<a id="s52"></a>
-## 52. Related Documents in This Library
+<a id="s54"></a>
+## 54. Related Documents in This Library
 
 | Document | What it adds |
 | :--- | :--- |
@@ -2338,8 +2517,8 @@ The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
-<a id="s53"></a>
-## 53. Hidden Tips & Tricks
+<a id="s55"></a>
+## 55. Hidden Tips & Tricks
 
 **1. Tokenizer and model are a pair.** Never count cost with another model's tokenizer. Code and numbers cost more tokens than prose, and emoji can cost several.
 
@@ -2379,8 +2558,8 @@ The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
-<a id="s54"></a>
-## 54. Do's & Don'ts
+<a id="s56"></a>
+## 56. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |
