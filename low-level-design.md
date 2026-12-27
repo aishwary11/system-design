@@ -874,6 +874,8 @@ These four rules apply to every section above and are where most LLD answers los
 
 **4. Every design needs a shutdown story.** Who stops admission, who wakes the waiters, what happens to queued work, and what does the caller observe? A pool that cannot shut down cleanly is a production incident waiting for a deploy.
 
+**Liveness failures come in three shapes.** A **deadlock** is a cycle of threads waiting on each other; break it with a global lock order, `try_lock` with timeout, or one lock instead of two. A **livelock** is threads that keep moving and retrying but make no progress; add randomised backoff and bounded retries. **Starvation** is one task that never gets a turn; use fair queues, aging or reserved capacity (section 6). Capture thread stacks after a stall and check lock wait time before guessing.
+
 | Symptom | First suspect | Instrument |
 | :--- | :--- | :--- |
 | p99 latency spikes, CPU idle | lock contention or off-CPU wait | `off_cpu` profile, mutex wait time |

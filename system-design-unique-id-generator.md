@@ -196,7 +196,7 @@ Rough monthly cost for the whole service at each request rate (on-demand list pr
 
 ---
 
-- **ULID / Sonyflake**: ULID is lexicographically sortable base32; Sonyflake trades bits for a longer lifetime
+- **ULID / KSUID / Sonyflake**: ULID is lexicographically sortable base32; KSUID is 20 bytes (4-byte timestamp in seconds from a custom epoch + 16-byte random payload) encoded in base62; Sonyflake trades bits for a longer lifetime
 
 ## Key Design Decisions
 

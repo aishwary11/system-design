@@ -82,6 +82,8 @@ docker run -p 3000:3000 api:1.4.2
 
 Production rules: one process per container; pin base images by digest; scan every image (`trivy image api:1.4.2`); keep images <200 MB (smaller = faster pull = faster scale-out).
 
+**12-factor (twelve-factor) habits** keep an app portable across environments: one codebase with many deploys; config in the environment, not in code; explicit dependencies; backing services as attached resources; separate build, release and run stages; stateless processes that can be killed at any time; port binding; concurrency by process scale; fast start and graceful shutdown (disposability); dev/prod parity; logs as event streams on stdout; and admin tasks as one-off processes. These habits make containers, autoscaling and zero-downtime deploys work.
+
 ## 2. Kubernetes Core — Pods, Deployments, Services
 
 ```yaml
@@ -347,6 +349,8 @@ spec:
 
 The three stable signals, concretely: **metrics** (Prometheus — cheap to store, great for alerting: RED rates: *rate*, *errors*, *duration* per service), **logs** (Loki — label-indexed, queries like `app="api" | json | level="error"`), **traces** (OpenTelemetry → Tempo/Jaeger — the *why is p99 bad* answer across service hops). Grafana stitches all three into one pane. Alert on **symptoms users feel** (SLO burn rate, §45), never on causes alone ("CPU > 90%" pages nobody).
 
+**What to measure first.** The **four golden signals** for a user-facing service are latency (p50/p95/p99), traffic (requests per second), errors (rate and type) and saturation (queue depth, CPU, memory, threads). For resources, use the **USE** method: utilisation, saturation and errors. Add queue depth and cache hit rate where they decide the user outcome.
+
 **Profiles (Alpha) and eBPF** are covered in the observability pipeline guide — OTel Profiles status, OBI, Cilium Hubble/Tetragon, and caveats. See [Profiles and eBPF](system-design-observability-pipeline.md#profiles-and-ebpf--the-fourth-signal-still-alpha).
 
 ## 12. SRE Practice — SLOs, Error Budgets, Postmortems
@@ -355,6 +359,8 @@ The three stable signals, concretely: **metrics** (Prometheus — cheap to store
 - Burn-rate alerting: page when 5% of the 30-day budget burns in 1h (fast) *or* 10% in 6h (slow) — no static thresholds.
 - Budget spent → feature work pauses, reliability work takes priority: the budget converts "reliability vs velocity" arguments into arithmetic.
 - **Blameless postmortems**: timeline, root cause (5 whys), action items with owners and dates; punish the same root cause twice, never the human once.
+- **Runbooks and on-call**: every alert links to a short step-by-step runbook, an owner and a way to roll back or disable the feature. Review the runbook after every use; an alert with no action is noise.
+- **Chaos engineering**: state the steady-state metric, inject one failure in a controlled scope (kill a pod, add latency, drop a dependency, expire a certificate), verify detection and recovery, then stop. Start in staging; in production use a small blast radius and an abort switch.
 
 ## 13. The Golden Pipeline (Reference Flow)
 

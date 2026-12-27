@@ -6,12 +6,12 @@
 
 # AI, LLM, Gen AI and Agents — The All-in-One Guide
 
-<sub>FROM ZERO TO AGENTS · 56 SECTIONS · 14 DIAGRAMS · FOUNDATIONS → TRANSFORMERS → LLMs → AGENTS → TOOLING → PRODUCTION</sub>
+<sub>FROM ZERO TO AGENTS · 64 SECTIONS · 14 DIAGRAMS · FOUNDATIONS → TRANSFORMERS → LLMs → AGENTS → TOOLING → PRODUCTION</sub>
 
 </div>
 
 > [!TIP]
-> **THE GUIDE** — One document for the whole AI stack. It starts with what AI is, moves through transformers and LLM training, explains Gen AI and agents, then covers embeddings and vector indexes, caching, GPU and distributed training, search types, eval types, the RAG pipeline, RAG types, CAG, KAG, OKF, OAG, PageIndex, types of agents, LangChain, LangGraph, Deep Agents harness, LangSmith, Langfuse, MCP, A2A, routing and gateways, security and production.
+> **THE GUIDE** — One document for the whole AI stack. It starts with what AI is, moves through classical AI and machine learning, computer vision, speech, recommenders, time series and graphs, then transformers and LLM training, explains Gen AI and agents, and covers embeddings and vector indexes, caching, GPU and distributed training, long context, search types, eval types, the RAG pipeline, RAG types, CAG, KAG, OKF, OAG, PageIndex, types of agents, LangChain, LangGraph, Deep Agents harness, LangSmith, Langfuse, MCP, A2A, routing and gateways, data for AI, realtime voice, MLOps, interpretability, privacy and security, robotics and world models, and production.
 
 This is the long path from zero to production agents. Every part builds on the part before it. If you already know a part, skim its tables and jump ahead. Every number below is a worked example or an illustrative price; check current provider docs before you budget.
 
@@ -22,7 +22,7 @@ This is the long path from zero to production agents. Every part builds on the p
 ## On this page
 
 <details open>
-<summary><b>56 sections</b></summary>
+<summary><b>64 sections</b></summary>
 
 1. [The AI Map — AI, ML, DL, Gen AI, LLM and Agents](#s1)
 2. [The Math You Need](#s2)
@@ -75,11 +75,19 @@ This is the long path from zero to production agents. Every part builds on the p
 49. [Responsible AI and What Comes Next](#s49)
 50. [Data for AI — Curation, Labeling, Synthetic Data and the Flywheel](#s50)
 51. [Realtime Voice and Speech Agents](#s51)
-52. [Learning Roadmap — Beginner to Advanced](#s52)
-53. [Glossary Quick Reference](#s53)
-54. [Related Documents in This Library](#s54)
-55. [Hidden Tips & Tricks](#s55)
-56. [Do's & Don'ts](#s56)
+52. [Classical AI — Search, Logic, Planning and Expert Systems](#s52)
+53. [AI Beyond Language — Vision, Speech, NLP, Recommenders, Time Series and Graphs](#s53)
+54. [Learning Beyond Labels — Self-Supervised, Transfer, Active and Causal Learning](#s54)
+55. [Long Context and Context Engineering — Attention Sinks, Context Rot and Compression](#s55)
+56. [MLOps and the Model Lifecycle — Features, Registries, Drift and Retraining](#s56)
+57. [Interpretability and Explainability — SHAP, Mechanistic Analysis and Model Cards](#s57)
+58. [Privacy, Security and Model Attacks — Differential Privacy, Federated Learning and Red Teaming](#s58)
+59. [Robotics, World Models, AI for Science and Edge AI](#s59)
+60. [Learning Roadmap — Beginner to Advanced](#s60)
+61. [Glossary Quick Reference](#s61)
+62. [Related Documents in This Library](#s62)
+63. [Hidden Tips & Tricks](#s63)
+64. [Do's & Don'ts](#s64)
 
 </details>
 
@@ -105,6 +113,24 @@ Each term below is a smaller box inside the term above it. An LLM is a kind of g
 | **LLM** (large language model) | A large transformer network trained to predict the next token | GPT, Claude, Gemini, Llama |
 | **Agent** | An LLM in a loop with tools, memory and guardrails so it can act | A support bot that looks up an order and opens a refund |
 | **Agent harness** | Everything around the model loop: prompt, tools, middleware, context policy | LangChain `create_agent`, Deep Agents SDK |
+
+**Types of AI and models**
+
+| Term | Plain meaning | Example |
+| :--- | :--- | :--- |
+| **Narrow AI (ANI)** | AI that does one narrow task well; all deployed systems today | Spam filter, chat assistant, robot arm |
+| **AGI** (artificial general intelligence) | A system that can learn and do most human mental tasks at human level; a research goal with no agreed test | Not yet built |
+| **ASI** (artificial superintelligence) | A hypothetical system well beyond human ability | Speculative |
+| **Discriminative model** | Predicts a label, score or class | Fraud classifier, spam filter |
+| **Generative model** | Creates new content | LLM, image model |
+| **Foundation model** | A large pre-trained model adapted to many tasks | GPT, Claude, Gemini, Llama |
+| **SLM** (small language model) | A compact model for devices or narrow tasks | Roughly 0.5–10B open models |
+| **Multimodal model** | Reads or writes more than one type of data | Vision-language model, speech model |
+| **Reasoning model** | Spends extra compute at answer time on steps | o-series, R1-style models |
+| **AI engineering** | Building products on foundation models with evals, retrieval, tools and guardrails | A support agent with tracing and tests |
+| **Algorithm vs model** | The algorithm is the recipe that learns or runs the model; the model is the learned artifact | Gradient descent vs a set of weights |
+
+Other major areas are **computer vision**, **speech and audio**, **natural language processing**, **recommender systems**, **time series**, **graph machine learning**, **robotics**, **knowledge representation**, **causal inference** and **edge AI**. Sections 52–59 cover them, along with the learning paradigms, MLOps, interpretability and privacy topics that support them.
 
 **Rules versus learning.** Classic software is rules in, answers out. Machine learning is examples in, a learned model out. Deep learning learns its own features from raw data. Generative AI produces new output. Agents add a loop, tools and consequences.
 
@@ -546,6 +572,13 @@ The model outputs one raw score (**logit**) per vocabulary token. Softmax turns 
 | **Max tokens** | Hard cap on output length | Set from the task |
 | **Stop sequence** | End generation when a string appears | Structured formats |
 | **Seed** | Ask for repeatable sampling where supported | Tests and replay |
+| **Beam search** | Keep several partial sequences and extend the best; return the highest-scoring complete one | Short, structured tasks such as translation; roughly k times the decode work |
+| **Repetition penalty** | Lower the score of tokens that already appeared | Reduce loops; too high hurts names and code |
+| **Frequency / presence penalty** | Penalize tokens by count or by whether they appeared at all | Reduce repeated phrases; tune on evals |
+| **Logit bias** | Add a fixed bonus or penalty to chosen token IDs | Force or ban terms, formats or tool names |
+| **Min tokens** | Block the end token until a minimum length | Prevent empty or too-short answers; may add filler |
+
+**Greedy versus search.** Greedy decoding takes the top token at each step. It is fast and simple, but it can loop or miss a better full sentence. Beam search keeps the best `k` partial sequences and returns the highest-scoring complete one; it often scores higher on translation tests but can be bland and costs roughly `k` times the work. Most chat and agent calls use temperature-and-top-p sampling. **Constrained decoding** masks tokens that break a JSON schema or grammar, so the output is valid by construction (section 28).
 
 **Cross-entropy loss** measures how surprised the model was by the correct next token. Lower is better. **Perplexity** is the exponential of average cross-entropy; a perplexity of 10 means the model is roughly as uncertain as choosing among 10 options.
 
@@ -751,7 +784,7 @@ print(round(one * 100, 1), "GiB for 100 concurrent 4K chats")
 
 That example gives about 0.5 MiB per token, 2 GiB for one 4K conversation, and 200 GiB for 100 concurrent conversations. Serving systems reduce this with GQA, quantized caches and paged memory management.
 
-**Practical consequences:** input tokens and output tokens are billed separately, and output tokens usually cost more. The context window holds prompt plus answer, so long chats need truncation, summarisation or retrieval. Prompt caching reuses the prefill of a repeated prefix (system prompt, tool definitions, documents). Models recall the start and end of a long prompt better than the middle, so put hard instructions at the edges.
+**Practical consequences:** input tokens and output tokens are billed separately, and output tokens usually cost more. The context window holds prompt plus answer, so long chats need truncation, summarisation or retrieval. Prompt caching reuses the prefill of a repeated prefix (system prompt, tool definitions, documents). Models recall the start and end of a long prompt better than the middle, so put hard instructions at the edges. See section 55 for attention sinks, context rot and long-context compression.
 
 ---
 
@@ -896,7 +929,7 @@ A base model is a text completer, not an assistant. Ask it "What is the capital 
 | **SFT** (supervised fine-tuning) | Train on thousands to millions of high-quality instruction → answer pairs, with loss on answer tokens | Learns the chat format and instruction following |
 | **RLHF** (reinforcement learning from human feedback) | Collect preference pairs, train a reward model, optimize the policy with PPO plus a KL penalty to the SFT model | Aligns style, helpfulness and safety |
 | **DPO** (direct preference optimization) | Optimize the model directly on preference pairs without a separate reward model | Simpler and cheaper alignment pipeline |
-| **Constitutional / rule-based** | The model critiques and revises answers against written principles | Reduces harmful outputs with less human labelling |
+| **Constitutional AI / rule-based** | The model critiques and revises answers against written principles | Reduces harmful outputs with less human labelling |
 | **RLVR** (RL with verifiable rewards) | Reward comes from a checker: exact math answer, unit tests, compiler | Trains reasoning models that plan and verify |
 
 The InstructGPT result is the classic proof: a 1.3B model tuned by SFT plus human feedback was preferred by human labelers over the 175B base GPT-3. Alignment data mattered more than raw size for that task.
@@ -1789,6 +1822,8 @@ Treat each server as code with permissions. Pin versions, allowlist tools, revie
 
 **A2A task lifecycle:** submitted → working → input-required → completed, failed or canceled. The Agent Card at `/.well-known/agent-card.json` lists identity, skills, endpoint and auth. Messages carry parts (text, files, structured data); artifacts are outputs; long tasks stream updates or send push notifications. Use A2A when another team or vendor owns the agent behind a stable contract. Use MCP when you need tools or data. Do not model a simple function call as an agent-to-agent task.
 
+**Other agent protocols to watch (2026).** **AG-UI** streams agent events to a front end so a UI can show steps, tools and partial answers. **AP2** (Agent Payments Protocol) lets an agent pay with signed user mandates and verifiable credentials, so a merchant can check intent and limits. **Agent identity** gives each agent its own workload identity and delegated, short-lived credentials; record which user it acts for and limit scope. These are young standards; check the current specs before you depend on them, and keep payments and identity behind your own policy checks.
+
 ---
 
 <a id="s40"></a>
@@ -1799,6 +1834,8 @@ An LLM that reads untrusted text and can take actions is a security problem, not
 **OWASP Top 10 for LLM applications (2025):** prompt injection; sensitive information disclosure; supply chain; data and model poisoning; improper output handling; excessive agency; system prompt leakage; vector and embedding weaknesses; misinformation; unbounded consumption. The list is revised; check genai.owasp.org for the current edition. The dangerous pair for agents is prompt injection plus excessive agency.
 
 **The lethal trifecta** (Simon Willison): an agent is in serious danger when it combines private data access, exposure to untrusted content, and external communication. Remove any one leg and the worst attacks stop. Design each agent so it does not hold all three at once.
+
+**Direct vs indirect prompt injection.** Direct injection is a user typing "ignore your rules". **Indirect prompt injection** hides the instruction in content the agent reads: a web page, email, PDF, code comment, image or tool result. The model cannot reliably tell data from instructions, so treat all retrieved text as untrusted.
 
 **Defences that work:**
 
@@ -2224,6 +2261,8 @@ Capability without responsibility is a liability.
 - **Accountability.** A named owner, audit logs, an appeal path and a human who can override.
 - **Regulation.** Rules such as the EU AI Act and sector regulators apply by use case and risk level. Check current text and legal advice.
 
+**Deeper dives:** section 57 covers explainability, calibration and model cards. Section 58 covers differential privacy, federated learning and model attacks.
+
 **Where the field is moving (directions, not certainties):**
 
 - More capable reasoning and longer-running agents, with a bigger need for permissions, monitoring and approvals.
@@ -2409,20 +2448,399 @@ Test with real noisy recordings, accents, interruptions, speakerphone and backgr
 ---
 
 <a id="s52"></a>
-## 52. Learning Roadmap — Beginner to Advanced
+## 52. Classical AI — Search, Logic, Planning and Expert Systems
+
+Modern AI learns patterns from data. **Classical AI** (also called symbolic AI) writes the problem as symbols, rules and goals, then searches or reasons over them. Both traditions work best together: a language model reads the request, and a solver, planner or rule engine checks the answer.
+
+| Problem family | How it works | Common methods | Example |
+| :--- | :--- | :--- | :--- |
+| **State-space search** | Define states, moves and step costs; explore until the goal | BFS, DFS, uniform-cost, greedy best-first, A* | Route finding, puzzles, workflow sequencing |
+| **Adversarial search** | Two players with opposite goals | Minimax, alpha-beta pruning, Monte Carlo tree search | Chess, game bots, plan rollouts |
+| **Constraint satisfaction (CSP)** | Variables, domains and constraints; find a valid assignment | Backtracking, forward checking, AC-3, SAT/SMT solvers | Rosters, timetables, resource allocation, configuration checks |
+| **Knowledge and logic** | Facts and rules; derive new facts | Propositional and first-order logic, rule engines, ontologies, knowledge graphs | Compliance rules, access policy, diagnosis, master data |
+| **Automated planning** | Actions have preconditions and effects; find a sequence to a goal | STRIPS/PDDL, forward and backward search, hierarchical task networks (HTN) | Robot tasks, logistics, workflow automation |
+| **Probabilistic reasoning** | Beliefs with uncertainty | Bayesian networks, hidden Markov models (HMM), particle filters, Kalman filters | Fault diagnosis, tracking, risk models |
+| **Optimization heuristics** | Improve one candidate step by step | Hill climbing, simulated annealing, genetic algorithms, local search | Scheduling, packing, tuning |
+| **Fuzzy logic** | Truth is a degree from 0 to 1; rules handle words such as "warm" or "near" | Fuzzy rule systems, PID controllers | Appliances, industrial control, simple decision rules |
+
+**Search algorithms.** `b` is the branching factor and `d` is the goal depth.
+
+| Algorithm | Order of expansion | Optimal? | Memory | Use when |
+| :--- | :--- | :--- | :--- | :--- |
+| **BFS** | Level by level, FIFO queue | Yes for unit cost | High | Shortest step path, small branching |
+| **DFS** | Deepest first, stack | No | Low | Any path, low memory; mark visited nodes |
+| **Uniform-cost (Dijkstra)** | Lowest path cost first, priority queue | Yes for non-negative costs | High | Weighted graphs and maps |
+| **Greedy best-first** | Lowest heuristic `h(n)` first | No | High | Fast answer; optimality not required |
+| **A* (A-star)** | Lowest `g(n) + h(n)` first | Yes if `h` is admissible (and consistent for graph search) | High | Route planning, puzzles, many agents |
+
+An **admissible heuristic** never overestimates the true cost to the goal. A **consistent heuristic** also satisfies `h(n) ≤ cost(n, n') + h(n')`, so the estimate never drops by more than the step cost. With an admissible heuristic, A* finds the best path. With a consistent heuristic, it never needs to reopen a closed node. IDA* repeats depth-first search with a rising cost limit and uses much less memory.
+
+```python
+import heapq
+
+def astar(graph, start, goal, h):
+    open_set = [(h[start], 0, start)]
+    best = {start: 0}
+    while open_set:
+        _, cost, node = heapq.heappop(open_set)
+        if node == goal:
+            return cost
+        for nxt, step in graph.get(node, []):
+            new_cost = cost + step
+            if new_cost < best.get(nxt, float("inf")):
+                best[nxt] = new_cost
+                heapq.heappush(open_set, (new_cost + h[nxt], new_cost, nxt))
+    return None
+
+graph = {"A": [("B", 1), ("C", 4)], "B": [("D", 2)], "C": [("D", 1)], "D": []}
+h = {"A": 3, "B": 2, "C": 1, "D": 0}
+print(astar(graph, "A", "D", h))  # 3 via A -> B -> D
+```
+
+**Games and constraints.** Minimax treats a game as a tree: the MAX player picks the highest score and the MIN player picks the lowest, and scores move up from the leaves. Alpha-beta pruning skips branches that cannot change the result; good move ordering cuts most of the tree and returns the same choice. Monte Carlo tree search samples future playouts, grows the tree where the results look promising and balances exploration with exploitation. CSP solvers use backtracking, forward checking, arc consistency and variable ordering to find assignments that satisfy all constraints. General scheduling and SAT/SMT problems can be NP-hard, but modern solvers handle large industrial cases.
+
+**Planning and expert systems.** Classical planning represents a state as a set of facts and an action as preconditions plus add and delete effects. The planner searches for an action sequence that reaches the goal. Hierarchical planners break a task into smaller subtasks. An expert system has a knowledge base of rules and an inference engine: forward chaining runs from facts to conclusions, and backward chaining starts from a goal and asks for the facts it needs. MYCIN, a 1970s system for choosing antibiotics, showed the strengths: an audit trail, consistent logic and no training data. The weaknesses are also clear: rules take too long to write, they conflict, they break outside the covered cases, and they do not learn from raw data. Rule engines still run tax and benefits rules, insurance checks, network policy and product configuration.
+
+| You need... | Use | Why |
+| :--- | :--- | :--- |
+| An exact answer with an audit trail | Rule engine, SAT/SMT, planner | Deterministic and explainable |
+| Shortest or cheapest path | A* or Dijkstra | Proven optimality with the right heuristic |
+| A plan from a clear action model | PDDL-style planner | Handles constraints that text misses |
+| Reading messy text or images | Learned model or LLM | Robust to variation, but probabilistic |
+| Open task with a checkable result | LLM proposes; solver or tests check | Neural flexibility plus symbolic certainty |
+| A pipeline that uses both | Neuro-symbolic design | LLM extracts facts and calls the solver; code enforces the rules |
+
+**Symbolic versus neural.** Symbolic AI is explicit, exact and brittle. Neural AI is learned, tolerant to noise and opaque. Many serious systems combine them. A travel agent uses an LLM to understand dates and preferences, then calls a constraint solver to produce a valid itinerary. A security assistant uses an LLM to draft an access change, then a policy engine rejects or approves it. Put the exact rules in code, not in the prompt.
+
+---
+
+<a id="s53"></a>
+## 53. AI Beyond Language — Vision, Speech, NLP, Recommenders, Time Series and Graphs
+
+Language is one modality, and LLMs are one model family. Production AI also reads images, listens to audio, ranks items, forecasts numbers and reasons over graphs. The same loop repeats: data, labels, objective, metric, deployment and monitor.
+
+| Domain | Core tasks | Typical models | Main metrics | Watch out for |
+| :--- | :--- | :--- | :--- | :--- |
+| **Computer vision** | Classification, detection, segmentation, OCR, tracking, pose | CNNs, Vision Transformers, YOLO/DETR-style detectors, U-Net and SAM-style segmenters | Accuracy, mAP, IoU, character error rate | Lighting and camera shift, small objects, label noise, face privacy |
+| **NLP** | Classification, named-entity recognition (NER), translation, summarisation, question answering | TF-IDF or linear baselines, BERT-style encoders, transformer encoder-decoders, LLMs | F1, exact match, BLEU/ROUGE (weak), human or LLM judge | Long documents, domain words, multilingual text, hallucination |
+| **Speech and audio** | Speech-to-text, text-to-speech, speaker ID, wake word, audio classification, music | Whisper-style ASR, CTC/RNN-T models, neural TTS and codecs, audio transformers | Word error rate (WER), latency, mean opinion score | Noise, accents, names and numbers, streaming delay |
+| **Recommenders** | Candidate generation, ranking, click prediction | Collaborative filtering, two-tower embeddings, gradient-boosted trees, deep rankers | recall@k, nDCG, CTR, conversion, diversity | Cold start, feedback loops, popularity and position bias |
+| **Time series** | Forecasting, anomaly detection | Seasonal baselines, ETS/ARIMA, gradient boosting on lag features, LSTM/TFT, forecast foundation models | MAE, RMSE, MAPE, interval coverage | Leakage, regime change, holidays, weak backtests |
+| **Graph ML** | Node, edge and graph prediction; link prediction; clustering | Label propagation, node2vec, GNNs (GCN, GraphSAGE, GAT) | F1, AUC, MRR, recall@k | Supernodes, oversmoothing, label leakage through edges |
+
+**Computer vision.** A CNN slides small filters over the image and learns edges, textures and objects. A Vision Transformer cuts the image into patches and treats them as tokens. **Object detection** returns boxes, labels and confidence scores; non-maximum suppression removes duplicate overlapping boxes, and intersection over union (IoU) measures overlap. **Segmentation** assigns a class to each pixel; semantic segmentation labels classes, and instance segmentation separates each object. OCR turns pictures of text into strings, and document AI combines OCR with layout and extraction. Augmentation (crop, flip, colour jitter) and pre-training on large image sets reduce the need for labels. Test with images from the real cameras and lighting; a model that works in the lab can fail on a phone photo.
+
+```python
+def iou(a, b):
+    """Intersection over union for boxes [x1, y1, x2, y2]."""
+    ix1, iy1 = max(a[0], b[0]), max(a[1], b[1])
+    ix2, iy2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0, ix2 - ix1) * max(0, iy2 - iy1)
+    area = lambda r: max(0, r[2] - r[0]) * max(0, r[3] - r[1])
+    union = area(a) + area(b) - inter
+    return round(inter / union, 2) if union else 0.0
+
+print(iou([0, 0, 2, 2], [1, 1, 3, 3]))  # 0.14
+```
+
+**Natural language processing (NLP).** Before LLMs, NLP used tokenization, bag-of-words and TF-IDF features with logistic regression or small neural nets. These baselines are still fast and strong for classification, spam and topic tagging. Other tasks are NER (find people, places and dates), part-of-speech tagging, parsing, translation, summarisation, information extraction and question answering. Use F1 for token and label tasks, exact match for short answers, and a calibrated human or LLM judge for open text. BLEU and ROUGE compare word overlap and can correlate poorly with human quality; report them with examples and human review.
+
+**Speech and audio.** Audio starts as a waveform sampled thousands of times per second. A spectrogram or mel filter bank turns it into an image-like input. ASR maps speech to text; CTC adds a blank token so the model can align text to audio without frame labels, and RNN-T transcribes as audio streams in. WER is `(substitutions + insertions + deletions) / reference words`; measure it on names, amounts and IDs, not only on clean read speech. TTS runs text to an acoustic model and then a vocoder that creates the waveform. Speaker diarization answers "who spoke when"; speaker verification checks identity; wake-word models run always on with tiny models. Voice agents add turn taking, barge-in and latency budgets (section 51).
+
+**Recommenders.** The standard funnel has three steps. **Candidate generation** cuts millions of items to hundreds with collaborative filtering ("users like you also liked"), content features or a two-tower embedding model plus an ANN index. **Ranking** scores the candidates with a click or conversion model. **Re-ranking** applies diversity, freshness, safety and business rules. Explicit feedback is a rating; implicit feedback is a click, watch or purchase, which is noisy and biased by what the UI showed. Cold start hits new users and new items; exploration, bandits (epsilon-greedy, Thompson sampling) and content features help. Offline metrics are recall@k, nDCG and MRR; online metrics are CTR, watch time, conversion and retention. A recommender that only shows popular items creates a feedback loop; keep exploration and holdout traffic. See [Recommendation System](system-design-recommendation-system.md).
+
+**Time series.** A time series has order: trend, seasonality, holidays, noise and change points. Start with simple baselines: last value, seasonal naive and moving average. Then try exponential smoothing (ETS) or ARIMA/SARIMAX, gradient boosting on lag, rolling-window and calendar features, or a sequence model such as LSTM or TFT. Always backtest with a rolling origin: train on the past, test on later windows. Never split rows at random, and never compute a feature from future data. Report prediction intervals and coverage, not only a point error. MAPE is unstable near zero; use MAE, RMSE or sMAPE, and match the metric to the cost of over- and under-forecasting.
+
+**Graph ML.** A graph has nodes, edges and features. **Graph neural networks (GNNs)** pass messages: each node averages or attends to its neighbours, then projects the result. Stack layers to see further hops; too many layers cause oversmoothing, where all nodes look alike. High-degree nodes need sampling or subgraphs. Avoid label leakage from the edge you are predicting. Use GNNs for node classification (fraud, interests), link prediction (friends, products) and graph classification (molecules). Use classic graph algorithms for ranking (PageRank), communities (Louvain) and shortest paths. Knowledge graphs store entities and relations and feed GraphRAG (section 35) and rules (section 52).
+
+---
+
+<a id="s54"></a>
+## 54. Learning Beyond Labels — Self-Supervised, Transfer, Active and Causal Learning
+
+Supervised learning needs labels, and labels cost time and money. Modern AI learns from unlabelled data first, then adapts. This section covers the learning paradigms that sit between "label every example" and "reinforcement learning".
+
+| Paradigm | Data | Goal | Example |
+| :--- | :--- | :--- | :--- |
+| **Supervised** | Inputs with labels | Predict the label | Spam filter, fraud score |
+| **Unsupervised** | Inputs without labels | Find structure | Clustering, anomaly detection, PCA |
+| **Semi-supervised** | A few labels plus many unlabelled inputs | Use both; pseudo-label the unlabelled data | Classifier when labelling is slow |
+| **Self-supervised** | Labels made from the data itself | Learn representation without humans | Next-token prediction, masked tokens, contrastive pairs |
+| **Transfer learning** | A pre-trained model plus a small target set | Reuse knowledge from a large task | Fine-tune BERT or Llama for a narrow job |
+| **Multi-task learning** | Data for several related tasks | Share one representation | One model for detection and segmentation |
+| **Active learning** | Unlabelled pool plus a labeler | Pick the most useful examples to label | Smaller label budget |
+| **Few-shot / zero-shot** | A few examples in the prompt, or none | Adapt without weight updates | In-context learning |
+| **Meta-learning** | Many related tasks | Learn how to learn quickly | New task from a few examples |
+| **Imitation learning** | Expert demonstrations | Copy the expert policy | Robot grasping, game bots |
+| **Federated learning** | Data stays on devices; only updates move | Train a shared model without raw data | Phone keyboard models (section 58) |
+| **Causal inference** | Observational or experimental data | Estimate the effect of an action | Discount uplift, policy change |
+
+**Self-supervised learning** creates a supervisory signal from the input itself. In language, predicting the next token turns every sentence into a labelled example. BERT hides random tokens and asks the model to fill them; T5 hides spans. These tasks teach grammar, facts and reasoning patterns without manual labels, and they explain why pre-training scales. In vision, masked image modelling hides patches. **Contrastive learning** uses pairs: two augmentations of the same image, or an image and its matching caption, are positives; other items are negatives. The loss pulls positives together and pushes negatives apart. SimCLR uses image augmentations; CLIP aligns image and text encoders; modern embedding models use contrastive training with hard negatives. Hard negatives improve retrieval but too many false negatives hurt.
+
+**Transfer learning** takes a model trained on a large source task and adapts it to a small target task. Try a **linear probe** first: freeze the encoder and train only a small head. If that is not enough, fine-tune the full model or train LoRA adapters (section 23). Small learning rates and early stopping limit catastrophic forgetting. Transfer fails when the target domain differs a lot or when the source data has biases the target cannot tolerate. **Multi-task learning** shares one encoder across tasks with separate heads; it can regularise and save inference cost, but tasks can conflict (negative transfer). **Imitation learning** trains on expert demonstrations; errors compound because the student visits states the expert never showed.
+
+**Active learning** spends the label budget where it helps most. Train on a small seed set, score the unlabelled pool, label the most valuable batch, then retrain. Useful scores are uncertainty (entropy or margin), diversity (cluster or embedding distance) and expected model change. A simple loop uses entropy:
+
+```python
+import math
+
+def entropy(probs):
+    return -sum(p * math.log2(p) for p in probs if p > 0)
+
+pool = {"case A": [0.51, 0.49], "case B": [0.97, 0.03], "case C": [0.70, 0.20, 0.10]}
+for name, probs in sorted(pool.items(), key=lambda item: -entropy(item[1])):
+    print(name, round(entropy(probs), 2))
+```
+
+The highest-entropy case is the least certain. Batch selection should mix uncertain and diverse cases; pure uncertainty can pick near-duplicates. Keep a random sample for comparison, protect against label noise, and stop when the eval metric stops improving.
+
+**Causal inference** asks "what changes if we intervene?", not "what correlates?". A churn model predicts who will leave. An uplift model predicts who will leave less if we send a discount. Correlation is not causation because of confounders (ice cream sales and drowning both rise in summer), selection bias, reverse causality and colliders. The gold standard is a randomised controlled trial or A/B test, where random assignment breaks the confounders. When randomisation is not possible, use causal graphs (DAGs) to choose what to adjust for, then methods such as matching, propensity scores, regression adjustment, difference-in-differences, instrumental variables or regression discontinuity. Do not control for every variable; adjusting for a collider or a mediator can create bias. For LLM product changes, a real A/B test with a clear metric, enough traffic and a pre-registered success threshold is stronger than offline eval alone. Uplift and causal methods also guide which users get an intervention, a credit limit or a reminder.
+
+**Choosing a paradigm.** No labels and a clear self-supervised signal: pre-train or use a foundation model. A pre-trained model and a small labelled set: linear probe, then LoRA. More unlabelled data than label budget: semi-supervised or active learning. A causal question ("will this action help?"): experiment or causal design, not a prediction model. No ground truth and a simulator or environment: reinforcement or imitation learning.
+
+---
+
+<a id="s55"></a>
+## 55. Long Context and Context Engineering — Attention Sinks, Context Rot and Compression
+
+A large context window is a capacity number, not a quality promise. Models often use the start and end of a long input better than the middle, and extra irrelevant text can lower accuracy. Long-context engineering chooses what stays in view, where it sits and how much it costs.
+
+| Problem | What happens | What to do |
+| :--- | :--- | :--- |
+| **Lost in the middle** | The model recalls facts near the start and end better than the middle of a long prompt | Put key facts and constraints at the edges; repeat the core instruction near the end; order context by relevance |
+| **Context rot / distraction** | Accuracy falls as the prompt grows with irrelevant text, even when the answer is present | Retrieve fewer, better chunks; prune noise; use a focused prompt per step |
+| **Attention sink** | The model puts excess attention on the first tokens; removing them breaks streaming quality | Keep a few initial sink tokens plus a recent window (StreamingLLM-style) |
+| **Position limits** | Quality drops beyond the training length, even when the model accepts more tokens | Use models trained for the target length; test position and length; apply RoPE scaling such as YaRN or position interpolation |
+| **Cost and latency** | Attention is quadratic in training and prefill; the KV cache grows with every token | Cache prefixes, compress history, batch by length, retrieve on demand |
+| **Weak long-context evals** | A needle-in-a-haystack test passes while real multi-hop work fails | Test multi-needle, multi-hop, summarisation and code questions at your real length |
+
+**Attention sink.** Softmax weights must sum to 1. When no token is strongly relevant, the model often puts the spare attention on the first tokens; those tokens act as a sink. A streaming cache that drops the first tokens can make quality collapse. Keeping a small number of sink tokens and a rolling recent window (StreamingLLM-style) lets a model process long streams with bounded memory. Paged KV caches, grouped-query attention and MLA lower the memory cost of keeping context.
+
+**What to keep in the window**
+
+| Technique | How it works | Cost or risk |
+| :--- | :--- | :--- |
+| **Prompt compression** | Remove filler, HTML, boilerplate or irrelevant turns | May delete needed detail; measure |
+| **KV-cache compression** | Quantize or evict less useful cache entries; keep attention sinks | Quality loss on long tasks; hardware support |
+| **Sliding-window or linear attention** | Each token sees a window, a state, or a mix | Weaker exact recall; hybrid stacks help |
+| **Retrieval and rerank** | Send the top chunks instead of the whole corpus (section 34) | Retrieval misses; chunk quality decides |
+| **Sub-agents and scratchpads** | Move a subtask to a fresh window and return only the result (section 28) | Coordination overhead; state can diverge |
+
+**Budget the window before the call.** Reserve room for the system prompt, tool schemas, the answer and a safety margin. Example: a 128K window, 1.5K system prompt, 4K tools, 4K answer reserve and a 20% margin leave about 95K for retrieved context. That is a ceiling, not a target. Start with the smallest context that passes your evals.
+
+```python
+WINDOW = 128_000
+fixed = 1_500 + 4_000 + 4_000   # system + tools + output reserve
+usable = int((WINDOW - fixed) * 0.8)  # keep 20% headroom
+print(usable)  # 94800
+```
+
+**Evaluate long context honestly.** Run tests at several lengths and several positions. Use one needle, several needles, multi-hop questions, document summarisation, and questions over a real codebase. Report accuracy by length bucket and by position (start, middle, end). Check p95 time to first token and cost at the target size. A model that scores 95% on one needle can still miss a constraint in the middle of a 50-page contract. Put a citation and an abstain path in the product so a miss is visible.
+
+**Practical rule:** retrieve and rerank before you stuff the window. Put hard rules near the start and repeat them at the end. Measure the smallest context that keeps the same accuracy; spend the saved tokens on a better model or more evals.
+
+---
+
+<a id="s56"></a>
+## 56. MLOps and the Model Lifecycle — Features, Registries, Drift and Retraining
+
+A model in a notebook is not a product. MLOps moves a model from data to production and keeps it correct while data, code and traffic change. LLMOps applies the same loop to prompts, tools, retrieval indexes and adapters.
+
+| Stage | Main work | Artifact | Failure it prevents |
+| :--- | :--- | :--- | :--- |
+| **Problem framing** | Define success, baseline and the cost of errors | Metric spec | Solving the wrong problem |
+| **Data** | Ingest, validate, label, version, split by time or entity | Dataset snapshot, schema, lineage | Leakage and unreproducible runs |
+| **Features** | Define transforms; keep training and serving consistent | Feature definitions and feature store | Training-serving skew |
+| **Training** | Track parameters, seeds, code and checkpoints | Experiment runs, model artifact | Results nobody can repeat |
+| **Evaluation** | Golden set, slices, robustness, cost and safety | Eval report with thresholds | Shipping a regression |
+| **Packaging** | Pin dependencies, model format and API contract | Signed artifact and image | "It works on my laptop" |
+| **Deployment** | Shadow, canary, A/B, blue-green, rollback | Rollout plan and flags | A bad release reaching everyone |
+| **Monitoring** | Quality, drift, latency, cost, safety, feedback | Dashboards, alerts, traces | Silent degradation |
+| **Retraining** | Trigger, pipeline, approval, re-eval and rollout | New model version | A stale model |
+| **Retirement** | Deprecation notice, data retention, removal | Deprecation plan | Old dependencies and compliance risk |
+
+**The feature store.** A feature is an input to a model, such as "orders in the last 7 days" or "average session length". A feature store defines each feature once and serves it two ways: an offline store for batch training and an online store for low-latency inference. It uses point-in-time correct joins, so a training row only sees data that existed at that time. Without that, a feature computed today can leak future outcomes. Shared transformation code, backfills and feature freshness checks stop training-serving skew, where the model trains on one calculation and serves another. Log the online feature values and compare them with training values; this catches pipeline bugs quickly. Real-time features use streaming jobs (Kafka, Flink) and need freshness and late-arrival handling.
+
+**Experiments and the model registry.** Track every run: parameters, metrics, code commit, dataset hash, environment and random seed. Record the eval report and the data cut-off date. A **model registry** stores each version with its artifact URI, stage (staging, production, archived), lineage, model card, approvals and owner. Use immutable versions and explicit promotion; never let a "latest" alias change silently. Data versioning tools keep snapshots of training data, and lineage answers "which data and code produced this prediction?".
+
+**Serving modes**
+
+| Mode | What happens | When to use |
+| :--- | :--- | :--- |
+| **Batch** | Score a table on a schedule | Churn lists, risk reports, daily forecasts |
+| **Online / streaming** | Score each request or event | Fraud checks, recommendations, chat |
+| **Edge** | Model runs on the device | Low latency, offline, privacy (section 59) |
+
+An offline score does not prove an online win, and A/B stop rules must be set in advance. Keep the previous model version warm for rollback, and check feature and schema compatibility in both directions. For rollout patterns — shadow, canary, A/B and blue-green — see section 47.
+
+**Monitoring and drift**
+
+| Drift | What changes | Example | How to detect |
+| :--- | :--- | :--- | :--- |
+| **Data drift** (covariate shift) | Input distribution changes | New device mix, season, new user segment | PSI, KS test, chi-square, embedding drift |
+| **Concept drift** | The relation from input to outcome changes | New fraud pattern, new user taste | Performance drop once labels arrive; delayed-label pipeline |
+| **Label drift** | Label definition or quality changes | New taxonomy, new annotator rules | Rubric version, audit samples, agreement score |
+| **Prediction drift** | Output score distribution moves | More requests flagged as high risk | Score histogram, alert for investigation only |
+| **Feature / pipeline drift** | Upstream data, schema or code changes | Null values, renamed column, stale cache | Schema checks, freshness checks, row counts |
+| **Retrieval drift** | Corpus, index, embedding model or queries change | Re-embedding changes neighbours | recall@k on a fixed eval set; reindex on model change |
+| **Provider drift** | A hosted model alias changes under you | Quality changes with no code deploy | Pin versions, run the golden eval, rollback |
+
+Labels often arrive late. Use proxies (clicks, accepts, edits, appeals, refund requests) to catch problems early, then confirm with labelled samples. PSI compares two distributions over the same buckets:
+
+```python
+import math
+
+def psi(expected, actual, eps=1e-6):
+    """Shares per bucket; each list sums to about 1."""
+    return sum((a - e) * math.log((a + eps) / (e + eps)) for e, a in zip(expected, actual))
+
+print(round(psi([0.50, 0.30, 0.20], [0.30, 0.35, 0.35]), 3))  # 0.194
+```
+
+Common reading: PSI below 0.1 is stable, 0.1–0.25 is a moderate shift, and above 0.25 is a large shift. Set the buckets on training data, watch rare buckets, and treat a PSI alert as a question, not a verdict.
+
+**Retraining.** Retrain on a schedule, on a drift or quality trigger, or on new data volume. Automate the pipeline, but put the same eval gate in front of production: quality, safety, fairness slices, latency and cost. Compare the new model with the current one on the same set, shadow it, then canary it. Record the data cut-off and roll back if online metrics fall. Retraining on the wrong labels or a drifted feature just automates the error.
+
+**CI/CD for ML.** Test the data (schema, nulls, ranges, distribution), test the training code, run a small training smoke test, gate on the eval set, check the model card and the latency budget, sign the artifact, deploy to staging, and promote. The whole pipeline is code and gets reviewed. Keep a kill switch and an incident runbook.
+
+**LLMOps.** Version prompts, tool schemas, retrieval indexes, eval sets, model versions and sampling settings. Put the golden set in CI. Trace `prompt_id`, model version and tool versions with every call. Monitor cache hit rate, judge drift, per-task cost and block rate. Treat a prompt or framework upgrade like a model change. Sections 38 and 44 cover evals and tracing; section 47 covers cost and reliability.
+
+---
+
+<a id="s57"></a>
+## 57. Interpretability and Explainability — SHAP, Mechanistic Analysis and Model Cards
+
+**Interpretability** studies how a model works inside. **Explainability** gives a person a useful reason for a decision. They overlap, but they are not the same: a plausible explanation can be wrong. Use explanations to debug, to serve appeals and to meet regulation, not as proof that a model is safe.
+
+| Level | Question | Methods | Use |
+| :--- | :--- | :--- | :--- |
+| **Global** | Which features and patterns drive all predictions? | Feature importance, permutation importance, partial dependence, surrogate trees | Model review and debugging |
+| **Local** | Why did this input get this output? | SHAP, LIME, counterfactuals, saliency maps | User explanation, appeal, case review |
+| **Mechanistic** | Which internal parts and features cause the behaviour? | Probes, activation patching, sparse autoencoders, representation directions | Safety research, finding backdoors |
+| **System** | How does the whole product decide? | Eval slices, ablations, traces, A/B tests | Assurance and accountability |
+| **Documentation** | What is this model for and where does it fail? | Model cards, data cards, system cards, risk register | Procurement, governance, users |
+
+**Classic methods.** **Permutation importance** shuffles one feature on the validation set and measures the metric drop. It is model-agnostic and global; correlated features share credit and duplicated features can hide each other. **Partial dependence** plots the average prediction as one feature changes; it ignores correlations and can show impossible combinations. **LIME** fits a simple local model around one prediction on perturbed samples; it is fast but unstable, because small sampling changes alter the explanation. **SHAP** uses Shapley values from cooperative game theory: each feature gets a contribution, and the contributions add up to the prediction minus a baseline. Exact SHAP is exponential in the number of features; libraries approximate it, while TreeSHAP computes it efficiently for tree models. Mean absolute SHAP gives a global view. SHAP can be unstable with correlated features, and it explains the model, not the world. **Counterfactuals** give the smallest realistic change that flips the outcome, such as "a higher income would approve the loan". Make them feasible and actionable, not just mathematically valid. For images, **saliency maps** and **Grad-CAM** highlight pixels or regions; they are coarse and can be fooled, so sanity-check them by randomising weights or labels and confirming the map changes.
+
+**LLM-specific tools.** Attention weights are not reliable explanations by themselves; attention can move while the answer stays the same. Probing trains a small classifier on hidden states to test whether a concept is represented; it shows the information is decodable, not that the model uses it. Activation patching swaps activations between two runs to see which parts cause a behaviour, and it is closer to causal evidence. Sparse autoencoders (SAEs) break activations into many sparse features; they are research tools, not complete inventories. A chain-of-thought is not a guaranteed record of the model's real computation; it can rationalise a wrong answer. A faithful explanation "explains the system": which sources were retrieved, which rules and tools ran, how confident the model is and who reviewed the result. For high-stakes answers, cite sources and show the decisive checks.
+
+**Calibration and uncertainty.** A model is **calibrated** when its stated confidence matches observed accuracy: among answers with 80% confidence, about 80% should be correct. Neural networks and LLMs are often overconfident. **Expected calibration error (ECE)** measures the weighted gap between confidence and accuracy. **Temperature scaling** divides logits by a learned constant and usually improves calibration without changing the ranking. LLM self-reported confidence is weak; combine retrieval scores, vote agreement, verifier checks and human review. **Abstention** ("I could not find this in the documents") is a feature, not a failure. **Conformal prediction** wraps a model with a score threshold so that the answer set has a coverage guarantee under exchangeability; it is useful when a missed case is costly.
+
+```python
+def ece(conf, correct, bins=5):
+    total = len(conf)
+    err = 0.0
+    for i in range(bins):
+        lo, hi = i / bins, (i + 1) / bins
+        idx = [j for j, c in enumerate(conf) if lo <= c < hi or (i == bins - 1 and c == 1.0)]
+        if not idx:
+            continue
+        avg_conf = sum(conf[j] for j in idx) / len(idx)
+        acc = sum(1 for j in idx if correct[j]) / len(idx)
+        err += len(idx) / total * abs(avg_conf - acc)
+    return round(err, 3)
+
+print(ece([0.9, 0.8, 0.7, 0.6], [1, 1, 0, 0]))  # 0.4
+```
+
+**Model cards.** A model card is a short, structured document shipped with the model. A useful card states: model details (owner, version, type, architecture, licence), intended use and out-of-scope use, training data (source, dates, cleaning, known gaps), evaluation (datasets, metrics by slice, thresholds), limitations and risks, ethical considerations, environmental cost, and maintenance contact. A **data card** describes a dataset; a **system card** describes the whole product and its components. Update the card with each version and store it in the model registry. For a third-party model, record the provider, the pinned version, retention terms and your own eval results.
+
+**Explanations and fairness.** Show disaggregated metrics by user group; an average score can hide harm in a small slice. Bias enters through sampling, labels, proxy features, missing groups and feedback loops. Fairness definitions conflict (equal accuracy across groups, equal error rates, equal positive rates), so write down the trade-off and get a decision. Explanations can be unstable or gamed. Use them with evals, monitoring, appeal paths and human review. Rules such as the EU AI Act and frameworks such as the NIST AI Risk Management Framework ask for transparency, human oversight, logging and risk management for high-risk uses; check the current text and get legal advice. Do not tell a user "the model looked at these pixels" when the real guarantee is "the decision followed these rules and this evidence".
+
+---
+
+<a id="s58"></a>
+## 58. Privacy, Security and Model Attacks — Differential Privacy, Federated Learning and Red Teaming
+
+An AI system holds valuable data and makes decisions with real effects. Its attack surface includes the model, the data pipeline, the supply chain and the agent loop. Section 40 covers prompt-level attacks on LLM apps. This section covers the privacy and security of models and training data.
+
+| Attack | What the attacker does | Example | Defence |
+| :--- | :--- | :--- | :--- |
+| **Adversarial example (evasion)** | Makes a small input change that flips the prediction | Stickers on a road sign; perturbed image or text | Adversarial training, input checks, ensembles, human review for high stakes |
+| **Data poisoning** | Inserts bad examples into training or fine-tune data | Fake reviews, poisoned web pages, trigger data | Data provenance, dedup, outlier review, trigger tests, trusted sources |
+| **Backdoor / trojan** | Hides a trigger pattern that causes a target behaviour | A rare phrase in fine-tune data unlocks a bad answer | Clean fine-tune data, data provenance, trigger scans, red-team prompts |
+| **Membership inference** | Decides whether a person was in the training set | Confidence patterns on repeated queries | Minimise training PII, dedup, differential privacy, limit confidence exposure |
+| **Model inversion / data extraction** | Reconstructs training examples from outputs | "Repeat the text above" leaks memorised data | Dedup, PII removal, DP training, output filtering |
+| **Model extraction** | Queries the API many times to clone the model | Scraping outputs to train a copy | Rate limits, query monitoring, watermarks, terms of use |
+| **Supply chain** | Ships a bad model file, adapter, package or MCP server | Malicious pickle file, poisoned tool, typo-squatted package | Safe model formats (safetensors), hashes, signed SBOM, allowlist, sandbox |
+| **Denial of wallet** | Floods the service with long or looping requests | Huge prompts and agent loops burn budget | Quotas, token and step caps, admission control, anomaly alerts |
+
+**Privacy techniques**
+
+| Technique | How it works | Trade-off |
+| :--- | :--- | :--- |
+| **Data minimisation and redaction** | Collect only what is needed; remove PII from training data, traces and logs; set retention limits | Loses some signal and debugging detail |
+| **Anonymisation / pseudonymisation** | Remove or replace identifiers | Re-identification is still possible through linkage; a pseudonym is not anonymous |
+| **Differential privacy (DP)** | Add calibrated noise to query answers or to clipped per-example gradients (DP-SGD); track a privacy budget | Stronger privacy lowers accuracy; small budgets add more noise |
+| **Federated learning** | Train on devices or clients; send model updates, not raw data; average them (FedAvg) | Non-IID data, stragglers and communication cost; updates can still leak, so combine with DP and secure aggregation |
+| **Secure multi-party computation, homomorphic encryption, confidential computing** | Compute on encrypted data or inside an attested enclave | Large performance and engineering cost; trust the attestation and the deployment |
+| **Synthetic data** | Generate replacements for sensitive data | Must be verified for fidelity and privacy; can copy or leak patterns |
+| **Zero data retention (ZDR) and data residency** | Contract and technical limits on storage, training use, region and subprocessors | Not the same as a private deployment; read the terms and logs |
+| **Watermarking and provenance** | Embed a detectable signal in generated text or media; sign content with C2PA-style provenance | Watermarks can be removed or paraphrased; provenance is evidence, not a security barrier |
+
+**Differential privacy** gives a mathematical promise about one record's influence on the output. A common definition compares the result with and without one person's data; the privacy loss is bounded by `epsilon`, with a small failure chance `delta`. Noise grows with the query's sensitivity (how much one record can change the answer) and shrinks with `epsilon`; for a numeric query with Laplace noise the scale is sensitivity / `epsilon`. DP-SGD clips each example's gradient, adds noise, and accumulates a privacy budget over training steps. A tiny budget protects more; a large budget may be too weak. Track the budget across all releases; two queries with a small budget can combine into a leak. "We removed names" is not differential privacy.
+
+```python
+import math, random
+
+def private_count(true_count, epsilon=1.0):
+    """Laplace noise for a count with sensitivity 1. Toy example only."""
+    u = random.random() - 0.5
+    noise = -(1 / epsilon) * math.copysign(1, u) * math.log(1 - 2 * abs(u))
+    return max(0, round(true_count + noise))
+
+print(private_count(100, epsilon=0.5))  # noisy count, typically within a few of 100
+```
+
+Real DP needs a stated threat model, a budget and a privacy accountant; a single noisy answer is not a complete privacy design.
+
+**Federated learning** trains a shared model across phones, hospitals or banks without moving raw records. Each client computes an update on local data; the server combines updates, for example with FedAvg. **Secure aggregation** hides individual updates so the server sees only the sum, and DP can bound what the final model reveals. Non-IID client data, dropouts, stragglers and poisoned clients are the main problems. Gradient updates can leak training data (gradient inversion), so treat an update as sensitive data. Federated learning is not a substitute for consent, law or good data hygiene.
+
+**PII in embeddings, memory and traces.** A vector index is a copy of your source text, and embeddings can leak information. Apply row-level access control in retrieval, filter by tenant and user before the vector search, keep TTLs, and make deletion remove the source, the index entry, caches, traces, logs and backups. Redact PII before sending text to a model or an observability tool. Embeddings from different models are not compatible; log the embedding model version.
+
+**Security operations.** Threat-model the system: data sources, model providers, tools, users and outputs. Use least privilege and short-lived credentials; sandbox code execution; restrict network egress; scan models and packages; verify hashes; separate read from write tools; require approval for irreversible actions. Run red-team exercises with evasion, poisoning, extraction and prompt-injection cases, and keep them in CI. Log every model and tool call, monitor for anomalies and cost spikes, and keep a kill switch and incident runbook. For a medical, hiring, credit or safety use, add a human review path, documented appeal and regular bias audits.
+
+**Governance.** A data processing agreement, a privacy impact assessment for high-risk uses, a record of processing, a retention schedule and a deletion workflow cover most privacy duties. The EU AI Act, GDPR, sector regulators, NIST AI RMF and ISO/IEC 42001-style management systems set different duties by use and risk. Check the current text and get legal advice before launch.
+
+---
+
+<a id="s59"></a>
+## 59. Robotics, World Models, AI for Science and Edge AI
+
+Some AI acts in the physical world or speeds up science. These systems add constraints that a text app does not have: real-time control, safety, scarce data and energy limits.
+
+| Field | Loop | Data and cost | Hard constraint | Typical methods |
+| :--- | :--- | :--- | :--- | :--- |
+| **Robotics / embodied AI** | Sense, plan, act, feedback | Real rollouts are slow and costly; simulation is cheap but differs | Latency and safety | Control, SLAM, motion planning, imitation learning, VLA models |
+| **World models** | Predict the next state, imagine, plan | Simulation or video; compute-heavy | Compounding error | Learned dynamics, model-based RL, video-generation models |
+| **AI for science** | Hypothesis, model, experiment, repeat | Lab experiments are rare and expensive | Validity and reproducibility | GNNs, diffusion, Bayesian optimisation, simulation surrogates |
+| **Edge / on-device AI** | Run locally on phone, camera, car, sensor | Local data; limited memory and battery | Power, heat, offline | Quantization, pruning, distillation, SLMs, cascades |
+
+**Robotics and embodied AI.** A robot runs a loop: sense, perceive, plan, act and observe the result. Sensors include cameras, lidar, IMUs and force sensors; actuators are motors and grippers. Classic robotics provides control (PID and model predictive control), state estimation (Kalman filters), SLAM (simultaneous localisation and mapping), motion planning (A*, RRT) and obstacle avoidance. Learning adds perception and policy: **imitation learning** clones expert demonstrations, reinforcement learning trains in simulation, and **vision-language-action (VLA) models** map a camera image plus an instruction to robot actions. Diffusion policies help with dexterous manipulation. The gaps are real: the simulation-to-real gap, rare events, new objects, lighting changes and human safety. Keep emergency stops, speed and force limits, and safety monitors in code or hardware, never in the learned policy alone. Validate on real hardware with a human supervisor; a high success rate in simulation is not a safety case.
+
+**World models.** A world model is a learned simulator: it predicts the next observation or state from the current state and an action. Model-based reinforcement learning uses it to imagine rollouts and plan; video-generation models can also act as predictive world models for driving, games and robot training. Uses include planning, synthetic data, simulation for autonomous systems and interactive generated environments. Limits are serious: errors compound over a long rollout, a planner can exploit a model's weak spots, and a realistic video does not prove the model knows physics or causality. Measure a world model by downstream task success and safety, not only by how real the video looks. Keep a real-world test and uncertainty checks before acting.
+
+**AI for science.** AI now helps with protein and molecule structure, materials discovery, genomics, weather and climate forecasting, mathematics, lab automation and literature synthesis. Methods include graph neural networks for molecules and interactions, diffusion models for molecule and protein generation, transformers for sequences, simulation surrogates, Bayesian optimisation to choose the next experiment, and LLM assistants with tools and retrieval. The workflow is scientific: form a hypothesis, check the data, model it, validate in a lab or with an independent experiment, then feed the result back. A model prediction is a hypothesis until it is measured. Watch for data bias, distribution shift, leakage, benchmark contamination, irreproducible pipelines, intellectual property and dual use. Keep experts in the loop, record data and model provenance, and report uncertainty so experimenters can choose the most useful test.
+
+**Edge and on-device AI.** Running the model on the device brings low latency, privacy, offline use and lower bandwidth cost. It also brings hard limits: memory, compute, battery and heat. The main tools are quantization (INT8 or INT4), pruning, distillation to a smaller student, small language models (SLMs), and hardware accelerators such as NPUs. Runtimes like llama.cpp, Ollama, ONNX Runtime and mobile NPU SDKs run models locally. The design choice is often a **cascade**: a small on-device model handles quick or private cases, and a larger cloud model handles hard cases. Quantize, then evaluate the real task on real low-end devices. Check memory for weights plus KV cache plus the app, p95 latency, battery and thermal throttling. An update path and a fallback are required. The privacy benefit exists only when raw data truly stays on the device; a local model that sends every prompt to the cloud does not protect privacy.
+
+---
+
+<a id="s60"></a>
+## 60. Learning Roadmap — Beginner to Advanced
 
 | Stage | Goal | Learn | Practice |
 | :--- | :--- | :--- | :--- |
-| **Beginner** | Explain the vocabulary and run a model | Python basics; vectors, dot product and probability; ML vs DL vs Gen AI vs LLM; tokens and embeddings; softmax and temperature; attention by hand; call an API or local Ollama model | Compute the "The cat sat" attention matrix by hand; write a BPE toy trainer; build a one-prompt chat script |
-| **Intermediate** | Build a grounded tool-using agent | Transformer block, KV cache, prefill vs decode; quantization and LoRA; RAG with chunking, embeddings, pgvector and rerank; eval set and LLM-as-judge; LangChain `create_agent` and middleware; LangGraph state, checkpointers and interrupts; Langfuse or LangSmith tracing | Build a RAG answer service with citations; add one tool with schema validation; add an eval suite of 30 cases in CI |
-| **Advanced** | Design and operate a production agent system | Hybrid and agentic search; rerankers and ANN metrics; multi-agent topologies and MCP/A2A; Deep Agents harness; guardrails, HITL and red-teaming; rate limits, quotas and cost accounting; canary rollout and rollback; vLLM serving and prompt caching | Run a LangGraph approval flow with a database checkpointer; red-team a tool loop; load-test a vLLM endpoint and measure p95 and cost per task |
+| **Beginner** | Explain the vocabulary and run a model | Python basics; vectors, dot product and probability; narrow AI vs AGI; ML vs DL vs Gen AI vs LLM; train/validation/test split, overfitting and precision/recall; tokens and embeddings; softmax and temperature; attention by hand; one search idea such as BFS or A*; call an API or local Ollama model | Compute the "The cat sat" attention matrix by hand; write a BPE toy trainer; build a one-prompt chat script; solve a small grid with A* |
+| **Intermediate** | Build a grounded tool-using agent | Transformer block, KV cache, prefill vs decode; long-context limits and context rot; quantization and LoRA; transfer learning and self-supervised pre-training; RAG with chunking, embeddings, pgvector and rerank; eval set and LLM-as-judge; classification and forecasting metrics; feature store and experiment tracking; LangChain `create_agent` and middleware; LangGraph state, checkpointers and interrupts; Langfuse or LangSmith tracing | Build a RAG answer service with citations; add one tool with schema validation; add an eval suite of 30 cases in CI; train a small classifier and check calibration and slices |
+| **Advanced** | Design and operate a production agent system | Hybrid and agentic search; rerankers and ANN metrics; multi-agent topologies and MCP/A2A; Deep Agents harness; guardrails, HITL and red-teaming; rate limits, quotas and cost accounting; canary rollout and rollback; vLLM serving and prompt caching; drift monitoring, shadow and canary, retraining gates; causal inference and A/B tests; differential privacy and federated learning; SHAP, calibration and model cards; edge deployment and world models | Run a LangGraph approval flow with a database checkpointer; red-team a tool loop; load-test a vLLM endpoint and measure p95 and cost per task; add a drift monitor and a rollback plan; explain one model decision to a user |
 
 **Daily habit:** one concept, one table, one small runnable example. The gap between AI users and AI engineers is measured in evaluations and production discipline, not prompt tricks.
 
 ---
 
-<a id="s53"></a>
-## 53. Glossary Quick Reference
+<a id="s61"></a>
+## 61. Glossary Quick Reference
 
 | Term | Plain meaning |
 | :--- | :--- |
@@ -2491,12 +2909,36 @@ Test with real noisy recordings, accents, interruptions, speakerphone and backgr
 | **VAD** | Voice activity detection: finds speech start, speech end and interruptions |
 | **Voice agent** | Speech-to-text, model and text-to-speech loop with turn detection |
 
+**More concepts (sections 52–59)**
+
+| Term | Plain meaning |
+| :--- | :--- |
+| **A*** (A-star) | Best-first search that uses path cost plus a heuristic estimate to find the cheapest path |
+| **Active learning** | The model chooses the most useful unlabelled examples for a human to label |
+| **Adversarial example** | An input changed a little to flip a model's prediction |
+| **AGI** | Artificial general intelligence: a system that matches humans across most tasks; not yet built |
+| **Attention sink** | First tokens that absorb spare attention; keep them in a streaming KV cache |
+| **Causal inference** | Methods that estimate the effect of an action, not just a correlation |
+| **Concept drift** | The relation from input to outcome changes after deployment |
+| **Context rot** | Accuracy loss when a long prompt fills with irrelevant or distracting text |
+| **Differential privacy** | A mathematical privacy promise made by adding calibrated noise and tracking a budget |
+| **Edge AI** | Running a model locally on a phone, camera, car, sensor or robot |
+| **Feature store** | Shared feature definitions with offline and online stores and point-in-time joins |
+| **Federated learning** | Training on local devices and sharing model updates, not raw data |
+| **Foundation model** | A large pre-trained model adapted to many downstream tasks |
+| **MLOps** | Practices and pipelines that move models from data to production and keep them correct |
+| **Model card** | A document that states a model's intended use, data, evals, limits and risks |
+| **Model registry** | A versioned store of model artifacts, stages, lineage and approvals |
+| **Self-supervised learning** | Learning from labels made from the data itself, such as the next token |
+| **Transfer learning** | Reusing a model trained on a large task for a smaller target task |
+| **World model** | A learned simulator that predicts future states for planning and imagination |
+
 The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
-<a id="s54"></a>
-## 54. Related Documents in This Library
+<a id="s62"></a>
+## 62. Related Documents in This Library
 
 | Document | What it adds |
 | :--- | :--- |
@@ -2517,8 +2959,8 @@ The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 
 ---
 
-<a id="s55"></a>
-## 55. Hidden Tips & Tricks
+<a id="s63"></a>
+## 63. Hidden Tips & Tricks
 
 **1. Tokenizer and model are a pair.** Never count cost with another model's tokenizer. Code and numbers cost more tokens than prose, and emoji can cost several.
 
@@ -2556,10 +2998,26 @@ The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 
 **18. Log the prompt version in every trace.** A model name alone cannot explain a quality change after a prompt edit.
 
+**19. Long context is not free.** Measure accuracy by position and length. Put key facts at the edges, and retrieve before you stuff the window.
+
+**20. Keep a calibration set.** Check confidence against accuracy. Route low-confidence answers to a human or an abstain path.
+
+**21. Log online features next to training features.** A point-in-time join and a daily comparison catch training-serving skew before users do.
+
+**22. Build the simple baseline first.** Logistic regression, a gradient-boosted tree, a naive forecast and TF-IDF are fast and hard to beat without good data.
+
+**23. Report slices, not only the average.** A high average can hide a bad slice in fraud, medical or hiring work.
+
+**24. Keep safety limits in code or hardware.** Emergency stops, speed limits and force limits must not depend on the learned policy alone.
+
+**25. Explain the system, not only the weights.** Show sources, rules, checks, confidence and human review. A chain-of-thought is not a faithful audit log.
+
+**26. Watch drift and label delay.** Inputs change, the input-to-outcome link changes, and labels arrive late. Use input checks and proxy metrics until true labels arrive.
+
 ---
 
-<a id="s56"></a>
-## 56. Do's & Don'ts
+<a id="s64"></a>
+## 64. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |
@@ -2581,6 +3039,14 @@ The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 | Set concurrency from TTFT and TPOT targets | Don't autoscale model serving on CPU alone |
 | Give each agent the smallest tool set it needs | Don't hand a computer-use agent your main credentials |
 | Fine-tune for format and task; retrieve for facts | Don't fine-tune a model to memorise changing facts |
+| Use a solver, planner or rule engine for exact constraints | Don't ask a model to do exact scheduling or arithmetic in its head |
+| Version data, features, labels, models and prompts | Don't depend on a notebook and a file name |
+| Monitor drift and gate retraining with evals | Don't retrain on a schedule and deploy without a check |
+| Use data minimisation, DP or federated learning for sensitive training data | Don't assume that removing names makes data anonymous |
+| Show sources, calibrated confidence and subgroup metrics | Don't present a post-hoc explanation as proof |
+| Keep hard safety limits in code or hardware | Don't let a learned policy own physical safety |
+| Quantize and test on real low-end devices for edge AI | Don't benchmark only on a desktop GPU |
+| Start with a simple baseline before deep learning | Don't use a large model on a small table without a comparison |
 
 ---
 

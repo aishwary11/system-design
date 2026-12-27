@@ -6,7 +6,7 @@
 
 # Glossary — System Design Terms in Plain English
 
-<sub>158 TERMS · 9 GROUPS · 14 MIN READ</sub>
+<sub>174 TERMS · 9 GROUPS · 14 MIN READ</sub>
 
 </div>
 
@@ -1026,6 +1026,102 @@ Per-span telemetry for model and tool calls — prompt, completion, token counts
 A versioned store for prompt templates, separate from application code, so a prompt change can be reviewed, rolled back and evaluated like a release.
 **Failure it prevents:** a prompt edited in production with no diff, no owner and no way to restore the previous behaviour.
 **Go deeper:** [AI tooling map](ai-agent-frameworks.md#15-ai-tooling--deployment-map).
+
+<a id="foundation-model"></a>
+### Foundation model
+A large model pre-trained on broad data and adapted to many downstream tasks, usually through prompting or fine-tuning.
+**Failure it prevents:** building a separate model from scratch for every task and paying the training cost each time.
+**Go deeper:** [AI all-in-one §1](ai-all-in-one.md#s1).
+
+<a id="self-supervised-learning"></a>
+### Self-supervised learning
+Training on labels created from the data itself, such as the next token or a masked token, without human annotation.
+**Failure it prevents:** waiting for a labelled dataset before a model can learn from raw text, images or audio.
+**Go deeper:** [AI all-in-one §54](ai-all-in-one.md#s54).
+
+<a id="transfer-learning"></a>
+### Transfer learning
+Reusing a model trained on a large source task and adapting it to a smaller target task by fine-tuning or a simple head.
+**Failure it prevents:** training a new model from zero when a pre-trained model already holds useful features.
+**Go deeper:** [AI all-in-one §54](ai-all-in-one.md#s54).
+
+<a id="active-learning"></a>
+### Active learning
+A loop where the model selects the most uncertain or diverse unlabelled examples for a human to label next.
+**Failure it prevents:** spending a label budget on easy examples that add little signal.
+**Go deeper:** [AI all-in-one §54](ai-all-in-one.md#s54).
+
+<a id="causal-inference"></a>
+### Causal inference
+Methods that estimate the effect of an intervention from experiments or observational data, not just a correlation.
+**Failure it prevents:** shipping an action because it correlates with a good outcome when a confounder causes both.
+**Go deeper:** [AI all-in-one §54](ai-all-in-one.md#s54).
+
+<a id="feature-store"></a>
+### Feature store
+A central definition of model inputs, served by an offline store for training and an online store for inference with point-in-time joins.
+**Failure it prevents:** training-serving skew, where a feature is computed one way for training and another way in production.
+**Go deeper:** [AI all-in-one §56](ai-all-in-one.md#s56).
+
+<a id="model-registry"></a>
+### Model registry
+A versioned catalog of model artifacts with stage, owner, lineage, eval report and approval status.
+**Failure it prevents:** an unnamed model file in production with no owner, no eval history and no rollback path.
+**Go deeper:** [AI all-in-one §56](ai-all-in-one.md#s56).
+
+<a id="model-card"></a>
+### Model card
+A short document that states a model's intended use, training data, eval results, limits, risks and owner.
+**Failure it prevents:** users and reviewers discovering a model's failure modes only after it is in production.
+**Go deeper:** [AI all-in-one §57](ai-all-in-one.md#s57).
+
+<a id="concept-drift"></a>
+### Concept drift
+The change in the relation between inputs and outcomes after deployment, which can make a model stale.
+**Failure it prevents:** trusting a model whose accuracy fell silently because the world changed.
+**Go deeper:** [AI all-in-one §56](ai-all-in-one.md#s56).
+
+<a id="context-rot"></a>
+### Context rot
+Accuracy loss when a long prompt fills with irrelevant text or distractors, even when the answer is present.
+**Failure it prevents:** assuming a larger context window means the model uses every token well.
+**Go deeper:** [AI all-in-one §55](ai-all-in-one.md#s55).
+
+<a id="attention-sink"></a>
+### Attention sink
+First tokens that absorb excess attention mass; streaming caches keep a few of them so quality does not collapse.
+**Failure it prevents:** evicting the first tokens from a rolling KV cache and breaking long-stream generation.
+**Go deeper:** [AI all-in-one §55](ai-all-in-one.md#s55).
+
+<a id="differential-privacy"></a>
+### Differential privacy (DP)
+A mathematical privacy promise made by adding calibrated noise and tracking a privacy budget over releases.
+**Failure it prevents:** assuming that removed names cannot be linked back to a person.
+**Go deeper:** [AI all-in-one §58](ai-all-in-one.md#s58).
+
+<a id="federated-learning"></a>
+### Federated learning
+Training a shared model on local devices or clients and sending model updates, not raw records, to a server.
+**Failure it prevents:** collecting sensitive raw data centrally when the training signal can stay on the device.
+**Go deeper:** [AI all-in-one §58](ai-all-in-one.md#s58).
+
+<a id="adversarial-example"></a>
+### Adversarial example
+An input changed by a small amount to flip a model's prediction or cause a wrong output.
+**Failure it prevents:** trusting a model on inputs that an attacker can edit, such as images, text or audio.
+**Go deeper:** [AI all-in-one §58](ai-all-in-one.md#s58).
+
+<a id="world-model"></a>
+### World model
+A learned simulator that predicts future observations or states from the current state and an action.
+**Failure it prevents:** planning from a model that cannot predict the consequence of its own actions.
+**Go deeper:** [AI all-in-one §59](ai-all-in-one.md#s59).
+
+<a id="edge-ai"></a>
+### Edge AI
+Running inference locally on a phone, camera, car, sensor or robot instead of a remote data centre.
+**Failure it prevents:** sending private or high-volume data to the cloud when a small local model can answer in time.
+**Go deeper:** [AI all-in-one §59](ai-all-in-one.md#s59).
 
 ---
 

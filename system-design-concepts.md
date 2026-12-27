@@ -275,6 +275,8 @@ console.log(findNode("user:42"));   // always the SAME node while ring is unchan
 
 Used in: DynamoDB/Cassandra, Memcached/Redis client-side sharding, CDN edge caches, load balancers that need sticky routing.
 
+**Rendezvous hashing (HRW — highest random weight).** Skip the ring. For each key, compute a score with every node (`hash(key, node)`) and pick the highest score. Adding or removing a node moves about `1/N` of keys and leaves the rest in place. Every client gets the same answer with no shared ring state; it is easy to implement for small-to-medium pools and multi-site replication. The cost is O(N) hashes per lookup, so consistent hashing with virtual nodes is still the default for very large pools. Weighted rendezvous lets a larger node take more keys.
+
 ---
 
 ## 3. CAP Theorem
@@ -336,6 +338,8 @@ Read it 500 ms later? Consistent (eventually).
 ```
 
 Rule of thumb: start ACID for anything involving money/truth; add BASE components (caches, analytics, feeds) around it deliberately.
+
+**Isolation levels decide what concurrent transactions may see.** Read uncommitted sees dirty data. Read committed stops dirty reads but allows a row to change between two reads (non-repeatable read) and new rows to appear (phantom). Snapshot isolation (MVCC) gives each transaction a stable snapshot but can allow write skew. Serializable is the strongest and prevents all of these, at a cost in concurrency. Most databases default to read committed or snapshot isolation, not serializable — so use explicit locks, `SELECT ... FOR UPDATE`, a unique constraint or a version check for invariants that span rows. See `postgresql-features.md` §12 for MVCC, locks and the anomaly table.
 
 ---
 
@@ -555,6 +559,8 @@ COMMIT;                       -- both or neither — no half state
 ```
 
 **Why it exists:** dual-write (call DB, then call Kafka from the app) has a race — DB commit succeeds, process crashes before Kafka call → event permanently lost. The outbox makes the DB the single source of truth for both data *and* events. (Debezium CDC on the outbox table is an even more decoupled variant — see `kafka-features.md`.)
+
+**Inbox pattern (the other half).** The consumer stores each processed `event_id` in an inbox table in the same transaction as its side effect. If the same message arrives again, the insert fails and the handler skips it. This turns at-least-once delivery into effectively-once processing without relying on the broker.
 
 ---
 
@@ -791,7 +797,9 @@ function getUser(id) {
 // On update: db.updateUser(...); redis.del(`user:${id}`);   // invalidate, don't write-through
 ```
 
-**Eviction** when full: LRU (recency), LFU (frequency), TTL (age) — Redis `allkeys-lru` etc. **Invalidation is the hard problem**: delete-on-write + short TTL backstop; PostgreSQL `LISTEN/NOTIFY` for cross-service invalidation (`postgresql-features.md` §5). **Stampede**: many requests miss simultaneously on expiry → add TTL jitter or a single-filler lock (Redis `SETNX`).
+**Eviction** when full: LRU (recency), LFU (frequency), TTL (age) — Redis `allkeys-lru` etc. **Invalidation is the hard problem**: delete-on-write + short TTL backstop; PostgreSQL `LISTEN/NOTIFY` for cross-service invalidation (`postgresql-features.md` §5).
+
+Cache failure modes — stampede, avalanche, penetration, hot key and big key — are in `interview-qa.md` §76; a full design is in `system-design-distributed-cache.md`. Check coherence: after a write, all readers must see the same value, or a short TTL must bound the stale window.
 
 ---
 
@@ -989,7 +997,7 @@ COMMIT PREPARED 'global-order-1';
 -- any NO, or coordinator timeout → ROLLBACK PREPARED 'global-order-1';
 ```
 
-**The catch:** if the coordinator crashes *after* prepare, participants block holding locks — they cannot decide alone. 2PC works inside one database system (XA) but is avoided across microservices.
+**The catch:** if the coordinator crashes *after* prepare, participants block holding locks — they cannot decide alone. 2PC works inside one database system (XA) but is avoided across microservices. Three-phase commit (3PC) adds a pre-commit phase and a timeout rule to reduce blocking, but it still cannot make a safe decision under a network partition and is rarely used.
 
 | | 2PC | Saga |
 | -- | --- | ---- |
@@ -1081,6 +1089,8 @@ Degraded mode: serve cached HTML for the homepage and keep checkout available.
 | Feature flags | turn off non-critical features under load | product must accept reduced functionality |
 | Static fallback | serve last-known-good cached content | data may be stale |
 
+**Admission control** is the front-door version: cap the work that enters, not just reject it after it queues. Pair it with timeouts and a retry budget so clients do not amplify the overload.
+
 **Bulkhead isolation.** A bulkhead partitions resources so one slow dependency or tenant cannot exhaust the whole service. Give each dependency its own bounded pool (threads, connections, in-flight requests) and reject when that pool is full; a shared pool lets one 30-second downstream turn every endpoint into a timeout. Per-tenant concurrency caps are the same pattern at the customer boundary. Size each pool from the dependency's own limit — the sum of all pools must fit the backend's connection budget — and monitor queue depth per pool, not just globally.
 
 Pairs with: backpressure (§21) to slow producers before shedding, rate limiting (§12) to cap per-client load, circuit breaker (§11) so downstream failures trigger degradation, and timeouts & hedging (§40) so rejected requests fail fast elsewhere.
@@ -1147,6 +1157,7 @@ Eventual          replicas converge if writes stop; reads may be stale (DNS, sea
 | Model | What it guarantees | Typical cost | Where you meet it |
 | ----- | ------------------ | ------------ | ----------------- |
 | Linearizable | single point-in-time global order | quorum / leader round trip per op | etcd, ZooKeeper, Spanner |
+| Causal consistency | causally related ops stay ordered; concurrent ops may differ | track dependencies with vector clocks or session tokens | collaborative apps, feeds |
 | Read-your-writes | own writes visible | route user to leader / a replica with their writes | most user-facing APIs |
 | Monotonic reads | no going backwards | pin a user to one replica | session reads |
 | Eventual | convergence when writes stop | nothing | DNS, search, analytics |
@@ -1328,7 +1339,7 @@ Health checks matter more than the registry: a "healthy" instance serving errors
 | North–south | API gateway | authN/authZ, TLS termination, rate limiting, routing, WAF |
 | East–west | Sidecar per service | mTLS, retries, timeouts, circuit breaking, tracing |
 
-Application code stays unaware of the east–west policy; the sidecar enforces it.
+Application code stays unaware of the east–west policy; the sidecar enforces it. The same proxy idea has a few names: **sidecar** (one proxy per instance), **ambassador** (a proxy that fronts one external dependency), and **adapter** (a proxy that translates one interface to another).
 
 | | API Gateway | Service Mesh |
 | -- | ----------- | ------------ |
@@ -1426,7 +1437,7 @@ function backoff(attempt, baseMs = 100, capMs = 10_000) {
 ## 40. Timeouts & Hedging
 
 **Problem:** a request's latency = its slowest subcall; one outlier (GC pause, noisy neighbor) drags the p99 of the whole system, and waiting forever for it is worse than failing fast.
-**Idea:** **timeouts** bound every call, **deadlines** bound the *total* budget (propagate remaining time down the call graph), **hedging** duplicates slow calls to another replica and takes the first answer.
+**Idea:** **timeouts** bound every call, **deadlines** bound the *total* budget (propagate remaining time down the call graph), **hedging** duplicates slow calls to another replica and takes the first answer. Hedged requests are **speculative execution** for RPCs: run a copy only after a delay or on a p99 signal, cancel the loser and cap the extra load.
 
 | Tool | What it does | Example |
 | ---- | ------------ | ------- |
@@ -1457,7 +1468,9 @@ two nodes with no communication: both at L=1 — same timestamp, no causality �
 | Vector clocks (§19) | causal order | **yes** | Dynamo (2007), Riak |
 | HLC (hybrid) | causal + near-wall-clock | no | CockroachDB, MongoDB |
 
-**HLC** = physical ms + a logical counter: timestamps that *look* like wall clock (good for UX, logs) but stay safe under skew. For conflict *detection* (two replicas wrote the same key), only vector clocks suffice — see §19.
+**HLC (hybrid logical clock)** = physical ms + a logical counter: timestamps that *look* like wall clock (good for UX, logs) but stay safe under skew. For conflict *detection* (two replicas wrote the same key), only vector clocks suffice — see §19.
+
+Use a **monotonic clock** for elapsed time and timeouts, not wall time; NTP can step the clock and a **leap second** can make wall time repeat or jump. Log wall time for humans, but compute durations with a clock that never goes backwards.
 
 ---
 
@@ -1611,6 +1624,7 @@ Cells are not free: duplicate capacity, routing complexity, cross-cell data move
 | Rolling | replace instances gradually (K8s default) | redeploy previous version | both versions live together — schema must be backward-compatible |
 | Blue-green | two full environments; switch the router | instant: flip back | 2× infra; DB still shared — schema must be compatible |
 | Canary | 1–5% of traffic to the new version; watch SLOs (§45); ramp up | route 100% back | small blast radius; needs metrics + alerts |
+| Shadow / traffic mirroring | copy live requests to the new version; compare responses, show nothing to users | discard the shadow path | extra load; side effects must be blocked or sandboxed |
 | Feature flags | ship code hidden; toggle per user/group | flip a flag — no deploy | flag sprawl; flags must be cleaned up |
 
 ```text
@@ -1619,6 +1633,8 @@ traffic ──► canary 2% ──► watch error budget / latency ──► ram
 ```
 
 Best practice is a stack: **canary + feature flags + error-budget monitoring + automated rollback**, with migrations designed backward-compatible (additive columns, dual writes) so old and new code can coexist during any of these.
+
+For readiness gating, graceful connection draining and rolling-update mechanics, see `system-design-code-deployment.md`; for chaos experiments and runbooks, see `devops-features.md` §12. A backup is not tested until a restore has run.
 
 ### Feature flags: the operational half of deployment
 
@@ -1648,7 +1664,7 @@ Do not evaluate a percentage flag with `Math.random()` per request: the user fli
 ## 48. Geospatial Indexing (Geohash & S2)
 
 **Problem:** "venues within 5 km of me" — scanning every point is too slow, and (lat, lng) pairs don't sort into one key that supports range queries.
-**Idea:** **geohash**: encode (lat, lng) into a base32 string where *longer prefixes = smaller boxes* and nearby points share prefixes — a normal string index (B-tree §32) now serves "near me". **Quadtrees** split space into 4 recursively; **S2/H3** (Google/Uber) use spherical cells; PostGIS uses R-tree (GiST).
+**Idea:** **geohash**: encode (lat, lng) into a base32 string where *longer prefixes = smaller boxes* and nearby points share prefixes — a normal string index (B-tree §32) now serves "near me". **Quadtrees** split space into 4 recursively; **S2/H3** (Google/Uber) use spherical cells; PostGIS uses R-tree (GiST). Geohash is one example of a **space-filling curve**: it maps 2-D space onto a 1-D key. Morton (Z-order) and Hilbert curves do the same; Hilbert keeps neighbours closer in key order, which reduces false neighbours.
 
 | Point | Geohash prefix | What it tells you |
 | --- | --- | --- |
@@ -1985,6 +2001,7 @@ The practical pattern is a **short-lived access JWT (5–15 min) plus a refresh 
 
 - **RBAC** is the default: roles → permissions, users → roles. Easy to reason about and audit.
 - **ABAC** is for rules a role cannot express: "a support agent may read a customer record only for their region and only during an open ticket".
+- **ReBAC** (relationship-based access control) stores relationships as tuples, such as `doc:42#viewer@user:7` or "member of team X can view folder Y". It handles sharing and hierarchy questions that roles and attributes handle badly and is the model behind Google Zanzibar-style systems. Check the relationship through one policy service and cache the decision only briefly.
 - Keep authorization decisions in one policy service or library, not scattered `if (user.role === 'admin')` checks. The decision should be testable, versioned and logged.
 
 A useful test: name the principal, the resource, the action and the context for every rule. If a check cannot name all four, it is probably an authentication check wearing an authorization costume.
@@ -1992,6 +2009,10 @@ A useful test: name the principal, the resource, the action and the context for 
 ### Secrets and rotation
 
 Never bake a secret into an image or a repository. Load it from a secret manager at runtime, scope it to one service, and rotate it on a schedule with an overlap window: issue the new version, deploy consumers that accept both, switch the producer, then revoke the old version. A rotation that breaks a live consumer is an outage with a security justification.
+
+**Encryption and keys.** Encrypt data in transit (TLS, mTLS inside the network) and at rest. **Envelope encryption** encrypts data with a per-object data key, then wraps that key with a KMS master key (**key management** system); the app never exports the master key. **Certificate rotation** uses short-lived certificates and the same overlap rule; see `networking.md` §5. Back up keys and test the restore; losing a key is losing the data.
+
+**Web, API and data safety.** Encode output to stop **XSS**; use `SameSite` cookies, CSRF tokens or an `Origin` check for **CSRF**; use parameterised queries for **SQL injection**; allowlist outbound hosts for **SSRF**; allow **CORS** only for known origins. Classify **PII**, collect the minimum, redact it in logs and traces, and enforce **data residency** (where data is stored and processed) with region-pinned storage. **Zero trust** means every request is authenticated and authorised, even inside the network.
 
 **Webhook signatures** (HMAC of body + timestamp) and **idempotency keys** (§10) complete the money-flow story (`system-design-payment-system.md`). Security review should also cover the LLM surface — see `agentic-ai-features.md` §9.
 
@@ -2022,14 +2043,16 @@ Realtime:    WebSocket gateway → fan-out (messaging-app, discord docs)
 | :--- | :--- | :--- |
 | Pagination | cursor (opaque) | stable under inserts; offset drifts and gets slower deep |
 | Versioning | additive fields + `/v1` major | never break a field; deprecate with headers and metrics |
-| Errors | RFC 9457 `application/problem+json` | stable `type`/`code`, human message, `trace_id` |
+| Errors | Problem Details (RFC 9457, `application/problem+json`) | stable `type`/`code`, human message, `trace_id` |
 | Idempotency | `Idempotency-Key` on POST | store key → response hash for 24h; retries replay |
 | Concurrency | `ETag` + `If-Match` | optimistic; 412 on stale write |
 | Long-running | `202` + job ID + poll/webhook | do not hold a request open for minutes |
-| Rate limits | `429` + `Retry-After` + quota headers | clients can back off instead of hammering |
+| Rate limits | `429` + `Retry-After` + `RateLimit`/quota headers | clients can back off instead of hammering |
 | Serialization | JSON public, Protobuf internal, Avro events | schema evolution and performance |
 
 **Schema evolution:** add optional fields, never reuse field numbers/tags, and declare compatibility (backward, forward, full) in a schema registry. Use expand/contract migrations: add the new column/field, dual-write/backfill, switch reads, then remove the old one. A breaking change is a new major version or a new event type, not a silent type change.
+
+**Contracts and tests.** Publish an OpenAPI document for REST and a `.proto` schema for gRPC. Use **contract testing** (for example Pact) so the consumer and provider agree on fields, status codes and types before deploy; a mock server alone does not prove the real provider matches. **GraphQL federation** splits one graph across teams: each subgraph owns its types and a router composes them into one schema. Version the schema and check breaking changes in CI.
 
 Pairs with: API gateway vs mesh (§36) — the gateway terminates the public style, the mesh carries the internal one; JSON is the interoperability baseline covered in `mongodb-features.md`.
 
@@ -2039,6 +2062,8 @@ Pairs with: API gateway vs mesh (§36) — the gateway terminates the public sty
 
 **Problem:** "it's fast" and "it scales" are different properties — teams optimize the wrong one and get paged anyway.
 **Idea:** a service is **scalable** if adding resources improves performance proportionally; it is **performant** if it meets latency targets for the current load. **Latency** = time per request; **throughput** = requests per second. They trade off until you attack the bottleneck class itself.
+
+**Scale up vs scale out.** **Vertical scaling** (scale up) gives one machine more CPU, memory or disk — simple, but capped and a single point of failure. **Horizontal scaling** (scale out) adds more machines behind a load balancer — near-unlimited and fault tolerant, but the service must be stateless or share state in a store, and data needs partitioning (§1). Start with the simplest vertical step, then scale out the stateless tier; databases usually scale out through replicas and shards.
 
 ```text
 Load test: 1 node serves 1K QPS @ 20ms.

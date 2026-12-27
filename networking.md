@@ -103,6 +103,8 @@ Teardown: FIN → ACK → FIN → ACK (half-close supported)
 
 **UDP's renaissance:** modern protocols (QUIC, WebRTC, HTTP/3) rebuild reliability *in user space* on UDP to escape TCP's kernel-level constraints (in-kernel connection state, hard-coded congestion control, head-of-line blocking).
 
+**IPv4, NAT and IPv6.** IPv4 has about 4.3 billion addresses, so most networks use private ranges behind **NAT** and share one public address. NAT breaks direct inbound connections (hence STUN/TURN for WebRTC) and hides internal hosts, not users. **IPv6** restores end-to-end addressing with a huge space. Run dual-stack (both `A` and `AAAA` records, happy-eyeballs) during migration, and remember that many cloud networks and mobile carriers are IPv6-first.
+
 ---
 
 ## 3. The Latencies Every Engineer Memorizes
@@ -176,6 +178,8 @@ Client Finished ──▶   → application data can flow
 
 **mTLS in the microservices world:** inside a cluster, every workload gets a short-lived identity cert; the mesh (or the app) verifies both directions. This replaces network-perimeter trust ("we're inside the VPC so we're safe") with per-request cryptographic identity — the answer to "how do services authenticate each other?" in senior interviews.
 
+**Certificate rotation.** A certificate has a name, a key and an expiry. Use short-lived certificates (90 days or less), automate renewal with ACME, and deploy the new certificate before the old one expires — an expired certificate takes the service down as surely as a bad deploy. In a service mesh, workload identity tools such as SPIFFE/SPIRE rotate certificates automatically. Monitor expiry and keep a tested emergency reissue path.
+
 ---
 
 ## 6. DNS — The Internet's Phone Book
@@ -237,6 +241,8 @@ Browser cache → OS cache → [Recursive Resolver (ISP/8.8.8.8/1.1.1.1)]
 
 **Health checks & failover:** active (LB probes `/healthz`) vs passive (failure detection from real traffic). Ejection policies, outlier detection (Envoy), and the **retry storm problem** — retries + health-check flapping = amplification. Always pair retries with budgets/circuit breakers (§`devops-features.md` §12).
 
+**Anycast and BGP.** A global service can advertise the same IP address from many points of presence with **BGP**; each client's routing sends it to the nearest site, and withdrawing a route moves traffic away from an unhealthy site. Anycast spreads DDoS traffic and gives fast failover, but it is coarse: a route change can move many users and break long-lived TCP sessions, so use it for DNS, CDNs and stateless front doors, not for stateful sessions. GeoDNS does a similar job with DNS answers, with TTL delay.
+
 **The interview-grade answer to "L4 or L7?":** both, layered — internet → Global LB (L7, TLS, WAF) → regional NLB (L4, fan-out) → pods. Azure calls this Front Door + Application Gateway; AWS ALB+NLB; GCP a single global HTTP(S) LB does both.
 
 ---
@@ -247,13 +253,16 @@ Browser cache → OS cache → [Recursive Resolver (ISP/8.8.8.8/1.1.1.1)]
 
 **Caching behavior:**
 
+**HTTP caching** is controlled by response headers, and a CDN honors them at the edge:
+
 | Concept | Meaning |
 | :-- | :-- |
 | `Cache-Control: max-age` | Freshness window |
 | `s-maxage` / `stale-while-revalidate` | Shared-cache freshness / serve-stale-then-refresh |
 | `ETag` / `If-None-Match` | Conditional revalidation (304s) |
 | `Vary` | Cache-key dimensions (careful: `Vary: *` disables caching) |
-| Purge / invalidation | Pull CDN content early (CloudFront `CreateInvalidation` — first 1000 paths free) |
+| CDN invalidation (purge) | Pull CDN content early (CloudFront `CreateInvalidation` — first 1000 paths free) |
+| Signed URL / token | Time-limited signed access to private content at the edge (S3/CloudFront, Azure shared access signatures) |
 | Origin shielding | Middle tier limits origin stampedes on popular-miss |
 
 **Push vs pull:** pull (origin-pull on miss) is the default and self-managing; push (prefill) for known-hot content (app releases, viral media).
@@ -332,7 +341,7 @@ VPC (10.0.0.0/16)
 - **Public + cacheable + boring** → REST
 - **Internal + performance-critical + typed** → gRPC (see `agentic-ai-features.md` tool protocols)
 - **True bidirectional with server-initiated** → WebSocket (see `system-design-messaging-app.md`)
-- **One-way server push** → SSE (simpler, HTTP-native, auto-reconnect — LLM streaming's default, `system-design-llm-inference.md`)
+- **One-way server push** → **SSE (Server-Sent Events)** — simpler, HTTP-native, auto-reconnect, and the default for LLM token streaming (`system-design-llm-inference.md`). Use long polling only when a proxy blocks streaming or the client is very old.
 
 **gRPC details worth knowing:** 4 modes (unary, server-stream, client-stream, bidi); deadlines propagate in metadata; load balancing is per-connection (HTTP/2 multiplexes) so client-side LB or proxy-based (Envoy) is required — naive L7 RR under-loads later backends.
 
