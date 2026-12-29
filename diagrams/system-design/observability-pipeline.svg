@@ -55,11 +55,11 @@
 <rect x="521" y="953" width="158" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="521" y="950" width="158" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
 <rect x="524" y="953" width="152" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="600" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
+<text x="600" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Log Object Store</text>
 <rect x="926" y="953" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="926" y="950" width="148" height="62" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
 <rect x="929" y="953" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-<text x="1000" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Object Store</text>
+<text x="1000" y="986" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="bold" fill="#4c1d95">Trace Object Store</text>
 <rect x="526" y="1173" width="148" height="62" rx="12" fill="#0f172a" fill-opacity="0.08"/>
 <rect x="526" y="1170" width="148" height="62" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.4"/>
 <rect x="529" y="1173" width="142" height="56" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>

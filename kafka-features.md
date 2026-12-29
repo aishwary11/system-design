@@ -33,7 +33,7 @@ A quick-reference catalog of Apache Kafka features used in event-driven backends
 ## On this page
 
 <details open>
-<summary><b>18 sections</b></summary>
+<summary><b>19 sections</b></summary>
 
 1. [Core Concepts — Topic, Partition, Offset](#1-core-concepts--topic-partition-offset)
 2. [Topics & Partitions (CLI)](#2-topics--partitions-cli)
@@ -50,9 +50,10 @@ A quick-reference catalog of Apache Kafka features used in event-driven backends
 13. [Dead Letter Queues & Failure Handling](#13-dead-letter-queues--failure-handling)
 14. [Kafka as the Backbone — Classic Use Cases](#14-kafka-as-the-backbone--classic-use-cases)
 15. [Operational Features](#15-operational-features)
-16. [Key Takeaways](#16-key-takeaways)
-17. [Hidden Tips & Tricks](#17-hidden-tips--tricks)
-18. [Do's & Don'ts](#18-dos--donts)
+16. [Production Tool Stack & Basic-to-Advanced Ladder](#16-production-tool-stack--basic-to-advanced-ladder)
+17. [Key Takeaways](#17-key-takeaways)
+18. [Hidden Tips & Tricks](#18-hidden-tips--tricks)
+19. [Do's & Don'ts](#19-dos--donts)
 
 </details>
 
@@ -61,7 +62,7 @@ A quick-reference catalog of Apache Kafka features used in event-driven backends
 ## 1. Core Concepts — Topic, Partition, Offset
 Kafka is best understood through five core terms — the figure traces one topic into its partitions, then opens partition P1 to show what is actually on disk:
 
-![Kafka Partition at a Glance](diagrams/system-design/kafka-partition.svg)
+![Kafka topic, partitions and the anatomy of one partition log](diagrams/system-design/kafka-partition.svg)
 
 *Producers append to a partition; each partition is an independent, ordered log split into segment files with a sparse index. A consumer group assigns each partition to exactly one member, so ordering holds per partition and never across a topic — the committed offset is the replay point.*
 
@@ -450,7 +451,36 @@ kafka-acls.sh --bootstrap-server localhost:9092 --add \
 
 ---
 
-## 16. Key Takeaways
+## 16. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from first topic to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Create topics, produce and consume, explain partitions and offsets | §1–§4 |
+| **Intermediate** | Use consumer groups, keys and ordering, delivery semantics, retention, Connect, Streams and Schema Registry | §4–§12 |
+| **Advanced** | Reason about ISR and acks, transactions, compaction, rebalance protocols, KRaft and MirrorMaker | §6–§9, §15 |
+| **Production** | Plan capacity, monitor lag, control rebalances, secure access, test recovery and upgrade safely | §8, §13, §15 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **CLI and admin** | kafka-topics, kafka-console-producer/consumer, kafka-consumer-groups, kafka-configs, kcat | Topic, group and message operations |
+| **UI** | AKHQ, Kafka UI, Redpanda Console, Kafdrop, Conduktor | Browse topics, groups, lag and messages |
+| **Ops and monitoring** | Cruise Control, Burrow, JMX exporter, Kafka exporter, Prometheus/Grafana, Kafka Manager | Rebalance, broker health, lag slope, under-replicated partitions |
+| **Connect and processing** | Kafka Connect, Debezium, Kafka Streams, ksqlDB, Flink, Confluent Hub connectors | CDC, sink/source jobs and stream processing |
+| **Schema** | Confluent Schema Registry, Apicurio Registry, Avro, Protobuf, JSON Schema | Versioned contracts and compatibility checks |
+| **Replication and DR** | MirrorMaker 2, Cluster Linking, Confluent Replicator | Cross-cluster copies and regional failover |
+| **Deployment** | Strimzi, Confluent for Kubernetes, managed MSK, Confluent Cloud, Redpanda, Aiven | Self-managed or managed clusters |
+| **Security** | SASL/SCRAM, OAuth, mTLS, ACLs, Kafka Authorizer | Authentication, encryption and least privilege |
+| **Testing** | Testcontainers, embedded Kafka, kafka-streams-test-utils | Integration, upgrade and failure tests |
+
+**Production checks:** `acks=all` + `min.insync.replicas` on durable topics; partition count set for peak; cooperative-sticky and static membership; alert on consumer lag slope and under-replicated partitions; rebalance storms reviewed; retention covers worst-case consumer downtime; MirrorMaker lag checked; quotas set per client; schemas compatible; rolling upgrade plan with KRaft and broker compatibility.
+
+---
+
+## 17. Key Takeaways
 
 1. **Kafka is a durable, replayable log** — that's what makes it different from RabbitMQ/Redis queues: consumers read at their own speed and can rewind to the beginning.
 2. **Order is per-partition, parallelism is per-partition** — pick the partition key that matches the ordering you need (usually entity id); never expect global order.
@@ -471,7 +501,7 @@ kafka-acls.sh --bootstrap-server localhost:9092 --add \
 - [Redis Features Guide](redis-features.md) — the lighter-weight queue/cache alternative
 - [System Design Concepts](system-design-concepts.md) — outbox, event sourcing, DLQ
 
-## 17. Hidden Tips & Tricks
+## 18. Hidden Tips & Tricks
 
 The operational "aha"s that never make it into hello-world tutorials.
 
@@ -496,7 +526,7 @@ Parallelism ceiling = partition count. Want to speed up reading by adding consum
 
 **6. Replication factor alone guarantees nothing.** RF=3 with `min.insync.replicas=1` tolerates *zero* broker loss on writes — the durability contract is the pair (`acks=all` + `min.insync.replicas`), not the factor.
 
-## 18. Do's & Don'ts
+## 19. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

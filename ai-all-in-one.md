@@ -11,7 +11,7 @@
 </div>
 
 > [!TIP]
-> **THE GUIDE** — One document for the whole AI stack. It starts with what AI is, moves through classical AI and machine learning, computer vision, speech, recommenders, time series and graphs, then transformers and LLM training, explains Gen AI and agents, and covers embeddings and vector indexes, caching, GPU and distributed training, long context, search types, eval types, the RAG pipeline, RAG types, CAG, KAG, OKF, OAG, PageIndex, types of agents, LangChain, LangGraph, Deep Agents harness, LangSmith, Langfuse, MCP, A2A, routing and gateways, data for AI, realtime voice, MLOps, interpretability, privacy and security, robotics and world models, and production.
+> **THE GUIDE** — One document for the whole AI stack. It starts with what AI is, moves through classical AI and machine learning, computer vision, speech, recommenders, time series and graphs, then transformers and LLM training, explains Gen AI and agents, and covers embeddings and vector indexes, caching, GPU and distributed training, long context, search types, eval types, the RAG pipeline, RAG types, CAG, KAG, OKF, OAG, PageIndex, types of agents, LangChain, LangGraph, Deep Agents harness, LangSmith, Langfuse, MCP, A2A, routing and gateways, data for AI, realtime voice, MLOps, interpretability, privacy and security, robotics and world models, the full production-grade tool stack, and production.
 
 This is the long path from zero to production agents. Every part builds on the part before it. If you already know a part, skim its tables and jump ahead. Every number below is a worked example or an illustrative price; check current provider docs before you budget.
 
@@ -68,7 +68,7 @@ This is the long path from zero to production agents. Every part builds on the p
 42. [LangChain — create_agent, Tools, Middleware and Chains](#s42)
 43. [LangGraph — State Graphs, Checkpointers and Interrupts](#s43)
 44. [LangSmith and Langfuse — Tracing, Prompts and Evals](#s44)
-45. [The Wider Ecosystem — Frameworks, Serving, Search and Eval Tools](#s45)
+45. [The Production-Grade AI Tool Stack — Frameworks, Data, Training, Serving, Safety and Ops](#s45)
 46. [Reference Architecture and Build Order](#s46)
 47. [Cost, Latency, Reliability and Deployment](#s47)
 48. [Model Routing and LLM Gateways](#s48)
@@ -149,6 +149,9 @@ You do not need deep math to understand LLMs. You need five ideas.
 | **Matrix** | A grid of numbers; a table of weights | Model layers, projections |
 | **Dot product** | Multiply matching entries and add them | Similarity scores, attention scores |
 | **Probability** | A number between 0 and 1, or a distribution that sums to 1 | Next-token choice, confidence |
+| **Conditional probability / Bayes** | P(A given B); update a belief with new evidence | Classifiers, tests, diagnoses |
+| **Entropy / cross-entropy** | How uncertain a distribution is; the loss from predicted probabilities | Next-token loss, active learning, compression |
+| **KL divergence** | How far one distribution is from another | RLHF penalty, distillation, drift |
 | **Slope / gradient** | How fast a value changes when an input changes | Training, gradient descent |
 
 Two formulas cover most of the field:
@@ -161,6 +164,8 @@ attention(Q, K, V)     = softmax(Q Kᵀ / √d) V
 **Cosine similarity** is the angle between two vectors. Vectors that point the same way have a value near 1. Orthogonal vectors have 0. Opposite vectors have -1. Embedding search uses this idea.
 
 **Softmax** turns raw scores into probabilities that add to 1. It is used for the final vocabulary choice and for attention weights.
+
+**Cross-entropy** is the loss behind next-token training: reward the probability the model gave to the correct token. **KL divergence** measures how far the learned policy has moved from a reference model; RLHF uses it as a leash so the model does not chase a flawed reward. **Bayes' rule** updates a prior belief with new evidence, which is the basis of spam filters and many risk models.
 
 ```python
 import math
@@ -342,6 +347,18 @@ Reinforcement learning (RL) trains an agent by reward, not by labelled examples.
 | **Value** | Expected future reward from a state |
 
 **Exploration versus exploitation:** try new actions to learn, or use the best known action to gain reward. Q-learning learns a value for state-action pairs. Policy-gradient methods learn the policy directly.
+
+**Main methods**
+
+| Method | Learns | Good for | Watch out for |
+| :--- | :--- | :--- | :--- |
+| **Multi-armed bandit** | Which action pays best; no state | A/B choices, recommendations, pricing | Exploration cost; non-stationary rewards |
+| **Q-learning / DQN** | Value of state-action pairs | Games, control with discrete actions | Slow with huge state spaces |
+| **Policy gradient** | The policy directly | Continuous actions, simple policies | High variance; needs many samples |
+| **Actor-critic** | A policy (actor) plus a value baseline (critic) | Hard control and games | Two models to balance |
+| **PPO** | Clipped policy updates | LLM alignment, robotics | Reward hacking; unstable if the reward is wrong |
+| **Offline RL / imitation** | Policy from logged data or expert demos | Robots, safety-critical domains without live exploration | Distribution shift; the policy meets states the data never showed |
+| **Preference optimization (DPO)** | Model policy directly from chosen and rejected answers | LLM alignment without a reward model | Needs good pairs; can regress other behaviour |
 
 **Why this matters for LLMs:** post-training uses RL. RLHF (reinforcement learning from human feedback) trains a reward model from human preferences, then optimizes the LLM against it with PPO and a KL penalty. Newer reasoning models use RL with verifiable rewards: math answers and unit tests give a clean reward signal. RL is also why agents need budgets and guardrails. A reward that rewards a bad behaviour will get that bad behaviour.
 
@@ -1056,8 +1073,10 @@ Serving an LLM is a memory-bandwidth and scheduling problem. These techniques ex
 | **Speculative decoding** | Decode is sequential and memory-bound | A small draft model proposes tokens; the big model verifies them in one pass |
 | **Quantization** | Weights are too large and decode is bandwidth-bound | Fewer bits per weight |
 | **Prompt / prefix caching** | Repeated long prompts redo the same prefill | Reuse the stored prefill for a shared prefix |
+| **Guided / constrained decoding** | Model emits invalid JSON, SQL or tool arguments | Mask tokens that break a schema or grammar, then validate in code |
+| **Prefill–decode disaggregation** | Long prompts delay other requests on the same GPU | Run prefill and decode on separate GPU pools and pass the KV cache |
 
-**Where models run:** Ollama, llama.cpp and LM Studio run quantized open models locally on CPU or small GPU. vLLM, SGLang, TGI and TensorRT-LLM are high-throughput GPU servers with paged KV caches and continuous batching. Hosted provider APIs serve frontier models behind HTTP. Gateways such as LiteLLM give one OpenAI-style endpoint for many providers with routing, budgets and fallbacks; see [AI Gateway](system-design-ai-gateway.md) and [LLM Inference](system-design-llm-inference.md).
+**Where models run:** Ollama, llama.cpp and LM Studio run quantized open models locally on CPU or small GPU (use ONNX Runtime, ExecuTorch or LiteRT for edge devices). vLLM, SGLang, TGI and TensorRT-LLM are high-throughput GPU servers with paged KV caches and continuous batching. Ray Serve, KServe and BentoML add autoscaling, canary and multi-model routing on Kubernetes; Modal, RunPod, Baseten, Together and Fireworks rent hosted GPU capacity without cluster work. Hosted provider APIs serve frontier models behind HTTP. Gateways such as LiteLLM or Portkey give one OpenAI-style endpoint for many providers with routing, budgets and fallbacks; see [AI Gateway](system-design-ai-gateway.md) and [LLM Inference](system-design-llm-inference.md). Section 45 maps every layer of the production stack.
 
 **Long context:** cost grows quadratically with length and KV memory grows linearly. Models are trained at a modest length then extended with RoPE scaling (position interpolation, YaRN) and more training. Efficient variants are sliding-window, sparse and ring attention. Even with a million-token window, retrieval often beats stuffing: it is cheaper, faster and often more accurate.
 
@@ -2038,9 +2057,11 @@ answer("What is the refund window?")
 ---
 
 <a id="s45"></a>
-## 45. The Wider Ecosystem — Frameworks, Serving, Search and Eval Tools
+## 45. The Production-Grade AI Tool Stack — Frameworks, Data, Training, Serving, Safety and Ops
 
-The landscape changes monthly. This table is a snapshot checked in December 2026; treat versions as orientation and verify against official docs before pinning.
+Production AI is more than a model call. The same stack repeats for every product: data, training, retrieval, orchestration, serving, safety, evaluation, observability and rollout. This section maps the tools to each layer. The landscape changes monthly; names and versions are a December 2026 snapshot. Verify official docs before you pin a tool.
+
+**How to read the map:** start with the minimum stack: one model API or local runtime, one orchestrator, one vector store, one tracing and eval stack, one gateway and one deployment target. Add a layer only when a measured problem asks for it. Keep prompts, tools and evals in your own repo so every tool stays replaceable.
 
 **Agent frameworks and harnesses**
 
@@ -2051,6 +2072,7 @@ The landscape changes monthly. This table is a snapshot checked in December 2026
 | **Deep Agents** | Batteries-included harness on LangGraph | Planning, virtual filesystem, subagents, memory, skills, HITL |
 | **OpenAI Agents SDK** | Lightweight SDK: agents, handoffs, guardrails, tracing | Natural fit for OpenAI models; supports others |
 | **Claude Agent SDK** | Anthropic SDK exposing the loop, tools and context management behind its coding agent | Strong for file, computer and coding work |
+| **Coding-agent harnesses** | Terminal agents with repo tools, shell, tests, diffs and approval gates | Claude Code, OpenAI Codex CLI, Gemini CLI, Aider, OpenCode; run them in a sandbox |
 | **Google ADK** | Agent Development Kit: code-first multi-agent workflows | Integrates Google Cloud and A2A; Python, TS, Go, Java |
 | **Microsoft Agent Framework** | Microsoft's successor to AutoGen and Semantic Kernel | .NET and Python; Azure fit |
 | **CrewAI** | Role-based multi-agent teams and flows | Fast prototypes for role teams |
@@ -2065,13 +2087,52 @@ The landscape changes monthly. This table is a snapshot checked in December 2026
 
 **Low-code builders:** Langflow, Flowise, n8n and Dify are visual builders for agents, RAG and automation. Use them for prototypes and non-developers; export or rebuild when you outgrow them.
 
-**Observability and evaluation**
+**Data, labeling and document parsing**
+
+| Layer | Tools | Pick it when |
+| :--- | :--- | :--- |
+| **Labeling and review** | Label Studio, Argilla, Prodigy, Snorkel (programmatic labels), Scale AI and Surge (managed) | You need human labels, active-learning queues or weak supervision |
+| **Data versioning and lineage** | DVC, LakeFS, Delta Lake, Apache Iceberg, OpenLineage, DataHub | You need reproducible snapshots, time travel or audit lineage |
+| **Data quality** | Great Expectations, Pandera, Deepchecks, Evidently | You want schema, null and distribution checks in CI or production |
+| **Document parsing** | Unstructured, LlamaParse, Docling, PyMuPDF, Apache Tika, Azure Document Intelligence, Tesseract | You ingest PDFs, scans, tables, slides or wikis |
+| **Dataset storage** | S3, GCS, Azure Blob, Parquet, Hugging Face Datasets | You store raw corpora, snapshots and features |
+
+**Training, fine-tuning and experiments**
+
+| Layer | Tools | Pick it when |
+| :--- | :--- | :--- |
+| **Core training** | PyTorch, JAX, Hugging Face Transformers, PyTorch Lightning | You write or fine-tune model code |
+| **Fine-tuning and alignment** | PEFT, TRL, Axolotl, Unsloth, LLaMA-Factory, Hugging Face AutoTrain | You run LoRA, QLoRA, SFT, DPO or RLHF |
+| **Distributed training** | DeepSpeed, PyTorch FSDP, Megatron-LM, NVIDIA NeMo, Ray Train, TorchTitan | You train across many GPUs (section 21) |
+| **Experiment tracking** | W&B, MLflow, Comet, Neptune, TensorBoard | You compare runs, metrics, artifacts and datasets |
+| **Tuning and config** | Optuna, Ray Tune, Hydra | You sweep hyperparameters or manage many configs |
+| **Managed ML platforms** | SageMaker, Vertex AI, Azure Machine Learning, Databricks | You want managed training, notebooks, registry and endpoints |
+| **Training compute** | EC2/GCE/Azure GPU VMs, Kubernetes GPU Operator, Slurm, SkyPilot, Anyscale, Modal, RunPod | You rent GPUs or schedule cluster jobs |
+| **Packaging and supply chain** | safetensors, ONNX, GGUF, TensorRT engines, cosign, SBOM tools | You ship model files safely and reproducibly |
+
+**Features, pipelines and durable workflows**
+
+| Layer | Tools | Pick it when |
+| :--- | :--- | :--- |
+| **Pipeline orchestration** | Airflow, Dagster, Prefect, Flyte, Kubeflow Pipelines, Metaflow, Argo Workflows | You run scheduled batch jobs, re-indexing, evals or retraining |
+| **Feature stores** | Feast, Tecton, Databricks Feature Store, Vertex AI Feature Store, SageMaker Feature Store | You need online and offline features with point-in-time joins |
+| **Streaming data** | Kafka, Flink, Spark Structured Streaming, Debezium | You compute real-time features or change data capture |
+| **Durable execution** | Temporal, Restate, Inngest, Argo, LangGraph checkpointer | A run must survive restarts, retries or a human wait |
+| **Model registry** | MLflow Model Registry, Hugging Face Hub, SageMaker and Vertex registries, container registry | You promote immutable model versions with approvals |
+
+**Observability, evaluation and prompt management**
 
 | Category | Tools |
 | :--- | :--- |
-| **Tracing / observability** | Langfuse, LangSmith, Arize Phoenix (OpenTelemetry/OpenInference), Helicone, Braintrust, W&B Weave, MLflow Tracing, Datadog LLM Observability, OpenLLMetry (Traceloop) |
-| **Evaluation** | RAGAS and TruLens (RAG metrics), DeepEval (pytest-style), promptfoo (CLI suites and red-team), inspect_ai (UK AI Security Institute), garak (adversarial probes) |
-| **Guardrails** | NeMo Guardrails, Guardrails AI, LLM Guard, Microsoft Presidio for PII |
+| **Tracing and observability** | Langfuse, LangSmith, Arize Phoenix (OpenTelemetry/OpenInference), Helicone, Braintrust, W&B Weave, MLflow Tracing, Opik, Datadog LLM Observability, OpenLLMetry (Traceloop), Grafana and Prometheus for dashboards |
+| **Evaluation** | RAGAS and TruLens (RAG metrics), DeepEval (pytest-style), promptfoo (CLI suites and red-team), inspect_ai (UK AI Security Institute), garak (adversarial probes), Arize, Fiddler and Galileo (production monitors) |
+| **Prompt management** | Langfuse and LangSmith prompt versions, PromptLayer, Humanloop, Agenta, or versioned prompt files in git |
+| **Quality and drift monitors** | Evidently, WhyLabs, Arize, Fiddler, Deepchecks, custom eval dashboards on traces |
+| **Cost and quotas** | LiteLLM budgets, Helicone, OpenMeter, Orb, Metronome, cloud billing exports |
+| **Guardrails and safety** | NeMo Guardrails, Guardrails AI, LLM Guard, Llama Guard, Prompt Guard, ShieldGemma, provider moderation (OpenAI, Azure AI Content Safety), Microsoft Presidio for PII, Lakera Guard, Protect AI |
+| **Policy and access** | OPA and Cedar for tool and data policy; a secrets manager such as Vault or cloud KMS; SSO and audit logs |
+| **Privacy and governance** | Presidio, Opacus, OpenDP, Google Differential Privacy, Flower, NVIDIA FLARE, FATE, Gretel, MOSTLY AI, DataHub and OpenLineage |
+| **Rollout and experiments** | LaunchDarkly, Unleash, GrowthBook, Statsig, or your own flag service; A/B tests with pre-set stop rules |
 
 **Vector and search stores**
 
@@ -2084,18 +2145,39 @@ The landscape changes monthly. This table is a snapshot checked in December 2026
 | **Pinecone** | Managed vector service | You prefer not to operate infrastructure |
 | **Elasticsearch / OpenSearch** | Search engine with vectors | Keyword plus vector hybrid in one stack |
 
-**Serving, gateways and protocols**
+**Retrieval, memory, voice and sandboxes**
 
-| Layer | Tools |
-| :--- | :--- |
-| **Local runtime** | Ollama, llama.cpp, LM Studio |
-| **High-throughput serving** | vLLM, SGLang, TGI, TensorRT-LLM |
-| **Model gateways** | LiteLLM, OpenRouter, Portkey (routing, budgets, fallbacks) |
-| **Protocols** | MCP for tools and data; A2A for agent-to-agent |
-| **Training libraries** | Hugging Face Hub, transformers, peft, trl |
-| **Deployment** | FastAPI, Docker, Kubernetes, managed agent runtimes (Bedrock AgentCore, Vertex Agent Engine, Azure AI Foundry) |
+| Layer | Tools | Note |
+| :--- | :--- | :--- |
+| **Embedding and rerank** | OpenAI, Cohere, Voyage, Gemini embeddings; BGE, E5, Nomic, Jina, Qwen; Cohere Rerank, BGE reranker, ColBERT, LLM rerank | Test on your own queries; re-embed on any model change |
+| **Memory** | Mem0, Zep, Letta, Redis, Postgres with pgvector, LangGraph checkpointer and store | Scope per user and tenant; TTL, delete path and audit |
+| **Voice and realtime** | LiveKit Agents, Pipecat, Twilio Voice, Deepgram, AssemblyAI, Whisper, ElevenLabs, Cartesia, Vapi, Retell, Silero VAD | Stream partial transcripts; confirm IDs before actions |
+| **Code sandbox** | E2B, Firecracker, gVisor, Kata Containers, Docker, Modal Sandbox, Daytona | No secrets or open network; CPU, memory and time caps |
+| **Browser and computer use** | Playwright, Puppeteer, Browserbase, Stagehand, VM with VNC | Treat page and screen text as untrusted input |
 
-**How to choose without regret:** keep business logic and tools in plain code, independent of any framework. Pick one orchestrator you understand. Use OpenTelemetry-compatible tracing so vendors can be swapped. Write evaluations before you swap a model or framework.
+**Serving, gateways, protocols and deployment**
+
+| Layer | Tools | Pick it when |
+| :--- | :--- | :--- |
+| **Local runtime** | Ollama, llama.cpp, LM Studio, ONNX Runtime, ExecuTorch, LiteRT | Development, offline use and edge devices |
+| **High-throughput GPU serving** | vLLM, SGLang, TGI, TensorRT-LLM, Triton Inference Server | You own GPUs and need paged KV cache, batching and quantization |
+| **Serving platforms** | Ray Serve, KServe, BentoML, custom FastAPI behind a load balancer | You need autoscaling, canary and multi-model routing on Kubernetes |
+| **Hosted GPU and APIs** | Modal, RunPod, Baseten, Together, Fireworks, Groq, Cerebras, Replicate; OpenAI, Anthropic, Google, Bedrock, Vertex AI, Azure OpenAI | You want capacity without GPU operations, or frontier models |
+| **Batch inference** | Provider batch APIs, Ray Data, Spark | Work is not urgent and unit cost matters |
+| **AI gateways** | LiteLLM, Portkey, OpenRouter, Kong AI Gateway, Cloudflare AI Gateway, Envoy AI Gateway, cloud API management | One door for keys, quotas, routing, cache, fallback and logs |
+| **Protocols** | MCP for tools and data; A2A for agent-to-agent; OpenTelemetry GenAI for traces | You connect agents, tools or observability without custom glue |
+| **Deployment and cloud** | FastAPI, Docker, Kubernetes, Terraform or OpenTofu, GitHub Actions, GitLab CI, ArgoCD, ECS, Cloud Run; Bedrock AgentCore, Vertex AI Agent Engine, Azure AI Foundry | You ship an agent as a service with CI, IaC and rollback |
+
+**Reference stack by stage**
+
+| Stage | Start with | Add when a measured problem appears |
+| :--- | :--- | :--- |
+| **Prototype** | One model API or local runtime, one prompt, an eval set in git, pgvector or a small vector store, Langfuse or LangSmith tracing, FastAPI or serverless | A second model, a framework, a separate vector database |
+| **Internal beta** | Gateway (LiteLLM or Portkey), OpenTelemetry traces, promptfoo or RAGAS in CI, PII redaction, Redis cache, Docker | Guardrail classifiers, quotas, a database checkpointer |
+| **Production** | Pinned model and prompt versions, canary and one-step rollback, per-tenant quotas, DB-backed checkpoints, a sandbox for code tools, SLO alerts, audit logs | Ray Serve or KServe at scale, a workflow engine, fine-tuning |
+| **Multi-tenant or regulated** | Per-tenant keys and budgets, tenant-isolated data and indexes, residency routing, lineage and data catalog, red-team CI, retention policy | Cell-based isolation, dedicated GPUs, DP or federated training for sensitive data |
+
+**How to choose without regret:** keep business logic and tools in plain code, independent of any framework. Pick one orchestrator you understand. Use OpenTelemetry-compatible tracing so vendors can be swapped. Write evaluations before you swap a model, vector store or framework. Keep an exit path: open data formats, a stable internal API and one owner per layer.
 
 ---
 
@@ -2174,6 +2256,19 @@ Levers in order of payoff: shorter contexts (trim tool output, summarise history
 **Rollout and rollback:** version prompts, models, tools and graphs. Run offline evals on the golden set, then shadow on real traffic, then canary 1–5% with auto-rollback on error, latency or quality. Use A/B tests for product metrics. Keep one-step rollback for every prompt or model change. Record model, prompt, tool and dataset versions in traces. Review failed traces weekly. Write an incident playbook: disable a tool, switch provider, lower autonomy, roll back a prompt.
 
 **SLO examples:** p95 TTFT < 2s; p95 chat answer < 8s; error rate < 1%; eval pass rate within 2 points of baseline; cost per task under budget. Define SLOs from user experience, then measure them from traces.
+
+**Production readiness gate.** Do not launch until all rows are true.
+
+| Gate | Evidence |
+| :--- | :--- |
+| **Data and eval** | Golden set, red-team set and data snapshot are versioned; the eval gate passes on the release candidate |
+| **Version pinning** | Model, prompt, tool schema, adapter, index and judge versions are recorded in the release and in traces |
+| **Cost and limits** | Per-user and per-tenant quotas, step limits, token caps and dollar budgets are set and tested |
+| **Security and privacy** | PII is redacted before model and trace calls; tool permissions are least privilege; write actions need approval and an idempotency key; code tools run in a sandbox |
+| **Reliability** | Timeouts, retries, fallback, kill switch, DB-backed checkpoints and a tested one-step rollback exist |
+| **Observability** | Traces, audit log, SLOs and alerts for error, latency, cost, safety and quality are live |
+| **Compliance** | Residency, retention, data-processing terms, human override and appeal path match the use case |
+| **Incident plan** | Runbook covers disable a tool, switch provider, lower autonomy, roll back a prompt or model and contact users |
 
 **MLOps for classical models:** data and feature versioning, a model registry, reproducible training pipelines, data and concept-drift monitoring, scheduled retraining, champion/challenger evaluation and rollback. LLMOps adds prompts as artifacts, eval datasets, judge calibration, cache hit rates and per-token cost tracking.
 
@@ -2833,7 +2928,7 @@ Some AI acts in the physical world or speeds up science. These systems add const
 | :--- | :--- | :--- | :--- |
 | **Beginner** | Explain the vocabulary and run a model | Python basics; vectors, dot product and probability; narrow AI vs AGI; ML vs DL vs Gen AI vs LLM; train/validation/test split, overfitting and precision/recall; tokens and embeddings; softmax and temperature; attention by hand; one search idea such as BFS or A*; call an API or local Ollama model | Compute the "The cat sat" attention matrix by hand; write a BPE toy trainer; build a one-prompt chat script; solve a small grid with A* |
 | **Intermediate** | Build a grounded tool-using agent | Transformer block, KV cache, prefill vs decode; long-context limits and context rot; quantization and LoRA; transfer learning and self-supervised pre-training; RAG with chunking, embeddings, pgvector and rerank; eval set and LLM-as-judge; classification and forecasting metrics; feature store and experiment tracking; LangChain `create_agent` and middleware; LangGraph state, checkpointers and interrupts; Langfuse or LangSmith tracing | Build a RAG answer service with citations; add one tool with schema validation; add an eval suite of 30 cases in CI; train a small classifier and check calibration and slices |
-| **Advanced** | Design and operate a production agent system | Hybrid and agentic search; rerankers and ANN metrics; multi-agent topologies and MCP/A2A; Deep Agents harness; guardrails, HITL and red-teaming; rate limits, quotas and cost accounting; canary rollout and rollback; vLLM serving and prompt caching; drift monitoring, shadow and canary, retraining gates; causal inference and A/B tests; differential privacy and federated learning; SHAP, calibration and model cards; edge deployment and world models | Run a LangGraph approval flow with a database checkpointer; red-team a tool loop; load-test a vLLM endpoint and measure p95 and cost per task; add a drift monitor and a rollback plan; explain one model decision to a user |
+| **Advanced** | Design and operate a production agent system | Hybrid and agentic search; rerankers and ANN metrics; multi-agent topologies and MCP/A2A; Deep Agents harness; guardrails, HITL and red-teaming; rate limits, quotas and cost accounting; canary rollout and rollback; the production tool stack (data, training, serving, sandbox, gateway, eval, observability); vLLM serving and prompt caching; drift monitoring, shadow and canary, retraining gates; causal inference and A/B tests; differential privacy and federated learning; SHAP, calibration and model cards; edge deployment and world models | Run a LangGraph approval flow with a database checkpointer; red-team a tool loop; load-test a vLLM endpoint and measure p95 and cost per task; add a drift monitor and a rollback plan; explain one model decision to a user |
 
 **Daily habit:** one concept, one table, one small runnable example. The gap between AI users and AI engineers is measured in evaluations and production discipline, not prompt tricks.
 
@@ -2856,6 +2951,7 @@ Some AI acts in the physical world or speeds up science. These systems add const
 | **Computer-use agent** | Agent that reads screenshots and clicks or types in desktop apps |
 | **Context engineering** | Deciding what enters the context window, in what order and when |
 | **Cross-encoder** | Reranker that scores query and document together for precision |
+| **Cross-entropy** | Loss that rewards the probability given to the correct next token |
 | **Data flywheel** | Loop that turns production traces and failures into eval cases and model improvements |
 | **Barge-in** | Caller interrupts the agent; playback and generation stop at once |
 | **Synthetic data** | Generated examples used for training or eval after verification |
@@ -2872,19 +2968,23 @@ Some AI acts in the physical world or speeds up science. These systems add const
 | **GraphRAG** | RAG over an entity-relation graph, with traversal or community summaries |
 | **GRPO** | Group relative policy optimization: RL with rewards compared across sampled answers |
 | **Guardrail** | Boundary check on input, context, tool call or output |
+| **Guided decoding** | Constrain token choice to a JSON schema, grammar or allowed values |
 | **Hallucination** | Confident output that is false |
 | **Harness** | Prompt, tools and middleware around the agent loop |
 | **Hybrid search** | Keyword plus vector retrieval merged together |
 | **KAG** | Knowledge-augmented generation: reason over a graph with logical steps |
 | **KV cache** | Stored keys and values that avoid recomputing old tokens |
+| **KL divergence** | How far one probability distribution is from another |
 | **LoRA** | Small low-rank adapters trained instead of all weights |
 | **LLM gateway** | One internal API in front of model providers for keys, quotas, routing, cache and logs |
 | **MCP** | Standard protocol for connecting models to tools and data |
 | **MoE** | Mixture of experts: route each token to a few FFN experts for cheap capacity |
 | **OAG** | Ontology-augmented generation: model data and actions as objects and tools |
+| **Offline RL** | Learn a policy from logged data or demos without live exploration |
 | **OKF** | Open Knowledge Format: Markdown plus YAML bundle of curated knowledge |
 | **PageIndex** | Vectorless RAG that navigates a table-of-contents tree |
 | **PEFT** | Parameter-efficient fine-tuning such as LoRA and adapters |
+| **PPO** | Proximal policy optimization: clipped policy update used in RLHF |
 | **Prompt cache** | Reuse of computed prefill for a shared, byte-identical prompt prefix |
 | **Prompt injection** | Malicious text that tries to override instructions |
 | **QLoRA** | LoRA training on a 4-bit quantized frozen base model |
@@ -2896,6 +2996,7 @@ Some AI acts in the physical world or speeds up science. These systems add const
 | **RLVR** | RL with verifiable rewards such as exact answers or unit tests |
 | **Routing** | Sending each request to a branch, model or provider |
 | **RRF** | Reciprocal rank fusion: merge ranked lists with 1/(k + rank) scores |
+| **Sandbox** | Isolated container or VM for untrusted code, browser or desktop tools |
 | **Semantic cache** | Cache that returns a stored answer when a new question is close enough in meaning |
 | **Semantic search** | Vector similarity search by meaning |
 | **SFT** | Supervised fine-tuning on instruction and answer pairs |
@@ -3037,7 +3138,7 @@ The full plain-English list is in [GLOSSARY.md](GLOSSARY.md).
 | Version prompts, adapters and cache keys | Don't ship a prompt edit without a traceable ID |
 | Measure recall@k before tuning the RAG prompt | Don't blame the model when the right chunk was never retrieved |
 | Set concurrency from TTFT and TPOT targets | Don't autoscale model serving on CPU alone |
-| Give each agent the smallest tool set it needs | Don't hand a computer-use agent your main credentials |
+| Give each agent the smallest tool set it needs; run code and browser tools in a sandbox | Don't hand a computer-use agent your main credentials or open network |
 | Fine-tune for format and task; retrieve for facts | Don't fine-tune a model to memorise changing facts |
 | Use a solver, planner or rule engine for exact constraints | Don't ask a model to do exact scheduling or arithmetic in its head |
 | Version data, features, labels, models and prompts | Don't depend on a notebook and a file name |

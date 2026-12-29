@@ -111,7 +111,7 @@
     {
       "id": "store1",
       "type": "database",
-      "label": "Object Store",
+      "label": "Log Object Store",
       "tag": "logs / parquet",
       "pos": [
         521,
@@ -125,7 +125,7 @@
     {
       "id": "store2",
       "type": "database",
-      "label": "Object Store",
+      "label": "Trace Object Store",
       "tag": "traces / parquet",
       "pos": [
         926,

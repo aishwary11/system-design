@@ -21,7 +21,7 @@ A quick-reference catalog of PostgreSQL features used in everyday backends: data
 
 ### PostgreSQL in a typical stack
 
-![Postgresql at a Glance](diagrams/features/postgresql-at-a-glance.svg)
+![PostgreSQL at a Glance](diagrams/features/postgresql-at-a-glance.svg)
 
 **Interactive:** [Open diagram](diagrams/features/postgresql-at-a-glance.architecture.html) · pan/zoom · search · dark/light · export
 
@@ -33,7 +33,7 @@ A quick-reference catalog of PostgreSQL features used in everyday backends: data
 ## On this page
 
 <details open>
-<summary><b>26 sections</b></summary>
+<summary><b>27 sections</b></summary>
 
 1. [Data Types](#1-data-types)
 2. [Constraints & Integrity](#2-constraints--integrity)
@@ -58,9 +58,10 @@ A quick-reference catalog of PostgreSQL features used in everyday backends: data
 21. [Row-Level Security & Access Control](#21-row-level-security--access-control)
 22. [Foreign Data Wrappers (Cross-DB Queries)](#22-foreign-data-wrappers-cross-db-queries)
 23. [Bulk Load & Data Movement](#23-bulk-load--data-movement)
-24. [Key Takeaways](#24-key-takeaways)
-25. [Hidden Tips & Tricks](#25-hidden-tips--tricks)
-26. [Do's & Don'ts](#26-dos--donts)
+24. [Production Tool Stack & Basic-to-Advanced Ladder](#24-production-tool-stack--basic-to-advanced-ladder)
+25. [Key Takeaways](#25-key-takeaways)
+26. [Hidden Tips & Tricks](#26-hidden-tips--tricks)
+27. [Do's & Don'ts](#27-dos--donts)
 
 </details>
 
@@ -955,7 +956,36 @@ Also useful: **UNLOGGED** tables (fast, crash-unsafe — great for staging), **T
 
 ---
 
-## 24. Key Takeaways
+## 24. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from first query to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Write joins, constraints and transactions; choose the right data type | §1–§2, §11–§12 |
+| **Intermediate** | Design indexes, read EXPLAIN, use JSONB, CTEs and window functions | §3, §7–§10, §13 |
+| **Advanced** | Reason about MVCC, locks, partitioning, replication, CDC, extensions and RLS | §12–§22 |
+| **Production** | Tune VACUUM, pool connections, test backups, migrate safely and watch lag and slow queries | §16, §19, §21 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **Clients and IDEs** | psql, pgAdmin, DBeaver, DataGrip, TablePlus | Ad-hoc queries, plans and data edits |
+| **Drivers and ORMs** | psycopg, asyncpg, pgx, node-postgres, JDBC, SQLAlchemy, Hibernate, Prisma, GORM, Drizzle | Application access and schema mapping |
+| **Migrations** | Alembic, Flyway, Liquibase, Prisma Migrate, golang-migrate, Sqitch | Versioned schema changes; use expand/contract, `lock_timeout` and `CREATE INDEX CONCURRENTLY` for zero-downtime releases |
+| **Connection pooling** | PgBouncer (transaction mode), pgpool-II, application pools | Keep many app clients to a small set of database connections; check transaction-pool caveats for prepared statements and session settings |
+| **Backup, PITR and HA** | pgBackRest, WAL-G, Barman, Patroni with etcd or Consul, repmgr; managed RDS/Aurora, Cloud SQL, Azure Database | WAL archiving, point-in-time restore, automatic failover; test a restore every quarter |
+| **Monitoring** | pg_stat_statements, pg_stat_activity, pg_locks, auto_explain, pgBadger, postgres_exporter + Prometheus/Grafana, Datadog | Slow queries, lock waits, bloat, replication lag, connections, disk and WAL growth |
+| **Extensions** | pgvector, PostGIS, TimescaleDB, Citus, pg_partman, pg_cron, pgAudit, pgcrypto, pg_trgm, HypoPG | Search, geo, time series, sharding, maintenance and security features |
+| **Testing and load** | pgTAP, pgbench, Testcontainers, pg_regress, Toxiproxy | Schema tests, throughput tests and failure injection |
+| **Security** | SCRAM-SHA-256, TLS with rotating certificates, RLS, pgAudit, Vault or cloud KMS | Authentication, least privilege, audit trails and encryption |
+
+**Production checks:** connection pool sized to CPU cores; autovacuum tuned on hot tables; slow-query and lock alerts; WAL archive and restore tested; replication lag alert; migration rollback or forward-fix plan; read replicas used only where stale reads are safe; backups encrypted and stored in a second region.
+
+---
+
+## 25. Key Takeaways
 
 1. **System of record first.** Postgres handles relational integrity, JSONB documents, and even full-text / geo via extensions — reach for a second store only when there is a real reason.
 2. **Triggers + NOTIFY** keep derived data (audit logs, caches, search columns) correct no matter which app writes.
@@ -976,7 +1006,7 @@ Also useful: **UNLOGGED** tables (fast, crash-unsafe — great for staging), **T
 - [IRCTC (Railway Booking)](system-design-irctc.md)
 - [Uber (Ride-Hailing)](system-design-uber.md) — PostGIS + geospatial indexing
 
-## 25. Hidden Tips & Tricks
+## 26. Hidden Tips & Tricks
 
 **1. UPDATE is INSERT + DELETE in disguise.** MVCC writes a new row version; the old one lingers until VACUUM. That's why update-heavy tables bloat, why indexes hold dead entries, and why autovacuum tuning is a production skill, not trivia.
 
@@ -990,7 +1020,7 @@ Also useful: **UNLOGGED** tables (fast, crash-unsafe — great for staging), **T
 
 **6. Result order without ORDER BY is a coin flip.** It *looks* stable because small tables read in physical order — then autovacuum rewrites the heap and your "implicit sort" shuffles. No ORDER BY = no promise.
 
-## 26. Do's & Don'ts
+## 27. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

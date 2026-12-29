@@ -104,7 +104,7 @@ An e-commerce platform supporting product search, shopping cart, inventory manag
 
 ### Architecture Diagram
 
-![Ecommerce — System Architecture](diagrams/system-design/ecommerce.svg)
+![E-Commerce — System Architecture](diagrams/system-design/ecommerce.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/ecommerce.architecture.html) · pan/zoom · search · dark/light · export
 

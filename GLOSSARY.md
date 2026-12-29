@@ -6,7 +6,7 @@
 
 # Glossary — System Design Terms in Plain English
 
-<sub>174 TERMS · 9 GROUPS · 14 MIN READ</sub>
+<sub>180 TERMS · 9 GROUPS · 14 MIN READ</sub>
 
 </div>
 
@@ -1122,6 +1122,42 @@ A learned simulator that predicts future observations or states from the current
 Running inference locally on a phone, camera, car, sensor or robot instead of a remote data centre.
 **Failure it prevents:** sending private or high-volume data to the cloud when a small local model can answer in time.
 **Go deeper:** [AI all-in-one §59](ai-all-in-one.md#s59).
+
+<a id="cross-entropy"></a>
+### Cross-entropy
+The loss that measures how much probability the model gave to the correct next token; lower is better.
+**Failure it prevents:** trusting a model that is often right but gives tiny probability to the right answer and high confidence to wrong ones.
+**Go deeper:** [AI all-in-one §2](ai-all-in-one.md#s2).
+
+<a id="kl-divergence"></a>
+### KL divergence
+A measure of how far one probability distribution has moved from another; RLHF uses it to keep the tuned model near the reference model.
+**Failure it prevents:** optimizing a model against a flawed reward so hard that it leaves useful behaviour behind.
+**Go deeper:** [AI all-in-one §2](ai-all-in-one.md#s2).
+
+<a id="ppo"></a>
+### PPO
+Proximal policy optimization: a policy-gradient method with clipped updates that is the classic optimizer behind RLHF.
+**Failure it prevents:** a policy update that jumps so far that training collapses or reward hacking starts.
+**Go deeper:** [AI all-in-one §8](ai-all-in-one.md#s8).
+
+<a id="offline-rl"></a>
+### Offline RL
+Learning a policy from logged data or expert demonstrations without live exploration in the environment.
+**Failure it prevents:** the policy failing when it meets states that were absent from the logged data.
+**Go deeper:** [AI all-in-one §8](ai-all-in-one.md#s8).
+
+<a id="guided-decoding"></a>
+### Guided decoding
+Constrained token choice at generation time so output follows a JSON schema, grammar or list of allowed values.
+**Failure it prevents:** parsing errors from a model that writes almost-valid JSON or invents a tool argument.
+**Go deeper:** [AI all-in-one §24](ai-all-in-one.md#s24).
+
+<a id="agent-sandbox"></a>
+### Agent sandbox
+An isolated container or microVM for code, browser and computer-use tools, with no secrets and capped CPU, memory and time.
+**Failure it prevents:** a model-run command or script reading credentials, changing production data or mining the host.
+**Go deeper:** [AI all-in-one §29](ai-all-in-one.md#s29).
 
 ---
 

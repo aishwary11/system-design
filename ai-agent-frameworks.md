@@ -533,7 +533,16 @@ Deployment targets, in increasing control: **managed agent runtimes** (Vertex AI
 | **Production** | pinned prompts/models, canary + auto-rollback, gateway quotas, trace sampling, PII redaction | dedicated vector store, workflow engine, fine-tuning |
 | **Multi-tenant** | per-tenant keys and budgets, data isolation, audit log of tool calls | cell-based isolation (`system-design-concepts.md` §46) |
 
-Everything above exists in the repo's [Tools guide](tools.md) as a which-tool-when table; this section only orders it for AI workloads.
+Everything above exists in the repo's [Tools guide](tools.md) as a which-tool-when table; this section only orders it for AI workloads. Data, labeling, training, feature-store, sandbox, voice and memory tools are mapped in [AI all-in-one §45](ai-all-in-one.md#s45).
+
+### 15.9 Basic-to-advanced ladder
+
+| Level | What to be able to do | Read |
+| :--- | :--- | :--- |
+| **Basic** | Explain the agent loop, choose plain code vs a framework, define tools and stop conditions | §1–§2, §9 |
+| **Intermediate** | Build a stateful agent with checkpoints, interrupts, streaming and guardrails | §3–§6, §11–§12 |
+| **Advanced** | Choose the orchestration shape, add MCP/A2A, trace, evaluate and version prompts and models | §4, §7–§8, §10, §13 |
+| **Production** | Run durable workflows, gate upgrades with evals, control cost, roll back and migrate frameworks | §12, §14–§15 |
 
 ---
 

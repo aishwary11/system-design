@@ -326,27 +326,27 @@
         <text data-detail="fine" x="200" y="1004" class="t-database" font-size="7" text-anchor="middle">samples + rollups</text>
         </g>
 
-        <g id="node-store1" data-node-id="store1" data-node-label="Object Store" tabindex="0" role="button" aria-label="Focus Object Store, Observability Pipeline" aria-pressed="false" data-node-kind="database" data-node-tag="logs / parquet" data-node-context="Observability Pipeline">
-          <title>Object Store · Observability Pipeline · logs / parquet</title>
+        <g id="node-store1" data-node-id="store1" data-node-label="Log Object Store" tabindex="0" role="button" aria-label="Focus Log Object Store, Observability Pipeline" aria-pressed="false" data-node-kind="database" data-node-tag="logs / parquet" data-node-context="Observability Pipeline">
+          <title>Log Object Store · Observability Pipeline · logs / parquet</title>
           <rect x="521" y="950" width="158" height="62" rx="6" class="c-mask"/>
           <rect x="521" y="950" width="158" height="62" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(527 956) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="600" y="985" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Object Store</text>
+          <text data-node-label="" x="600" y="985" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Log Object Store</text>
         <text data-detail="fine" x="600" y="1004" class="t-database" font-size="7" text-anchor="middle">logs / parquet</text>
         </g>
 
-        <g id="node-store2" data-node-id="store2" data-node-label="Object Store" tabindex="0" role="button" aria-label="Focus Object Store, Observability Pipeline" aria-pressed="false" data-node-kind="database" data-node-tag="traces / parquet" data-node-context="Observability Pipeline">
-          <title>Object Store · Observability Pipeline · traces / parquet</title>
+        <g id="node-store2" data-node-id="store2" data-node-label="Trace Object Store" tabindex="0" role="button" aria-label="Focus Trace Object Store, Observability Pipeline" aria-pressed="false" data-node-kind="database" data-node-tag="traces / parquet" data-node-context="Observability Pipeline">
+          <title>Trace Object Store · Observability Pipeline · traces / parquet</title>
           <rect x="926" y="950" width="148" height="62" rx="6" class="c-mask"/>
           <rect x="926" y="950" width="148" height="62" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(932 956) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="1000" y="985" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Object Store</text>
+          <text data-node-label="" x="1000" y="985" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Trace Object Store</text>
         <text data-detail="fine" x="1000" y="1004" class="t-database" font-size="7" text-anchor="middle">traces / parquet</text>
         </g>
 
@@ -556,20 +556,20 @@
             <span class="relationship-lens-eyebrow">Semantic passport</span>
             <strong class="relationship-lens-title" id="relationship-lens-title"><span id="focus-label">Semantic passport</span></strong>
             <span class="semantic-passport-detail" id="focus-detail" hidden></span>
-            <section class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
+            <div role="region" class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
               <span id="focus-kind" data-passport="kind"></span>
               <span id="focus-context" data-passport="context" hidden></span>
               <span id="focus-tag" data-passport="tag" hidden></span>
               <span id="focus-brand" data-passport="brand" hidden></span>
               <code id="focus-id" data-passport="id"></code>
-            </section>
-            <section class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
+            </div>
+            <div role="region" class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
               <div class="semantic-passport-evidence-head">
                 <span class="semantic-passport-evidence-status">Verified source</span>
                 <a class="semantic-passport-repository" id="focus-repository" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a>
               </div>
               <div class="semantic-passport-evidence-links" id="focus-evidence-links"></div>
-            </section>
+            </div>
             <span class="relationship-lens-summary" id="focus-summary" aria-live="polite"></span>
             <div class="semantic-passport-reach" id="focus-reach" hidden>
               <span class="semantic-passport-reach-label">Authored reach</span>
@@ -590,7 +590,7 @@
             <button id="btn-focus-relations" type="button" aria-label="Show connected relationships" aria-expanded="false" aria-controls="relationship-lens-list">Relations</button>
           </div>
         </div>
-        <section class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></section>
+        <div role="region" class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></div>
       </section>
       <section class="route-probe no-print" id="route-probe" hidden aria-labelledby="route-probe-title" data-state="idle">
         <div class="route-probe-head">
@@ -604,9 +604,9 @@
             <button id="route-probe-clear" type="button" aria-label="Clear route probe">Clear</button>
           </span>
         </div>
-        <section class="route-probe-path" id="route-probe-path" aria-label="Traced route">
+        <div role="region" class="route-probe-path" id="route-probe-path" aria-label="Traced route">
           <span class="route-probe-placeholder">Pick two semantic nodes on the diagram</span>
-        </section>
+        </div>
         <fieldset class="route-journey-controls" id="route-journey-controls" hidden aria-label="Route journey controls" data-playing="false"><legend class="sr-only">Route journey controls</legend>
           <button id="route-journey-prev" type="button" aria-label="Previous route position" title="Previous route position">&#8592;</button>
           <button class="route-journey-play" id="route-journey-play" type="button" aria-label="Play route journey" aria-pressed="false" title="Play route journey">

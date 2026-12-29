@@ -33,7 +33,7 @@ A quick-reference catalog of Redis features used in real backends: the data stru
 ## On this page
 
 <details open>
-<summary><b>21 sections</b></summary>
+<summary><b>22 sections</b></summary>
 
 1. [Data Structures (Core Types & Modules)](#1-data-structures-core-types--modules)
 2. [Caching (TTL, Eviction, Patterns)](#2-caching-ttl-eviction-patterns)
@@ -53,9 +53,10 @@ A quick-reference catalog of Redis features used in real backends: the data stru
 16. [Persistence — RDB & AOF](#16-persistence--rdb--aof)
 17. [High Availability — Sentinel & Cluster](#17-high-availability--sentinel--cluster)
 18. [Caching Anti-Patterns & Pitfalls](#18-caching-anti-patterns--pitfalls)
-19. [Key Takeaways](#19-key-takeaways)
-20. [Hidden Tips & Tricks](#20-hidden-tips--tricks)
-21. [Do's & Don'ts](#21-dos--donts)
+19. [Production Tool Stack & Basic-to-Advanced Ladder](#19-production-tool-stack--basic-to-advanced-ladder)
+20. [Key Takeaways](#20-key-takeaways)
+21. [Hidden Tips & Tricks](#21-hidden-tips--tricks)
+22. [Do's & Don'ts](#22-dos--donts)
 
 </details>
 
@@ -736,7 +737,37 @@ Caches fail in predictable ways - here are the classic traps and how to avoid th
 
 ---
 
-## 19. Key Takeaways
+## 19. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from first key to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Use strings, hashes, lists, sets, sorted sets and TTL; explain cache-aside | §1–§2 |
+| **Intermediate** | Use streams, Lua, transactions, pipelining, rate limits and locks | §3–§13 |
+| **Advanced** | Choose eviction, persistence, Sentinel or Cluster, ACL/TLS, probabilistic types and vector sets | §14–§18 |
+| **Production** | Size memory, set alerts, plan failover and restore, stop hot keys and stampedes, and test upgrades | §16–§18 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **CLI and clients** | redis-cli, redis-py, ioredis, Jedis, Lettuce, go-redis, StackExchange.Redis | Operations and app access |
+| **GUI** | RedisInsight, Another Redis Desktop Manager | Browse keys, memory and slow commands |
+| **Monitoring** | INFO, MEMORY USAGE/DOCTOR, SLOWLOG, LATENCY MONITOR, redis_exporter + Prometheus/Grafana, Datadog | Memory, evictions, hit rate, slow commands and replication state |
+| **Benchmark and load** | redis-benchmark, memtier_benchmark, redis-cli --latency | Throughput, latency and capacity tests |
+| **High availability** | Redis Sentinel, Redis Cluster, redis-cli --cluster, Redis Operator for Kubernetes | Failover, slot routing and cluster changes |
+| **Backup and recovery** | RDB snapshots, AOF, managed backup (ElastiCache, Memorystore, Azure Cache), copy and restore drills | Durable data and fast recovery |
+| **Deployment options** | Managed ElastiCache/Memorystore/Azure Cache/Redis Cloud/Upstash; Valkey | Less ops or open-source fork options |
+| **Proxies and client cache** | Twemproxy, Envoy Redis proxy, RESP3 client-side tracking | Sharding from clients and local caching |
+| **Security** | ACL users, TLS, cloud KMS/Vault, network isolation | Least privilege and encryption |
+| **Testing** | Testcontainers, Toxiproxy, redis-cli scripts | Integration and failure tests |
+
+**Production checks:** `maxmemory` and eviction policy set before load; TTL jitter on bulk keys; alert on memory, evictions, hit rate, replication offset and slow commands; hot-key and big-key review; failover and restore tested; Cluster slot map and client retry policy tested; no blocking commands such as `KEYS *`; ACLs and TLS on; upgrade plan covers persistence format and client compatibility.
+
+---
+
+## 20. Key Takeaways
 
 1. **Nine data structures, nine answers** — choose the type that matches the query: counter → String, object → Hash, queue → List/Stream, uniqueness → Set, ranking/window → Sorted Set, geo → Geo, cardinality → HyperLogLog.
 2. **Cache-aside + TTL + delete-on-write** is the default caching pattern; add jitter to avoid stampedes.
@@ -758,7 +789,7 @@ Caches fail in predictable ways - here are the classic traps and how to avoid th
 - [PostgreSQL Features Guide](postgresql-features.md)
 - [Kafka Features Guide](kafka-features.md)
 
-## 20. Hidden Tips & Tricks
+## 21. Hidden Tips & Tricks
 
 **1. `KEYS` freezes the whole server.** Command execution is single-threaded — `KEYS *` on 10M keys blocks *every* client for seconds. Always `SCAN` (cursor-based, incremental, non-blocking).
 
@@ -774,7 +805,7 @@ Caches fail in predictable ways - here are the classic traps and how to avoid th
 
 **7. One slow Lua script stalls everyone.** Scripts are atomic *and* blocking — a 200 ms script is a 200 ms global pause. Keep scripts O(small); heavy work belongs in the app or a worker.
 
-## 21. Do's & Don'ts
+## 22. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

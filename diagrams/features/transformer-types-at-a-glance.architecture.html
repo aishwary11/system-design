@@ -520,20 +520,20 @@
             <span class="relationship-lens-eyebrow">Semantic passport</span>
             <strong class="relationship-lens-title" id="relationship-lens-title"><span id="focus-label">Semantic passport</span></strong>
             <span class="semantic-passport-detail" id="focus-detail" hidden></span>
-            <section class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
+            <div role="region" class="semantic-passport-meta" id="focus-passport-meta" aria-label="Node metadata">
               <span id="focus-kind" data-passport="kind"></span>
               <span id="focus-context" data-passport="context" hidden></span>
               <span id="focus-tag" data-passport="tag" hidden></span>
               <span id="focus-brand" data-passport="brand" hidden></span>
               <code id="focus-id" data-passport="id"></code>
-            </section>
-            <section class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
+            </div>
+            <div role="region" class="semantic-passport-evidence" id="focus-evidence" hidden aria-label="Verified source evidence">
               <div class="semantic-passport-evidence-head">
                 <span class="semantic-passport-evidence-status">Verified source</span>
                 <a class="semantic-passport-repository" id="focus-repository" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"></a>
               </div>
               <div class="semantic-passport-evidence-links" id="focus-evidence-links"></div>
-            </section>
+            </div>
             <span class="relationship-lens-summary" id="focus-summary" aria-live="polite"></span>
             <div class="semantic-passport-reach" id="focus-reach" hidden>
               <span class="semantic-passport-reach-label">Authored reach</span>
@@ -554,7 +554,7 @@
             <button id="btn-focus-relations" type="button" aria-label="Show connected relationships" aria-expanded="false" aria-controls="relationship-lens-list">Relations</button>
           </div>
         </div>
-        <section class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></section>
+        <div role="region" class="relationship-lens-list" id="relationship-lens-list" aria-label="Connected relationships"></div>
       </section>
       <section class="route-probe no-print" id="route-probe" hidden aria-labelledby="route-probe-title" data-state="idle">
         <div class="route-probe-head">
@@ -568,9 +568,9 @@
             <button id="route-probe-clear" type="button" aria-label="Clear route probe">Clear</button>
           </span>
         </div>
-        <section class="route-probe-path" id="route-probe-path" aria-label="Traced route">
+        <div role="region" class="route-probe-path" id="route-probe-path" aria-label="Traced route">
           <span class="route-probe-placeholder">Pick two semantic nodes on the diagram</span>
-        </section>
+        </div>
         <fieldset class="route-journey-controls" id="route-journey-controls" hidden aria-label="Route journey controls" data-playing="false"><legend class="sr-only">Route journey controls</legend>
           <button id="route-journey-prev" type="button" aria-label="Previous route position" title="Previous route position">&#8592;</button>
           <button class="route-journey-play" id="route-journey-play" type="button" aria-label="Play route journey" aria-pressed="false" title="Play route journey">

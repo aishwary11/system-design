@@ -19,7 +19,7 @@ const out = [];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="900" role="img">`);
-out.push(`<title>Snowflake id layout — sign, 41-bit timestamp, 10-bit machine, 12-bit sequence</title>`);
+out.push(`<title>Snowflake ID layout — sign, 41-bit timestamp, 10-bit machine, 12-bit sequence</title>`);
 out.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>`);
 out.push(`<text x="40" y="40" ${FONT} font-size="13" font-weight="bold" fill="#312e81">Snowflake — 64 bits, sortable by time, generated without coordination</text>`);
 

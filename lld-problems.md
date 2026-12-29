@@ -20,7 +20,7 @@
 ## On this page
 
 <details open>
-<summary><b>11 sections</b></summary>
+<summary><b>12 sections</b></summary>
 
 1. [How to Answer a Classic LLD Question](#1-how-to-answer-a-classic-lld-question)
 2. [Parking Lot](#2-parking-lot)
@@ -31,8 +31,9 @@
 7. [Splitwise](#7-splitwise)
 8. [Coverage Map: The Rest of the Classic Set](#8-coverage-map-the-rest-of-the-classic-set)
 9. [Design Pattern Cheat Sheet](#9-design-pattern-cheat-sheet)
-10. [Hidden Tips & Tricks](#10-hidden-tips--tricks)
-11. [Do's & Don'ts](#11-dos--donts)
+10. [Basic-to-Advanced Problem Ladder & Production Concerns](#10-basic-to-advanced-problem-ladder--production-concerns)
+11. [Hidden Tips & Tricks](#11-hidden-tips--tricks)
+12. [Do's & Don'ts](#12-dos--donts)
 
 </details>
 
@@ -800,7 +801,35 @@ Use the weakest pattern that removes the change you actually expect. The intervi
 
 ---
 
-## 10. Hidden Tips & Tricks
+## 10. Basic-to-Advanced Problem Ladder & Production Concerns
+
+**Problem ladder**
+
+| Level | Problems | What to prove |
+| :--- | :--- | :--- |
+| **Basic** | Parking lot, vending machine | Classes, state, price or rules, one invariant |
+| **Intermediate** | Elevator, library, ATM | State machines, concurrency, undo/rollback and error paths |
+| **Advanced** | Splitwise, chess, movie booking, ride matching | Extensibility, persistence, fairness, scale, money and idempotency |
+| **Production** | Any problem behind an API | Validation, auth, concurrency, retries, audit, observability and tests |
+
+**Production concerns**
+
+| Concern | What to add | Tool or pattern |
+| :--- | :--- | :--- |
+| **API contract** | OpenAPI schema, errors, pagination and versioning | FastAPI, Express, Spring, OpenAPI |
+| **Validation and rules** | Reject bad input before state changes; one source of truth | Schema validators and domain objects |
+| **Persistence** | Tables or collections for entities and state transitions; migrations | PostgreSQL, MongoDB, migration tool |
+| **Concurrency and idempotency** | Locks or atomic compare-and-set; idempotency keys for retries | DB constraints, Redis locks, unique keys |
+| **Failure handling** | Retries with backoff, timeouts, dead-letter state and reconciliation | Workflow engine, queue DLQ |
+| **Observability** | Business metrics, structured logs, traces and audit events | OpenTelemetry, metrics and logging stack |
+| **Testing** | Invariant tests, state-machine tests, concurrency tests and failure injection | JUnit, pytest, Go test, Testcontainers, Toxiproxy |
+| **Security and limits** | Authentication, authorization, rate limits and audit | OIDC, RBAC, rate limiter, audit log |
+
+**How to extend a whiteboard answer:** add an API and a database table, then explain one failure (retry, crash or double click) and the state that stops it. That turns a class diagram into a production design.
+
+---
+
+## 11. Hidden Tips & Tricks
 
 - **Start with the invariant, not the class list.** "One active ticket per spot" is the design; the classes are how you enforce it.
 - **Use composition before inheritance.** `PricingStrategy`, `AssignmentStrategy`, and `PaymentMethod` are interfaces, not base classes with a deep hierarchy.
@@ -811,7 +840,7 @@ Use the weakest pattern that removes the change you actually expect. The intervi
 
 ---
 
-## 11. Do's & Don'ts
+## 12. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :-- | :-- |

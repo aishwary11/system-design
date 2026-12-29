@@ -104,7 +104,7 @@ A video-sharing and streaming platform supporting video upload, transcoding, str
 
 ### Architecture Diagram
 
-![Youtube — System Architecture](diagrams/system-design/youtube.svg)
+![YouTube — System Architecture](diagrams/system-design/youtube.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/youtube.architecture.html) · pan/zoom · search · dark/light · export
 
@@ -125,7 +125,7 @@ A video-sharing and streaming platform supporting video upload, transcoding, str
 
 Two different things get called "the ladder". The **encoding ladder** is produced once per title: each rung is a full encode, a separate object in the manifest, and a storage/CPU cost that scales with how many rungs you keep. The **ABR ladder** is the player's runtime choice, one rung per segment, driven by a buffer-level control loop rather than by bandwidth alone — hence the up-threshold (10 s of buffer) being much more conservative than the down-threshold (4 s). More rungs buy smoother adaptation and cost more to encode; fewer rungs make every switch visible. That trade-off is why per-title encoding exists at all: a static ladder encodes a talking-head video at 4K bitrates it never needs.
 
-![Bitrate Ladder — System Architecture](diagrams/system-design/bitrate-ladder.svg)
+![Encoding ladder and ABR switching policy](diagrams/system-design/bitrate-ladder.svg)
 
 *Six renditions from 240p to 4K — a 32× bitrate spread — and the three rules that decide which one plays next.*
 

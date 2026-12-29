@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Youtube — System Architecture",
+    "title": "YouTube — System Architecture",
     "output": "youtube.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [

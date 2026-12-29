@@ -28,7 +28,7 @@ A quick-reference catalog of the DevOps toolchain behind every design in this re
 ## On this page
 
 <details open>
-<summary><b>18 sections</b></summary>
+<summary><b>19 sections</b></summary>
 
 1. [Containers & Images (Docker)](#1-containers--images-docker)
 2. [Kubernetes Core — Pods, Deployments, Services](#2-kubernetes-core--pods-deployments-services)
@@ -46,8 +46,9 @@ A quick-reference catalog of the DevOps toolchain behind every design in this re
 14. [DevOps in This Repo's Designs](#14-devops-in-this-repos-designs)
 15. [Key Takeaways](#15-key-takeaways)
 16. [Version Matrix (verified 20 December 2026)](#16-version-matrix-verified-20-december-2026)
-17. [Hidden Tips & Tricks](#17-hidden-tips--tricks)
-18. [Do's & Don'ts](#18-dos--donts)
+17. [Production Tool Stack & Basic-to-Advanced Ladder](#17-production-tool-stack--basic-to-advanced-ladder)
+18. [Hidden Tips & Tricks](#18-hidden-tips--tricks)
+19. [Do's & Don'ts](#19-dos--donts)
 
 </details>
 
@@ -430,7 +431,37 @@ Pin your mental model to current releases — "which version?" is a real intervi
 - [Observability Pipeline](system-design-observability-pipeline.md) — the telemetry backbone behind every deploy gate and SLO
 - [A/B Experimentation Platform](system-design-ab-testing.md) — release experiments gated by guardrails and auto-rollback
 
-## 17. Hidden Tips & Tricks
+## 17. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from container to production platform**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Run a container, write a Deployment and Service, set requests and limits, expose an app | §1–§2 |
+| **Intermediate** | Add probes, ConfigMaps, Secrets, RBAC, Gateway API, CI/CD and GitOps | §3–§8 |
+| **Advanced** | Add supply-chain gates, IaC reviews, observability, SLOs, autoscaling and progressive delivery | §9–§13 |
+| **Production** | Run multi-env promotion, secret rotation, on-call, DR, cost controls and incident playbooks | §11–§12 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **Containers and runtime** | Docker/BuildKit, containerd, Podman | Reproducible images; keep images small and signed |
+| **Kubernetes and delivery** | Kubernetes, Helm, Kustomize, ArgoCD/Flux, Argo Rollouts/Flagger, Gateway API, Envoy/Istio/Linkerd | Packaging, GitOps, canaries and traffic shifting |
+| **Autoscaling and capacity** | HPA, VPA, KEDA, Karpenter/Cluster Autoscaler, Goldilocks, OpenCost/Kubecost | Scale on CPU, queue depth or events; right-size and control cost |
+| **CI and security** | GitHub Actions, GitLab CI, Jenkins, SonarQube, Trivy/Grype, Syft, cosign, Checkov/tfsec, OPA/Kyverno | Test, scan, sign and admit trusted artifacts |
+| **Config and secrets** | ConfigMaps, External Secrets Operator, Vault, cloud KMS/Secrets Manager, cert-manager, sealed-secrets | No secrets in git; rotate credentials and certificates |
+| **IaC** | Terraform/OpenTofu, Terragrunt, Pulumi, Crossplane, Atlantis | Reviewable, locked remote state and repeatable environments |
+| **Observability** | Prometheus, Grafana, Loki, Tempo/Jaeger, OpenTelemetry Collector, Cilium Hubble, Pyroscope/Parca, Alertmanager, PagerDuty | Metrics, logs, traces, profiles and alerts that route to an owner |
+| **Reliability** | SLOs and error budgets, Chaos Mesh/Litmus, k6/Locust, Velero, postmortem templates | Load tests, failure drills, backups and recovery |
+| **Platform and developer experience** | Backstage, Port, Cortex, Crossplane, golden-path templates | Service catalog and self-service environments |
+| **Managed options** | EKS/GKE/AKS, Cloud Run/ECS, GitHub/GitLab managed runners | Less control-plane work |
+
+**Production checks:** pinned image digests; requests set and HPA tested; PDB and revision history set; probes honest; secrets external and rotated; backup and restore tested; SLO alerts to a named owner; canary plus rollback tested; cost and capacity reviews; incident runbook and on-call rotation.
+
+---
+
+## 18. Hidden Tips & Tricks
 
 **1. `revisionHistoryLimit: 0` deletes your panic button.** `kubectl rollout undo` works because old ReplicaSets exist. Zero-history "clean" clusters roll back by re-deploying old YAML from memory.
 
@@ -444,7 +475,7 @@ Pin your mental model to current releases — "which version?" is a real intervi
 
 **6. `maxUnavailable: 0` costs 2× memory *during* every rollout.** Zero-downtime rolling updates surge one extra replica per deployment — 50 deployments rolling simultaneously after a CVE = capacity incident. Stage rollouts or budget surge capacity.
 
-## 18. Do's & Don'ts
+## 19. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

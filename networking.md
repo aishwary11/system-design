@@ -18,7 +18,7 @@
 ## On this page
 
 <details open>
-<summary><b>14 sections</b></summary>
+<summary><b>15 sections</b></summary>
 
 1. [The Layered Model — Why It Matters](#1-the-layered-model--why-it-matters)
 2. [IP, TCP & UDP](#2-ip-tcp--udp)
@@ -31,9 +31,10 @@
 9. [VPCs, Subnets & Cloud Networking](#9-vpcs-subnets--cloud-networking)
 10. [Proxies — Forward, Reverse & API Gateways](#10-proxies--forward-reverse--api-gateways)
 11. [API Protocols — REST, gRPC, WebSocket, SSE](#11-api-protocols--rest-grpc-websocket-sse)
-12. [Interview Q&A](#12-interview-qa)
-13. [Hidden Tips & Tricks](#13-hidden-tips--tricks)
-14. [Do's & Don'ts](#14-dos--donts)
+12. [Production Tool Stack & Basic-to-Advanced Ladder](#12-production-tool-stack--basic-to-advanced-ladder)
+13. [Interview Q&A](#13-interview-qa)
+14. [Hidden Tips & Tricks](#14-hidden-tips--tricks)
+15. [Do's & Don'ts](#15-dos--donts)
 
 </details>
 
@@ -347,7 +348,35 @@ VPC (10.0.0.0/16)
 
 ---
 
-## 12. Interview Q&A
+## 12. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from packet to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Explain layers, IP/TCP/UDP, IP assignment, DNS and the HTTP request path | §1–§2, §6 |
+| **Intermediate** | Debug latency, use TLS/mTLS, choose L4/L7 balance, CDN and proxy | §3–§5, §7–§8, §10 |
+| **Advanced** | Design VPC/subnets, NAT, IPv6, Anycast/BGP, API protocols, zero-trust and egress control | §2, §9, §11 |
+| **Production** | Troubleshoot packet, DNS, TLS and retry failures; load-test; rotate certificates; monitor health | §5, §6, §13 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **Diagnostics** | ping, traceroute/mtr, dig/nslookup, curl, openssl s_client, ss, tcpdump, Wireshark/tshark, iperf3, nmap, tc | Reachability, DNS, handshakes, packets, sockets, bandwidth and latency |
+| **Proxies and load balancers** | Nginx, HAProxy, Envoy, Traefik, ALB/NLB, Gateway API, Kong, CDN | Routing, TLS termination, retries and canaries |
+| **DNS and discovery** | Route 53, Cloudflare DNS, Google Cloud DNS, CoreDNS, Consul DNS, ExternalDNS | Records, health checks, split-horizon DNS and TTLs |
+| **Certificates and secrets** | cert-manager, Let's Encrypt, Vault PKI, cloud ACM/Google-managed certificates, mTLS with SPIFFE | Issue, rotate and verify certificates |
+| **Cloud networking** | VPC/VNet, NAT gateway, Transit Gateway, PrivateLink/Private Service Connect, WireGuard/IPsec VPN, BGP/Anycast | Isolation, private access, hybrid links and global edge |
+| **Policy and security** | Security groups, NACLs, WAF, DDoS protection, NetworkPolicy, Cilium/eBPF, service mesh mTLS | Least privilege and threat protection |
+| **Observability** | Cilium Hubble, Zeek/Suricata, OpenTelemetry, Prometheus blackbox exporter, flow and DNS logs | Flow visibility, DNS/TLS failures and anomalies |
+| **Load and failure testing** | k6, Locust, iperf3, Toxiproxy, `tc netem` | Throughput and network fault injection |
+
+**Production checks:** DNS TTL and failover tested; certificate expiry in dashboards and automatic rotation; retries have jitter and budgets; timeouts below caller timeouts; connection pool and keep-alive tuned; MTU and NAT behaviour verified; IPv4 and IPv6 tested; egress allowlisted; packet capture and flow logs available during incidents; latency SLO measured from the user's region.
+
+---
+
+## 13. Interview Q&A
 
 **Q: Why is the first request to an API slow, then fast?**
 TLS handshake + TCP slow start + cold connection. Resumption/HTTP-3 0-RTT and pooled keep-alive connections eliminate most of it. This is why latency percentiles (p99) tell the truth that averages hide.
@@ -382,7 +411,7 @@ Layer-hunt: LB health check path/code mismatch? → LB idle timeout < backend p9
 - [File Storage (Google Drive)](system-design-file-storage.md) — resumable uploads and chunked transfer
 - [Distributed Tracing](system-design-concepts.md#38-distributed-tracing) — request IDs across service hops
 
-## 13. Hidden Tips & Tricks
+## 14. Hidden Tips & Tricks
 
 | Tip | Why it matters |
 | :-- | :-- |
@@ -399,7 +428,7 @@ Layer-hunt: LB health check path/code mismatch? → LB idle timeout < backend p9
 
 ---
 
-## 14. Do's & Don'ts
+## 15. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :-- | :-- |

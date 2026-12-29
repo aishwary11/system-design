@@ -33,7 +33,7 @@ A quick-reference catalog of RabbitMQ features used in task-oriented messaging: 
 ## On this page
 
 <details open>
-<summary><b>16 sections</b></summary>
+<summary><b>17 sections</b></summary>
 
 1. [Core Model — Producer, Exchange, Queue, Consumer](#1-core-model--producer-exchange-queue-consumer)
 2. [Exchange Types — Direct, Fanout, Topic, Headers](#2-exchange-types--direct-fanout-topic-headers)
@@ -48,9 +48,10 @@ A quick-reference catalog of RabbitMQ features used in task-oriented messaging: 
 11. [Federation & Shovel](#11-federation--shovel)
 12. [RabbitMQ vs Kafka — The Real Decision](#12-rabbitmq-vs-kafka--the-real-decision)
 13. [RabbitMQ in This Repo's Designs](#13-rabbitmq-in-this-repos-designs)
-14. [Key Takeaways](#14-key-takeaways)
-15. [Hidden Tips & Tricks](#15-hidden-tips--tricks)
-16. [Do's & Don'ts](#16-dos--donts)
+14. [Production Tool Stack & Basic-to-Advanced Ladder](#14-production-tool-stack--basic-to-advanced-ladder)
+15. [Key Takeaways](#15-key-takeaways)
+16. [Hidden Tips & Tricks](#16-hidden-tips--tricks)
+17. [Do's & Don'ts](#17-dos--donts)
 
 </details>
 
@@ -295,7 +296,34 @@ Kafka counterparts live in each doc's architecture diagram — most designs show
 
 ---
 
-## 14. Key Takeaways
+## 14. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from first message to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Publish to an exchange, bind queues, route keys and consume with acks | §1–§3 |
+| **Intermediate** | Use confirms, durability, prefetch, DLX, priority queues and delayed messages | §4–§9 |
+| **Advanced** | Choose quorum queues or streams, RPC, federation/shovel, clusters and flow control | §7, §10–§11 |
+| **Production** | Run TLS/vhosts/ACL/OAuth, watch alarms, monitor queues, back up definitions and upgrade safely | §4–§7 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **CLI and admin** | rabbitmqctl, rabbitmq-diagnostics, rabbitmq-plugins, Management UI, HTTP API | Users, vhosts, queues, bindings and health checks |
+| **Clients** | amqp091-go, pika, amqplib, Spring AMQP, .NET client, RabbitMQ Stream client | Apps and stream consumers |
+| **Monitoring** | Prometheus plugin + Grafana, rabbitmq_exporter, Management API, `rabbitmq-diagnostics`, PerfTest | Queue depth, unacked, redeliveries, consumers, alarms and throughput |
+| **Ops and deployment** | RabbitMQ Cluster Operator for Kubernetes, definitions export/import, rolling upgrades, managed Amazon MQ/CloudAMQP | HA, repeatable config and recovery |
+| **Plugins** | Shovel, Federation, Consistent Hash Exchange, Delayed Message Exchange, Streams, OAuth2/LDAP | Cross-cluster movement, routing and auth |
+| **Security** | TLS, vhost isolation, users/tags, permissions, OAuth2, LDAP, SASL | Least privilege and encryption |
+| **Testing** | Testcontainers, Toxiproxy, PerfTest | Integration and failure tests |
+
+**Production checks:** quorum queues for HA; publisher confirms on important publishes; consumer prefetch tuned; DLX with retry limit; idempotent consumers; definitions backed up; memory and disk alarms watched; queue length and consumer count alerted; rolling upgrade plan; TLS and per-service vhosts in place.
+
+---
+
+## 15. Key Takeaways
 
 1. **Exchanges route, queues buffer** — designing bindings (not queue names) is the skill
 2. Reliability = durable queue + persistent messages + manual acks + publisher confirms, together
@@ -315,7 +343,7 @@ Kafka counterparts live in each doc's architecture diagram — most designs show
 - [Messaging App (WhatsApp)](system-design-messaging-app.md) — store-and-forward for offline recipients
 - [E-Commerce (Amazon)](system-design-ecommerce.md) — order, inventory, and shipping workflows
 
-## 15. Hidden Tips & Tricks
+## 16. Hidden Tips & Tricks
 
 **1. Prefetch is the throughput dial.** `prefetch=1`: perfectly fair, brutally slow (a round-trip per message). `prefetch=∞`: one fast consumer hoards the queue while others starve. Start around 10–100 and tune from ack patterns.
 
@@ -329,7 +357,7 @@ Kafka counterparts live in each doc's architecture diagram — most designs show
 
 **6. Quorum queues change the feature matrix.** Quorum ≠ classic: no priority queues, no transient mode, different TTL semantics — flipping a fleet to quorum for safety silently drops features you depended on.
 
-## 16. Do's & Don'ts
+## 17. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

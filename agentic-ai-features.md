@@ -31,7 +31,7 @@ A quick-reference catalog of the LLM and agentic-AI building blocks used in prod
 ## On this page
 
 <details open>
-<summary><b>18 sections</b></summary>
+<summary><b>19 sections</b></summary>
 
 1. [LLM Primitives — Tokens, Context Windows, Sampling](#1-llm-primitives--tokens-context-windows-sampling)
 2. [The Agent Loop — ReAct](#2-the-agent-loop--react)
@@ -48,9 +48,10 @@ A quick-reference catalog of the LLM and agentic-AI building blocks used in prod
 13. [Tool Calling — Schemas, Parallel Calls, Errors](#13-tool-calling--schemas-parallel-calls-errors)
 14. [Agent Frameworks — LangChain, LangGraph, ADK](#14-agent-frameworks--langchain-langgraph-adk)
 15. [Agentic AI in This Repo's Designs](#15-agentic-ai-in-this-repos-designs)
-16. [Key Takeaways](#16-key-takeaways)
-17. [Hidden Tips & Tricks](#17-hidden-tips--tricks)
-18. [Do's & Don'ts](#18-dos--donts)
+16. [Production Tool Stack & Basic-to-Advanced Ladder](#16-production-tool-stack--basic-to-advanced-ladder)
+17. [Key Takeaways](#17-key-takeaways)
+18. [Hidden Tips & Tricks](#18-hidden-tips--tricks)
+19. [Do's & Don'ts](#19-dos--donts)
 
 </details>
 
@@ -557,7 +558,38 @@ The decision rule is boring and correct: **start with a 60-line loop, adopt a fr
 
 ---
 
-## 16. Key Takeaways
+## 16. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from prompt to production agent**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Call a model, stream output, define a tool schema and run a ReAct loop | §1–§2, §13 |
+| **Intermediate** | Build memory, RAG, context compaction and deterministic workflows | §5–§8 |
+| **Advanced** | Add MCP/A2A, guardrails, evals, tracing, routing and durable runtimes | §3–§4, §9–§11, §14 |
+| **Production** | Enforce quotas, approvals, sandboxed tools, fallbacks, rollback and incident response | §9, §12 |
+
+**Production tool stack by layer**
+
+| Layer | Examples | Use it for |
+| :--- | :--- | :--- |
+| **Model and gateway** | OpenAI, Anthropic, Google; Bedrock, Vertex AI, Azure OpenAI; LiteLLM, Portkey, Kong/Cloudflare AI Gateway | Model access, quotas, routing, cache and fallback |
+| **Harness and orchestration** | LangChain `create_agent`, LangGraph, Deep Agents, OpenAI Agents SDK, Claude Agent SDK, Google ADK; Temporal/Restate for long runs | The loop, state, handoffs, interrupts and resumable workflows |
+| **Tools and protocols** | Function calling with JSON Schema, MCP servers + gateway, A2A agent cards, OPA/Cedar policy | Safe tool access and agent-to-agent calls |
+| **Sandbox and browser** | E2B, Firecracker/gVisor, Docker, Playwright, Browserbase | Run untrusted code, browser or computer actions |
+| **Retrieval and memory** | pgvector, Qdrant, Weaviate, Milvus, Pinecone, Elasticsearch/OpenSearch; Mem0, Zep, Letta | Grounded knowledge and scoped memory |
+| **Observability and eval** | Langfuse, LangSmith, Arize Phoenix, OpenTelemetry GenAI; promptfoo, RAGAS, DeepEval, TruLens, garak | Traces, datasets, CI gates and red-team probes |
+| **Guardrails and security** | NeMo Guardrails, Guardrails AI, LLM Guard, Llama Guard, Presidio, provider moderation | Input/output checks, PII and safety |
+| **Secrets and identity** | Vault/KMS, workload identity, SPIFFE, per-tenant scopes, audit logs | Least privilege and non-repudiation |
+| **Deployment** | FastAPI, Docker, Kubernetes, managed agent runtimes (Bedrock AgentCore, Vertex Agent Engine, Azure AI Foundry) | Reliable release and scaling |
+
+**Production checks:** prompts, tools, models and index versions pinned; golden and red-team sets in CI; gateway quotas and per-tenant budgets; write actions need approval and idempotency; code/browser tools in a sandbox; DB-backed checkpoints; full traces with PII redaction; fallback and kill switch tested; cost, latency and quality SLOs; on-call runbook.
+
+**Full map:** [AI all-in-one §45](ai-all-in-one.md#s45) lists every production layer and tool category.
+
+---
+
+## 17. Key Takeaways
 
 1. **An agent = LLM + loop + tools + guardrails** — the model is the smallest part
 2. **MCP standardizes tools, A2A standardizes agents** — compose them; skip bespoke integrations
@@ -579,7 +611,7 @@ The decision rule is boring and correct: **start with a 60-line loop, adopt a fr
 - [LLM / AI Gateway](system-design-ai-gateway.md) — one front door for providers, quotas, prompt guard and cost accounting
 - [Observability Pipeline](system-design-observability-pipeline.md) — tracing and evaluation telemetry for agent runs
 
-## 17. Hidden Tips & Tricks
+## 18. Hidden Tips & Tricks
 
 **1. Temperature 0 isn't determinism.** Batching, paging, and MoE routing make identical prompts diverge across runs and providers. Pin model *versions* (not aliases), set seeds where supported, and evaluate with N-run samples — "but it worked when I tried it" is not a test.
 
@@ -593,7 +625,7 @@ The decision rule is boring and correct: **start with a 60-line loop, adopt a fr
 
 **6. Model upgrades are dependency upgrades.** "Better on benchmarks" can flip tool-call formatting or system-prompt obedience. Keep the golden-set eval suite (§10) as the gate: no model version change ships without it.
 
-## 18. Do's & Don'ts
+## 19. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

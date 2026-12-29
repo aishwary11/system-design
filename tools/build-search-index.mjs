@@ -4,7 +4,7 @@
  *
  * 1. Indexes every `##` / `###` / `####` heading in the root Markdown docs
  *    (system-design-*.md -> kind "design", everything else -> kind "guide")
- * 2. Indexes the 174 glossary terms, each with its one-line definition
+ * 2. Indexes the 180 glossary terms, each with its one-line definition
  * 3. Indexes every diagram title and label from diagrams/json/*.json
  *    (architecture components, sequence participants/messages, lifecycle states)
  *

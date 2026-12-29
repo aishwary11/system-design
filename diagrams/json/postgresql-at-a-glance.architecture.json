@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Postgresql at a Glance",
+    "title": "PostgreSQL at a Glance",
     "output": "postgresql-at-a-glance.architecture.html",
     "quality_profile": "showcase",
     "viewBox": [

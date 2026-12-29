@@ -102,7 +102,7 @@ Distributed key-value store with tunable consistency and an explicit conflict-re
 
 ### Architecture Diagram
 
-![Key Value Store — System Architecture](diagrams/system-design/key-value-store.svg)
+![Key-Value Store — System Architecture](diagrams/system-design/key-value-store.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/key-value-store.architecture.html) · pan/zoom · search · dark/light · export
 
@@ -123,7 +123,7 @@ Distributed key-value store with tunable consistency and an explicit conflict-re
 
 With `N=3`, `W=2`, `R=2`, the acknowledged write set and read set intersect (`W + R > N`) if both use the same replica set. In this trace, the read sees `v3` because the read protocol collects versions and selects the latest version under the stated single-write assumption—not because overlap alone implies strong consistency. Concurrent writes still need causal versioning and an explicit resolver. Hinted handoff can improve availability when a replica is unavailable, but does not make the system linearizable; sloppy-quorum behavior may further weaken ownership assumptions.
 
-![Quorum Write (W=2) then Quorum Read (R=2), with Hinted Handoff](diagrams/system-design/quorum-rw.sequence.svg)
+![Quorum Set Intersection (W=2, R=2), Single-Write Example](diagrams/system-design/quorum-rw.sequence.svg)
 
 **Interactive:** [Open diagram](diagrams/system-design/quorum-rw.sequence.html) · pan/zoom · search · dark/light · export
 

@@ -2086,6 +2086,8 @@ Pairs with: back-of-the-envelope (§52) sets the targets; SLIs/SLOs (§45) measu
 ## 57. Quick Map: Concept → Problem Solved
 Lost? Start here - find the concept that matches the problem you are solving:
 
+**Basic to advanced path:** start with §1–§16 (sharding, CAP, caching, queues, load balancing, replication), then §17–§34 (bloom, gossip, quorum, consistency, WAL, storage engines, locking), then §35–§56 (service discovery, tracing, SLOs, multi-region, security and API styles), and finish with this map and Part II for interview drills.
+
 | Concept | Solves | See also |
 | ------- | ------ | -------- |
 | Sharding | one DB can't scale | — |

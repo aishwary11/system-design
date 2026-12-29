@@ -20,7 +20,7 @@
 ## On this page
 
 <details open>
-<summary><b>11 sections</b></summary>
+<summary><b>12 sections</b></summary>
 
 1. [How to Choose a Tool](#1-how-to-choose-a-tool)
 2. [Edge & Delivery](#2-edge--delivery)
@@ -33,6 +33,7 @@
 9. [CI/CD & Infrastructure as Code](#9-cicd--infrastructure-as-code)
 10. [AI Serving & Retrieval](#10-ai-serving--retrieval)
 11. [Which Tool When — Decision Table](#11-which-tool-when--decision-table)
+12. [Technology Ladder — Prototype to Production](#12-technology-ladder--prototype-to-production)
 
 </details>
 
@@ -207,7 +208,17 @@ If the answer to any is “we would rewrite the service”, the tool is a commit
 | Managed model API | OpenAI, Anthropic, Bedrock, Vertex AI | no GPU ops; per-token cost and rate limits |
 | Vector store | pgvector, Milvus, Qdrant, Pinecone | start with pgvector if Postgres is already there |
 | RAG orchestration | LlamaIndex, LangChain, custom | keep retrieval and prompts testable |
-| Evaluation | promptfoo, Ragas, custom harness | measure retrieval recall and answer faithfulness |
+| Fine-tuning | PEFT, TRL, Axolotl, Unsloth | LoRA, QLoRA, SFT on open models |
+| Training and experiments | PyTorch, DeepSpeed, FSDP, W&B, MLflow | multi-GPU training and run tracking |
+| Feature stores and pipelines | Feast, Airflow, Dagster, Prefect | scheduled retraining and batch features |
+| Agent runtime and sandbox | LangGraph checkpointer, Temporal, E2B, Firecracker | durable runs and safe code execution |
+| Gateway | LiteLLM, Portkey | one endpoint for providers, quotas and fallbacks |
+| Observability and eval | Langfuse, LangSmith, Arize Phoenix, promptfoo, RAGAS | traces, evals and CI gates |
+| Guardrails | NeMo Guardrails, Guardrails AI, Llama Guard, Presidio | safety, schema and PII checks |
+
+Evaluation: promptfoo, Ragas or a custom harness measures retrieval recall and answer faithfulness.
+
+The full layer-by-layer map — data, training, orchestration, registries, serving platforms, sandboxes, voice, memory, gateways and deployment — is in [AI all-in-one §45](ai-all-in-one.md#s45).
 
 The AI layer changes fastest; isolate it behind an internal gateway so the model/provider can change without touching product code.
 
@@ -235,6 +246,21 @@ The AI layer changes fastest; isolate it behind an internal gateway so the model
 | Unit economics | OpenCost/Kubecost + billing export | FOCUS-normalized warehouse cost model | managing by the monthly bill alone |
 
 **Lock-in check:** managed services are fine until the exit cost exceeds the value. Keep data in open formats (Parquet, Avro, PostgreSQL dump), keep the contract behind your API, and document the migration path before the incident.
+
+---
+
+## 12. Technology Ladder — Prototype to Production
+
+Pick the least tool that meets the constraint. Move up only when a measured limit appears.
+
+| Stage | Default stack | Add when it hurts | Retire or avoid |
+| :--- | :--- | :--- | :--- |
+| **Prototype (1–10K users)** | One VM or serverless, PostgreSQL, optional Redis cache, S3-compatible object store, one queue, CI from git, OpenTelemetry SDK | Managed Postgres, CDN, backups | Kubernetes, a separate vector database, multi-region, Kafka for 10 messages/s |
+| **Growth (10K–1M)** | Managed Postgres with a read replica and PITR, Redis, SQS/RabbitMQ or Kafka, CDN, dashboards and alerts | Dedicated search, cursor pagination, rate limiter, feature flags, autoscaling | Shard-everything, hand-rolled auth, one giant queue |
+| **Scale (1M–10M+)** | Sharded or distributed databases, partitioned Kafka, read models, multi-region DR, cells/bulkheads, warehouse | Dedicated vector or analytics engines, service mesh, custom storage engines | A shared global lock, unowned backups, unbounded fan-out |
+| **Optimization** | Cost and latency budgets, profiling, cardinality control, caching layers, batch vs stream choice | FinOps, continuous profiling, chaos drills | Adding a tool with no owner or exit path |
+
+**Rule:** every layer in this guide has a basic and an advanced form. Name the constraint, pick the boring default, define the upgrade trigger, and keep an exit path. Cross-topic stacks: [AI all-in-one §45](ai-all-in-one.md#s45), [Cloud §20](cloud.md#20-production-cloud-tool-stack--basic-to-advanced-ladder), and the production tool stack in each technology guide.
 
 ---
 

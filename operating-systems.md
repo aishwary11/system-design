@@ -18,7 +18,7 @@
 ## On this page
 
 <details open>
-<summary><b>13 sections</b></summary>
+<summary><b>14 sections</b></summary>
 
 1. [Why OS Knowledge Matters in System Design](#1-why-os-knowledge-matters-in-system-design)
 2. [Processes & Threads](#2-processes--threads)
@@ -30,9 +30,10 @@
 8. [Zero-Copy — Kafka's Secret Weapon](#8-zero-copy--kafkas-secret-weapon)
 9. [CPU Caches, NUMA & Pinning](#9-cpu-caches-numa--pinning)
 10. [Containers — cgroups + Namespaces](#10-containers--cgroups--namespaces)
-11. [Interview Q&A](#11-interview-qa)
-12. [Hidden Tips & Tricks](#12-hidden-tips--tricks)
-13. [Do's & Don'ts](#13-dos--donts)
+11. [Production Tool Stack & Basic-to-Advanced Ladder](#11-production-tool-stack--basic-to-advanced-ladder)
+12. [Interview Q&A](#12-interview-qa)
+13. [Hidden Tips & Tricks](#13-hidden-tips--tricks)
+14. [Do's & Don'ts](#14-dos--donts)
 
 </details>
 
@@ -230,7 +231,34 @@ cgroup memory.limit:
 
 ---
 
-## 11. Interview Q&A
+## 11. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from process to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Explain process vs thread, user/kernel mode, syscalls, scheduling, locks and virtual memory | §1–§4 |
+| **Intermediate** | Reason about page cache, fsync, file descriptors, blocking I/O, signals and IPC | §5–§7 |
+| **Advanced** | Use zero-copy, CPU caches/NUMA, cgroups/namespaces, io_uring, OOM and scheduler tuning | §7–§10 |
+| **Production** | Diagnose CPU, memory, disk and network stalls; isolate workloads; use tracing safely | §9–§10 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **Process and system view** | top, htop, ps, pgrep, pidstat, vmstat, free, uptime, sar | CPU, memory, run queue and context switches |
+| **Disk and filesystem** | iostat, ioping, fio, df, du, lsof, smartctl, xfs_repair, mdadm, ZFS | Latency, IOPS, full disks and bad drives |
+| **Tracing and profiling** | perf, Ftrace, bpftrace/eBPF, SystemTap, strace, ltrace, sysdig, flame graphs, gdb, valgrind | Slow syscalls, CPU paths, locks, leaks and bugs |
+| **Network and IPC** | ss, tcpdump, Wireshark, lsof, ip, ethtool, tc | Sockets, queues, drops and traffic control |
+| **Containers and isolation** | containerd, runc, cgroups v2, namespaces, nsenter, unshare, systemd slices, seccomp, AppArmor/SELinux | Safe multi-tenant isolation and limits |
+| **Capacity and tuning** | sysctl, tuned, numactl, taskset, irqbalance, ulimit, stress-ng, sysbench | CPU affinity, NUMA, limits and load tests |
+| **Observability agents** | node_exporter, cAdvisor, eBPF exporters, OpenTelemetry Collector | Host and container metrics, logs and traces |
+
+**Production checks:** memory and swap alerts; OOM events reviewed; file descriptor and connection limits raised deliberately; cgroup limits set; dirty-ratio and page-cache tuning understood; disk latency and error alerts; thermal and IRQ balance checked; kernel and container runtime patched; crash dumps enabled; tracing sampled so it does not add latency.
+
+---
+
+## 12. Interview Q&A
 
 **Q: Why is Kafka so fast? (OS answer)**
 Sequential appends (disk seeks vs sequential), the page cache serving hot reads, sendfile zero-copy to consumers, and fsync batching (group commit). Kernel literacy is the difference between a memorized answer and an explained one.
@@ -266,7 +294,7 @@ epoll readiness multiplexing + non-blocking work: one thread serves thousands of
 - [Unique ID Generator (Snowflake)](system-design-unique-id-generator.md) — clocks, drift, and monotonicity
 - [Hotstar](system-design-hotstar.md) — page cache and sendfile under massive fan-out
 
-## 12. Hidden Tips & Tricks
+## 13. Hidden Tips & Tricks
 
 | Tip | Why it matters |
 | :-- | :-- |
@@ -283,7 +311,7 @@ epoll readiness multiplexing + non-blocking work: one thread serves thousands of
 
 ---
 
-## 13. Do's & Don'ts
+## 14. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :-- | :-- |

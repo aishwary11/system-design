@@ -22,7 +22,7 @@
 ## On this page
 
 <details open>
-<summary><b>18 sections</b></summary>
+<summary><b>19 sections</b></summary>
 
 1. [How to Answer an LLD Question](#1-how-to-answer-an-lld-question)
 2. [Thread-Safe LRU Cache](#2-thread-safe-lru-cache)
@@ -40,8 +40,9 @@
 14. [Cross-Cutting Rules: Memory Ordering, False Sharing, Measurement](#14-cross-cutting-rules-memory-ordering-false-sharing-measurement)
 15. [Coverage Map: The 25-Question NVIDIA Set](#15-coverage-map-the-25-question-nvidia-set)
 16. [One-Screen Cheat Sheet](#16-one-screen-cheat-sheet)
-17. [Hidden Tips & Tricks](#17-hidden-tips--tricks)
-18. [Do's & Don'ts](#18-dos--donts)
+17. [Production Toolchain & Basic-to-Advanced Ladder](#17-production-toolchain--basic-to-advanced-ladder)
+18. [Hidden Tips & Tricks](#18-hidden-tips--tricks)
+19. [Do's & Don'ts](#19-dos--donts)
 
 </details>
 
@@ -960,7 +961,34 @@ The whole guide on one screen. If you remember nothing else before the interview
 
 ---
 
-## 17. Hidden Tips & Tricks
+## 17. Production Toolchain & Basic-to-Advanced Ladder
+
+**Ladder — from classes to concurrency at scale**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Use classes, interfaces, SOLID, patterns and Big-O; write thread-safe code with a lock | §1, §14 |
+| **Intermediate** | Build queues, thread pools, object pools, readers–writer locks and hash maps | §2–§10 |
+| **Advanced** | Design allocators, ring buffers, timers, connection pools, async logging and memory ordering | §7, §10–§14 |
+| **Production** | Prove correctness under load: sanitizers, benchmarks, profiling, failure injection and review | §14–§16 |
+
+**Production toolchain**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **Build and dependencies** | CMake, Bazel, Meson, Conan, vcpkg | Reproducible builds and dependency pinning |
+| **Correctness** | AddressSanitizer, ThreadSanitizer, UndefinedBehaviorSanitizer, MemorySanitizer, Valgrind, Helgrind | Memory errors, races, undefined behaviour and leaks |
+| **Debug and static analysis** | gdb, lldb, clang-tidy, cppcheck, PVS-Studio, SonarQube | Crashes, static bugs and style |
+| **Performance** | perf, Intel VTune, Google Benchmark, Tracy, heaptrack, flame graphs | Cache misses, contention, false sharing and allocations |
+| **Tests and failure injection** | GoogleTest, Catch2, Testcontainers, Toxiproxy, fault-injection hooks | Unit, stress, soak and failure tests |
+| **Production references** | CacheLib, Folly, Abseil, oneTBB, TCMalloc, jemalloc, Netty, HikariCP, LMAX Disruptor | Proven designs to copy with judgment |
+| **Observability** | structured logs, metrics, histograms, OpenTelemetry, tracing, core dumps | See latency and saturation in production |
+
+**Production checks:** locks have a documented order and timeout; shutdown wakes blocked threads; every queue has a bound and an overload policy; hot data is measured, not guessed; sanitizer and stress runs pass; allocation and cache behaviour checked with a profiler; no unbounded growth; benchmark numbers include p99 and contention; restart or rollback is safe.
+
+---
+
+## 18. Hidden Tips & Tricks
 
 | Tip | Why it matters |
 | :-- | :-- |
@@ -975,7 +1003,7 @@ The whole guide on one screen. If you remember nothing else before the interview
 | Use monotonic time for deadlines | Wall-clock jumps break timers and rate limiters |
 | Give a number for context-switch and lock cost | Orders of magnitude show you have operated a system, not just read one |
 
-## 18. Do's & Don'ts
+## 19. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :-- | :-- |

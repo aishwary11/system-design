@@ -33,7 +33,7 @@ A quick-reference catalog of Elasticsearch features used in search-heavy backend
 ## On this page
 
 <details open>
-<summary><b>16 sections</b></summary>
+<summary><b>17 sections</b></summary>
 
 1. [Core Concepts — Index, Shard, Document](#1-core-concepts--index-shard-document)
 2. [Analysis — Text to Terms](#2-analysis--text-to-terms)
@@ -48,9 +48,10 @@ A quick-reference catalog of Elasticsearch features used in search-heavy backend
 11. [Geo Search](#11-geo-search)
 12. [Security](#12-security)
 13. [Elasticsearch in This Repo's Designs](#13-elasticsearch-in-this-repos-designs)
-14. [Key Takeaways](#14-key-takeaways)
-15. [Hidden Tips & Tricks](#15-hidden-tips--tricks)
-16. [Do's & Don'ts](#16-dos--donts)
+14. [Production Tool Stack & Basic-to-Advanced Ladder](#14-production-tool-stack--basic-to-advanced-ladder)
+15. [Key Takeaways](#15-key-takeaways)
+16. [Hidden Tips & Tricks](#16-hidden-tips--tricks)
+17. [Do's & Don'ts](#17-dos--donts)
 
 </details>
 
@@ -327,7 +328,37 @@ PUT /_security/role/analyst_readonly
 
 ---
 
-## 14. Key Takeaways
+## 14. Production Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from first index to production**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Create an index and mapping, bulk-index documents and run match/term queries | §1–§5 |
+| **Intermediate** | Tune analysis, aggregations, BM25 scoring, fuzzy, completion and highlighting | §2, §6–§8 |
+| **Advanced** | Size shards and replicas, use routing, ILM, geo, security, snapshots, ingest pipelines, data streams and vector kNN | §9–§12 |
+| **Production** | Run zero-downtime reindex via aliases, monitor cluster health, restore backups and control query load | §9–§10, §12 |
+
+**Production tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **Ingestion** | Elastic Agent + Fleet, Beats (Filebeat, Metricbeat), Logstash, Ingest Pipelines, Kafka connectors, OpenTelemetry | Collect, parse, enrich and route data |
+| **UI and analytics** | Kibana (Discover, Lens, dashboards, Dev Tools, Stack Monitoring), Grafana | Explore, visualize and monitor |
+| **Clients** | elasticsearch-py, elasticsearch-js, Java client, OpenSearch clients, curl | App search and admin |
+| **Operations** | `_cat` APIs, `_cluster/health`, `_cluster/stats`, `_nodes/stats`, aliases, Index Templates, Data Streams, ILM, Curator, Reindex API | Rolling index changes, lifecycle and capacity |
+| **Backup and DR** | Snapshot API to S3/GCS/Azure, cross-cluster replication, restore drills | Recovery and regional copies |
+| **Monitoring** | Kibana Stack Monitoring, elasticsearch_exporter + Prometheus/Grafana, Rally, slow logs, JVM heap/GC and thread pools | Performance, saturation and query regressions |
+| **Search and AI** | BM25, dense_vector + kNN, ELSER, hybrid + RRF, reranking | Semantic and hybrid search |
+| **Security** | Roles, document and field-level security, API keys, TLS, audit logs, SSO | Least privilege and compliance |
+| **Managed options** | Elastic Cloud, AWS OpenSearch Service, OpenSearch Serverless | Less operations work |
+| **Testing** | Testcontainers, Rally, integration tests on real mappings | Mapping and query upgrades |
+
+**Production checks:** shards 10–50 GB; at least one replica; heap under half of RAM and no swap; ILM for retention; snapshot restore tested; slow logs and thread-pool rejections watched; alias switch for reindex; mapping changes treated as migrations; security on every cluster; query timeouts and pagination limits set.
+
+---
+
+## 15. Key Takeaways
 
 1. **`text` vs `keyword`** decides query correctness; **`filter` context** decides performance
 2. Analyzer choice is search quality — ngrams for autocomplete, stemming + stopwords for relevance
@@ -347,7 +378,7 @@ PUT /_security/role/analyst_readonly
 - [Alerting & Monitoring (Prometheus)](system-design-alerting.md) — log and event search in the observability path
 - [YouTube](system-design-youtube.md) — video metadata plus transcript search
 
-## 15. Hidden Tips & Tricks
+## 16. Hidden Tips & Tricks
 
 **1. `filter` context is the free lunch.** Filters skip scoring **and** are cached — `bool: { must: [score this], filter: [everything else] }` is routinely 10× faster than putting the same clauses in `must`.
 
@@ -361,7 +392,7 @@ PUT /_security/role/analyst_readonly
 
 **6. Deletes don't free space.** Deleted docs are tombstones until segment merge — disk keeps climbing during heavy delete churn. Watch merge pressure; force-merge read-only indices.
 
-## 16. Do's & Don'ts
+## 17. Do's & Don'ts
 
 | ✅ Do | ❌ Don't |
 | :--- | :--- |

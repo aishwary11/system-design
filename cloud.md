@@ -28,7 +28,7 @@ A vendor-neutral map of cloud services across **AWS, GCP, and Azure**, organized
 ## On this page
 
 <details open>
-<summary><b>19 sections</b></summary>
+<summary><b>20 sections</b></summary>
 
 1. [Object Storage & Archive Tiers (S3 / GCS / Blob)](#1-object-storage--archive-tiers-s3--gcs--blob)
 2. [Block & File Storage](#2-block--file-storage)
@@ -49,6 +49,7 @@ A vendor-neutral map of cloud services across **AWS, GCP, and Azure**, organized
 17. [Hidden Tips & Tricks](#17-hidden-tips--tricks)
 18. [Do's & Don'ts](#18-dos--donts)
 19. [Full Service Catalog — Everything Worth Knowing](#19-full-service-catalog--everything-worth-knowing)
+20. [Production Cloud Tool Stack & Basic-to-Advanced Ladder](#20-production-cloud-tool-stack--basic-to-advanced-ladder)
 
 </details>
 
@@ -487,6 +488,35 @@ The sections above are the daily-driver core. This is the **long tail**, organiz
 | **Compute Optimizer / Trusted Advisor** | **Recommender** | **Advisor** | Rightsizing recommendations from actual utilization |
 
 **How to use this catalog:** (1) find the **capability**, not the brand — "I need pub/sub" before "I want SNS"; (2) check the §14 decision table for the top-80% choices; (3) the deciding factors are almost always the same four: **ops burden vs control, egress/data gravity, consistency needs, and exit cost**; (4) map what you pick back to this repo's designs — §15 lists which doc drills each capability's internals (Kafka → `kafka-features.md`, Spanner-style → `system-design-key-value-store.md`, Bedrock → `agentic-ai-features.md`, Lambda → `system-design-serverless.md`, CloudFront → `system-design-url-shortener.md`).
+
+---
+
+## 20. Production Cloud Tool Stack & Basic-to-Advanced Ladder
+
+**Ladder — from first account to production cloud**
+
+| Level | What you should be able to do | Start with |
+| :--- | :--- | :--- |
+| **Basic** | Choose a region and zone, set identity, object storage, a VPC and a managed database | §1–§5, §10, §12 |
+| **Intermediate** | Pick managed cache, queue, warehouse, CDN and observability; write infrastructure as code | §6–§13 |
+| **Advanced** | Design multi-account guardrails, private networking, DR, encryption and cost controls | §10, §12, §14 |
+| **Production** | Run landing zones, policy as code, backups, incident response, FinOps and compliance evidence | §12–§15 |
+
+**Production cloud tool stack**
+
+| Layer | Tools | Use it for |
+| :--- | :--- | :--- |
+| **IaC and platform** | Terraform/OpenTofu, Pulumi, CloudFormation/CDK, Bicep, Crossplane, ArgoCD/Flux | Repeatable accounts, networks and services |
+| **Landing zones and guardrails** | AWS Control Tower/Organizations, Google Cloud Landing Zone/Org Policy, Azure Landing Zones/Management Groups, AWS Config, Security Hub, GuardDuty, Azure Policy, GCP Security Command Center | Multi-account isolation, baseline security and policy |
+| **Cost and FinOps** | AWS Cost Explorer/Budgets, GCP Billing, Azure Cost Management, Infracost, OpenCost/Kubecost, FOCUS exports | Budgets, tags, showback and unit cost |
+| **Network and edge** | VPC/VNet, Transit Gateway, PrivateLink/Private Service Connect, Cloud VPN, Direct Connect/Interconnect, Route 53/Cloud DNS, CDN, WAF, Cloud Armor, Front Door | Private connectivity, DNS and edge protection |
+| **Backup and DR** | AWS Backup, Azure Backup, Google Backup and DR, Velero, cross-region replication, snapshots | Tested restore and regional failover |
+| **Observability** | CloudWatch, Cloud Monitoring/Logging, Azure Monitor/Application Insights, Managed Prometheus/Grafana, OpenTelemetry, PagerDuty | Metrics, logs, traces and alerts |
+| **Security and secrets** | IAM/Entra ID/Cloud IAM, KMS/Key Vault/Cloud KMS, Secrets Manager/Key Vault, Vault, External Secrets, Trivy, CSPM tools | Identity, keys, secrets and image scanning |
+| **Managed AI and data** | Bedrock, Vertex AI, Azure OpenAI, SageMaker, Databricks, managed vector search, object storage + Iceberg/Delta | AI and analytics without undifferentiated operations |
+| **Governance** | Tag policies, cost anomaly detection, Cloud Asset Inventory/Config, Well-Architected reviews, compliance packs | Control, audit and review |
+
+**Production checks:** workload identity instead of long-lived keys; every resource tagged; budgets and anomaly alerts; backups restored in a second region; logs and traces exported to a central account; policy as code in CI; guardrails for public buckets and open security groups; one owner and cost center per account; quotas and service limits reviewed before launch.
 
 ---
 
